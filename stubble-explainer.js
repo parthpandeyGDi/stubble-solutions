@@ -15,9 +15,9 @@
   var SCENES = [
     { t: 0, name: 'Harvest', cap: 'Autumn in Punjab: the paddy crop is ready for harvest.' },
     { t: 5, name: 'Combine', cap: 'A combine harvester cuts the crop and keeps only the grain.' },
-    { t: 12, name: 'Stubble', cap: 'Two things are left behind: stubble, the short stalks still rooted in the soil, and paddy straw, the loose cut straw spread across the field.' },
+    { t: 12, name: 'Stubble', cap: 'Stubble is the straw part of the paddy plant left behind after the grain is harvested: short stalks still rooted in the soil, plus loose straw cut and spread by the combine.' },
     { t: 18, name: 'Deadline', cap: 'Wheat has to be sown within a few weeks, so the field must be cleared fast.' },
-    { t: 24, name: 'Choice', cap: 'Burning clears the stubble and straw in hours but fills the air with smoke. Managing them keeps the residue as mulch or sends the straw to industry.' }
+    { t: 24, name: 'Choice', cap: 'The farmer has three choices: A. mix the straw into the soil (in-situ), B. cut it and take it out of the field (ex-situ), or C. burn it.' }
   ];
   var T = 31;
 
@@ -85,10 +85,10 @@
     var t2 = el('text', { x: tx, y: ty + 18, 'text-anchor': 'middle', class: 'se-sub' }, g); t2.textContent = sub;
     return { g: g, line: line, ring: ring, dot: dot, tx: tx, ty: ty };
   }
-  var tagA = tag('Stubble', 'stalks still rooted in the soil', '#16314a', 250, 150);
-  var tagB = tag('Paddy straw', 'loose straw cut by the combine', '#cb3200', 690, 150);
+  var tagA = tag('Stubble', 'straw stalks still rooted in the soil', '#16314a', 250, 120);
+  var tagB = tag('Loose paddy straw', 'cut and spread by the combine', '#cb3200', 700, 120);
   function placeTag(tg, x, y, s, z) {
-    var X = 480 + (x - 480) * s, Y = (GROUND - GROUND * s + z * 60) + y * s;
+    var X = 480 + (x - 480) * s, Y = (GROUND - GROUND * s + z * 30) + y * s;
     tg.ring.setAttribute('cx', X); tg.ring.setAttribute('cy', Y);
     tg.dot.setAttribute('cx', X); tg.dot.setAttribute('cy', Y);
     tg.line.setAttribute('d', 'M' + tg.tx + ' ' + (tg.ty + 28) + ' L' + X + ' ' + (Y - 10));
@@ -107,29 +107,54 @@
   el('circle', { r: 22, fill: '#fff', stroke: '#16314a', 'stroke-width': 3 }, clock);
   var hand = el('line', { x1: 0, y1: 0, x2: 0, y2: -15, stroke: '#cb3200', 'stroke-width': 3, 'stroke-linecap': 'round' }, clock);
 
-  /* ---------- choice (split) ---------- */
+  /* ---------- choice: three options ---------- */
   var choice = el('g', { opacity: 0 }, svg);
-  var L = el('g', { 'clip-path': 'url(#se-left)' }, choice);
-  el('rect', { x: 0, y: 0, width: W / 2, height: H, fill: '#d9d4c9' }, L);
-  el('rect', { x: 0, y: GROUND, width: W / 2, height: H - GROUND, fill: '#3e2d18' }, L);
-  var hazeR = el('rect', { x: 0, y: 0, width: W / 2, height: GROUND, fill: 'url(#se-haze)', opacity: 0 }, L);
-  var flames = [], smoke = [];
-  for (i = 0; i < 9; i++) flames.push(el('path', { fill: i % 2 ? '#f08a2c' : '#e2531f', opacity: .95 }, L));
-  for (i = 0; i < 16; i++) smoke.push({ c: el('circle', { fill: '#7f878b', opacity: 0 }, L), seed: i * 1.37 });
-  var R = el('g', { 'clip-path': 'url(#se-right)' }, choice);
-  el('rect', { x: W / 2, y: 0, width: W / 2, height: GROUND, fill: '#cfe5ee' }, R);
-  el('rect', { x: W / 2, y: GROUND, width: W / 2, height: H - GROUND, fill: '#6e5230' }, R);
-  for (i = 0; i < 26; i++) el('path', { d: 'M' + (W / 2 + 12 + i * 18) + ' ' + (GROUND + 2) + ' l16 -5', stroke: '#d8b35a', 'stroke-width': 3, 'stroke-linecap': 'round' }, R);
+  var P = W / 3;
+  [0, 1, 2].forEach(function (k) { var c = el('clipPath', { id: 'se-c' + k }, defs); el('rect', { x: k * P, y: 0, width: P, height: H }, c); });
+  /* A: mix into soil (in-situ) */
+  var A = el('g', { 'clip-path': 'url(#se-c0)' }, choice);
+  el('rect', { x: 0, y: 0, width: P, height: GROUND, fill: '#d6ebf2' }, A);
+  el('rect', { x: 0, y: GROUND, width: P, height: H - GROUND, fill: '#6e5230' }, A);
+  var mixed = [];
+  for (i = 0; i < 18; i++) mixed.push({ p: el('path', { stroke: '#d8b35a', 'stroke-width': 3, 'stroke-linecap': 'round' }, A), k: i });
   var sprouts = [];
-  for (i = 0; i < 22; i++) sprouts.push(el('path', { stroke: '#4f9a3a', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, R));
-  el('line', { x1: W / 2, y1: 0, x2: W / 2, y2: H, stroke: '#fff', 'stroke-width': 4 }, choice);
-  function badge(x, text, fill) {
-    var w = text.length * 9 + 30;
-    el('rect', { x: x - w / 2, y: 40, width: w, height: 38, rx: 19, fill: fill }, choice);
-    var t = el('text', { x: x, y: 65, 'text-anchor': 'middle', class: 'se-t' }, choice); t.textContent = text;
+  for (i = 0; i < 13; i++) sprouts.push(el('path', { stroke: '#4f9a3a', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, A));
+  /* B: cut and take out (ex-situ) */
+  var B = el('g', { 'clip-path': 'url(#se-c1)' }, choice);
+  el('rect', { x: P, y: 0, width: P, height: GROUND, fill: '#e3edf2' }, B);
+  el('rect', { x: P, y: GROUND, width: P, height: H - GROUND, fill: '#7a5c35' }, B);
+  for (i = 0; i < 14; i++) el('path', { d: 'M' + (P + 10 + i * 22) + ' ' + GROUND + ' l2 -10', stroke: '#b98c2c', 'stroke-width': 3 }, B);
+  var bales = [];
+  for (i = 0; i < 3; i++) { var bg = el('g', {}, B); el('rect', { x: 0, y: -34, width: 46, height: 34, rx: 5, fill: '#e2b546', stroke: '#b98c2c', 'stroke-width': 2 }, bg); el('line', { x1: 0, y1: -17, x2: 46, y2: -17, stroke: '#b98c2c', 'stroke-width': 2 }, bg); bales.push(bg); }
+  var truck = el('g', {}, B);
+  el('rect', { x: 0, y: 270, width: 120, height: 40, rx: 4, fill: '#2f5f86' }, truck);
+  for (i = 0; i < 2; i++) { el('rect', { x: 8 + i * 54, y: 236, width: 48, height: 34, rx: 5, fill: '#e2b546', stroke: '#b98c2c', 'stroke-width': 2 }, truck); }
+  el('rect', { x: 124, y: 262, width: 52, height: 48, rx: 6, fill: '#c63f25' }, truck);
+  el('rect', { x: 140, y: 270, width: 28, height: 18, rx: 3, fill: '#cde7f2' }, truck);
+  el('circle', { cx: 30, cy: 318, r: 14, fill: '#222' }, truck); el('circle', { cx: 150, cy: 318, r: 14, fill: '#222' }, truck);
+  var arrow = el('g', {}, B); el('path', { d: 'M' + (P + 70) + ' 205 h170 l-12 -10 M' + (P + 240) + ' 205 l-12 10', stroke: '#2f5f86', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, arrow);
+  var at = el('text', { x: P + 155, y: 192, 'text-anchor': 'middle', class: 'se-s' }, arrow); at.textContent = 'to industry and fuel';
+  /* C: burn */
+  var C = el('g', { 'clip-path': 'url(#se-c2)' }, choice);
+  el('rect', { x: 2 * P, y: 0, width: P, height: H, fill: '#d9d4c9' }, C);
+  el('rect', { x: 2 * P, y: GROUND, width: P, height: H - GROUND, fill: '#3e2d18' }, C);
+  var hazeR = el('rect', { x: 2 * P, y: 0, width: P, height: GROUND, fill: 'url(#se-haze)', opacity: 0 }, C);
+  var flames = [], smoke = [];
+  for (i = 0; i < 6; i++) flames.push(el('path', { fill: i % 2 ? '#f08a2c' : '#e2531f', opacity: .95 }, C));
+  for (i = 0; i < 12; i++) smoke.push({ c: el('circle', { fill: '#7f878b', opacity: 0 }, C), seed: i * 1.37 });
+  [1, 2].forEach(function (k) { el('line', { x1: k * P, y1: 0, x2: k * P, y2: H, stroke: '#fff', 'stroke-width': 4 }, choice); });
+  function badge(cx, letter, title, sub, fill) {
+    var g = el('g', {}, choice);
+    el('rect', { x: cx - 138, y: 26, width: 276, height: 62, rx: 10, fill: fill }, g);
+    el('circle', { cx: cx - 106, cy: 57, r: 17, fill: '#fff' }, g);
+    var l = el('text', { x: cx - 106, y: 63, 'text-anchor': 'middle', class: 'se-letter' }, g); l.textContent = letter; l.setAttribute('fill', fill);
+    var t = el('text', { x: cx - 78, y: 53, class: 'se-t' }, g); t.textContent = title;
+    var u = el('text', { x: cx - 78, y: 74, class: 'se-sub' }, g); u.textContent = sub;
+    return g;
   }
-  badge(W / 4, 'Burn: fast, costly for everyone', '#cb3200');
-  badge(3 * W / 4, 'Manage: straw becomes a resource', '#2f7d6d');
+  var bA = badge(P / 2, 'A', 'Mix it into the soil', 'In-situ management', '#2f7d6d');
+  var bB = badge(P * 1.5, 'B', 'Cut and take it out', 'Ex-situ management', '#204b75');
+  var bC = badge(P * 2.5, 'C', 'Burn it', 'Fast, but costly for everyone', '#cb3200');
 
   /* ---------- UI ---------- */
   var cap = root.querySelector('.se-caption'), btn = root.querySelector('.se-play');
@@ -183,11 +208,11 @@
     }
     /* zoom on stubble */
     var z = ease(seg(time, 12, 13.5)) * (1 - ease(seg(time, 17.2, 18)));
-    var s = 1 + z * .9;
-    field.setAttribute('transform', 'translate(' + (480 - 480 * s) + ' ' + (GROUND - GROUND * s + z * 60) + ') scale(' + s + ')');
+    var s = 1 + z * 2.2;
+    field.setAttribute('transform', 'translate(' + (480 - 480 * s) + ' ' + (GROUND - GROUND * s + z * 30) + ') scale(' + s + ')');
     hills.setAttribute('opacity', .7 * (1 - z));
     labels.setAttribute('opacity', ease(seg(time, 13.4, 14.2)) * (1 - seg(time, 17.2, 17.8)));
-    var sa = stalks[18], sb = stalks[26];
+    var sa = stalks[20], sb = stalks[24];
     placeTag(tagA, sa.x, GROUND - 18, s, z);
     placeTag(tagB, sb.x + 11, GROUND - 4, s, z);
     tagA.g.setAttribute('opacity', ease(seg(time, 13.4, 14)));
@@ -203,22 +228,32 @@
     var co = ease(seg(time, 24, 24.8));
     choice.setAttribute('opacity', co);
     var ct = time - 24;
+    [bA, bB, bC].forEach(function (g, k) { var v = ease(seg(time, 24.4 + k * .5, 25 + k * .5)); g.setAttribute('opacity', v); g.setAttribute('transform', 'translate(0 ' + (1 - v) * -14 + ')'); });
+    var sink = ease(seg(time, 25, 27));
+    mixed.forEach(function (m) {
+      var x = 14 + m.k * 17, y = GROUND - 3 + sink * (16 + (m.k % 4) * 9);
+      m.p.setAttribute('d', 'M' + x + ' ' + y + ' l14 ' + (-2 - (m.k % 3)));
+    });
+    sprouts.forEach(function (sp, k) {
+      var x = 18 + k * 23, gh = 6 + 30 * ease(seg(time, 26.5 + (k % 5) * .2, 29 + (k % 5) * .2));
+      sp.setAttribute('d', 'M' + x + ' ' + GROUND + ' q-3 ' + (-gh / 2) + ' 2 ' + (-gh) + ' M' + x + ' ' + (GROUND - gh * .4) + ' q8 -6 12 -4');
+    });
+    var load = ease(seg(time, 25, 27.2));
+    bales.forEach(function (bg, k) { bg.setAttribute('transform', 'translate(' + (P + 40 + k * 86) + ' ' + GROUND + ')'); bg.setAttribute('opacity', 1 - ease(seg(time, 26.2 + k * .25, 26.8 + k * .25))); });
+    truck.setAttribute('transform', 'translate(' + (P - 190 + load * 210 + ease(seg(time, 27.4, 30)) * 260) + ' 0)');
+    arrow.setAttribute('opacity', ease(seg(time, 27.4, 28)));
     flames.forEach(function (f, k) {
-      var fx = 40 + k * 48, fh = 40 + 26 * Math.abs(Math.sin(time * 5 + k)) + (k % 3) * 8;
+      var fx = 2 * P + 34 + k * 52, fh = 40 + 26 * Math.abs(Math.sin(time * 5 + k)) + (k % 3) * 8;
       f.setAttribute('d', 'M' + (fx - 18) + ' ' + GROUND + ' Q' + (fx - 12) + ' ' + (GROUND - fh * .6) + ' ' + (fx + Math.sin(time * 6 + k) * 6) + ' ' + (GROUND - fh) + ' Q' + (fx + 12) + ' ' + (GROUND - fh * .6) + ' ' + (fx + 18) + ' ' + GROUND + 'Z');
     });
     smoke.forEach(function (sm) {
       var ph = ((ct * .35 + sm.seed) % 1 + 1) % 1;
-      sm.c.setAttribute('cx', 40 + (sm.seed * 97) % 400 + ph * 60);
-      sm.c.setAttribute('cy', GROUND - 40 - ph * 260);
-      sm.c.setAttribute('r', 14 + ph * 34);
+      sm.c.setAttribute('cx', 2 * P + 30 + (sm.seed * 97) % 260 + ph * 40);
+      sm.c.setAttribute('cy', GROUND - 40 - ph * 200);
+      sm.c.setAttribute('r', 12 + ph * 30);
       sm.c.setAttribute('opacity', ct > 0 ? .5 * (1 - ph) : 0);
     });
     hazeR.setAttribute('opacity', clamp(ct / 4, 0, 1));
-    sprouts.forEach(function (sp, k) {
-      var x = W / 2 + 22 + k * 20, gh = 10 + 26 * ease(seg(time, 25 + (k % 5) * .25, 28 + (k % 5) * .25));
-      sp.setAttribute('d', 'M' + x + ' ' + GROUND + ' q-3 ' + (-gh / 2) + ' 2 ' + (-gh) + ' M' + x + ' ' + (GROUND - gh * .4) + ' q8 -6 12 -4');
-    });
     /* ui */
     var idx = 0; SCENES.forEach(function (sc, k) { if (time >= sc.t) idx = k; });
     if (cap.dataset.i !== String(idx)) { cap.dataset.i = idx; cap.classList.remove('in'); void cap.offsetWidth; cap.textContent = SCENES[idx].cap; cap.classList.add('in'); }

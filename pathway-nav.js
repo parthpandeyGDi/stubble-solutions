@@ -20,7 +20,7 @@
       code: "03",
       title: "System Enablers",
       note: "Change incentives and choices",
-      links: [["Agricultural Reforms", "agri-reforms.html"], ["Behaviour Change", "behaviour-change.html"], ["Review and Monitoring", "review-and-monitoring.html"]],
+      links: [["Agricultural Reforms", "agri-reforms.html"], ["Behaviour Change", "behaviour-change.html"], ["Governance and Monitoring", "governance-and-monitoring.html"]],
     },
   ];
 
@@ -36,7 +36,7 @@
 
   nav.className = "pathway-nav";
   nav.setAttribute("aria-label", "Pathway navigation");
-  nav.innerHTML = `<a href="index.html#why">The Crisis</a><a href="why-it-persists.html">Why It Persists</a><details class="pathway-menu"><summary class="pathway-trigger"><span>Pathway Library</span></summary><div class="pathway-panel"><span class="pathway-panel-label">Explore the complete framework</span>${bucketMarkup}</div></details>`;
+  nav.innerHTML = `<a href="index.html#why">The Scale</a><a href="why-it-persists.html">Why It Persists</a><details class="pathway-menu"><summary class="pathway-trigger"><span>Pathway Library</span></summary><div class="pathway-panel"><span class="pathway-panel-label">Explore the complete framework</span>${bucketMarkup}</div></details>`;
 
   const oldCta = header.querySelector(":scope > .top-cta");
   if (oldCta) {
