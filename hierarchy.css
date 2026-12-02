@@ -372,3 +372,10 @@ html,body{overflow-x:clip}
 @media(max-width:1100px){.mn-grid{grid-template-columns:1fr 1fr}.mn-breakdown{grid-column:1/-1}}
 @media(max-width:600px){.mn-grid{grid-template-columns:1fr}.mn-bar{grid-template-columns:1fr auto}.mn-bar i{grid-column:1/-1;grid-row:2}}
 #challenges .is-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:700px){#challenges .is-evidence-grid{grid-template-columns:1fr!important}}
+
+/* ===== Framework: E styled like the pillars ===== */
+.fh-basewrap{padding:0 20px 22px;background:#f3f5f6;border-left:1px solid #e1e6e9;border-right:1px solid #e1e6e9}
+.fh-e{--c:#8a5a24}
+.fh-e .fh-capital small{margin-left:auto;color:#f3dcc0;font-size:13px}
+.fh-shaft.fh-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.fh-shaft.fh-row{grid-template-columns:1fr}.fh-e .fh-capital{flex-wrap:wrap}.fh-e .fh-capital small{margin-left:44px;width:100%}}
