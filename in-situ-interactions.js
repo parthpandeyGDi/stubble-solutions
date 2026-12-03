@@ -25,7 +25,7 @@ function accessibleTabs(buttons, activate) {
 
 const explorer = document.querySelector("#machine-explorer");
 if (explorer) {
-  const rows = [...document.querySelectorAll(".is-table tbody tr")];
+  const rows = [...document.querySelectorAll(".is-machine-data tbody tr")];
   const tabs = element("div", "is-machine-tabs");
   tabs.setAttribute("role", "tablist");
   tabs.setAttribute("aria-label", "Choose a crop-residue machine");
@@ -54,21 +54,19 @@ if (explorer) {
     const cells = [...row.querySelectorAll("td")];
     panel.setAttribute("aria-labelledby", buttons[index].id);
     panel.replaceChildren();
-    panel.append(element("span", "is-machine-role", cells[1].textContent.trim()));
-    panel.append(element("h3", "", row.querySelector("th").childNodes[0].textContent.trim()));
+        panel.append(element("h3", "", row.querySelector("th").childNodes[0].textContent.trim()));
     const list = element("dl");
-    [["What it does", cells[0].textContent], ["What to plan for", cells[2].textContent]].forEach(([label, value]) => {
+    [["What it does", cells[0].textContent], ["Where it fits", cells[1].textContent], ["Stage of cropping", cells[2].textContent], ["What to plan for", cells[3].textContent]].forEach(([label, value]) => {
       const item = element("div");
       item.append(element("dt", "", label), element("dd", "", value.trim()));
       list.append(item);
     });
-    panel.append(list, element("p", "is-machine-next", "Explore another machine or open the full comparison below."));
+    panel.append(list, element("p", "is-machine-next", "Select another machine to compare."));
   }
   explorer.append(tabs, panel);
   explorer.hidden = false;
   accessibleTabs(buttons, activate);
   activate(0);
-  document.querySelector(".is-full-comparison").open = false;
 }
 
 const process = document.querySelector(".is-process");

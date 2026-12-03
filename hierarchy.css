@@ -379,3 +379,5 @@ html,body{overflow-x:clip}
 .fh-e .fh-capital small{margin-left:auto;color:#f3dcc0;font-size:13px}
 .fh-shaft.fh-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.fh-shaft.fh-row{grid-template-columns:1fr}.fh-e .fh-capital{flex-wrap:wrap}.fh-e .fh-capital small{margin-left:44px;width:100%}}
+.is-machine-explorer button,.is-machine-panel{font-family:"DM Sans",Arial,sans-serif}.is-machine-panel dl>div{padding:12px 0}
+.is-machine-panel dt,.is-machine-explorer button small{font-family:"DM Mono",monospace;letter-spacing:.05em}
