@@ -414,3 +414,31 @@ html,body{overflow-x:clip}
 .crm-fc-title{margin:0 0 14px;color:#16314a;font:700 18px/1.35 'DM Sans',Arial,sans-serif}
 .crm-flowchart{margin-top:26px}
 .is-route-symbol{font-family:"DM Sans",Arial,sans-serif!important;font-weight:700}
+.ss-why{margin:6px 0 14px;padding:0;list-style:none;display:grid;gap:9px}
+.ss-why li{padding-left:16px;position:relative;color:#33495a;font-size:14.5px;line-height:1.5}
+.ss-why li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;background:#cb3200}
+.ss-why b{color:#16314a}
+.ss-case aside>strong{display:none}
+.ss-bars{display:grid;gap:12px;margin:18px 0 14px}
+.ss-bars div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.ss-bars span{grid-column:1/-1;color:#ffe2d7;font-size:12.5px}
+.ss-bars i{display:block;height:14px;width:var(--w);background:#fff;border-radius:0 3px 3px 0}
+.ss-bars .ss-ref i{background:#16314a}
+.ss-bars b{color:#fff;font:700 15px/1 'DM Sans',Arial,sans-serif}
+.chc-ceew{margin:26px 0;padding:24px;background:#fff;border:1px solid #dfe5e7;border-top:4px solid #204b75}
+.chc-head h3{margin:8px 0 6px;color:#16314a;font-size:22px}
+.chc-head p{margin:0;color:#4d5f6b;font-size:14px}
+.chc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.chc-stats div{padding:14px;background:#f3f6f8;border-left:3px solid #204b75}
+.chc-stats strong{display:block;color:#cb3200;font:700 26px/1 'DM Sans',Arial,sans-serif;letter-spacing:-.03em}
+.chc-stats p{margin:6px 0 0;color:#33495a;font-size:13px;line-height:1.4}
+.chc-recs b{color:#16314a;font-size:15px}
+.chc-recs ul{margin:8px 0 10px;padding-left:18px;color:#33495a;font-size:14px;line-height:1.6}
+@media(max-width:900px){.chc-stats{grid-template-columns:1fr 1fr}}
+.is-punjab-bio{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.is-refreshed .is-punjab-bio .bio-cost{background:#fff!important;color:#16314a!important;border-top:4px solid #cb3200}
+.is-refreshed .is-punjab-bio .bio-cost>strong{color:#cb3200!important}
+.is-refreshed .is-punjab-bio .bio-cost p,.is-refreshed .is-punjab-bio .bio-cost .is-label,.is-refreshed .is-punjab-bio .bio-cost h3{color:#33495a!important}
+.is-refreshed .is-punjab-bio .bio-cost h3{color:#16314a!important}
+.is-refreshed .is-punjab-bio .bio-cost a{color:#1d5f86!important}
+@media(max-width:900px){.is-punjab-bio{grid-template-columns:1fr!important}}
