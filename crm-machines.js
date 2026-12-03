@@ -1,0 +1,131 @@
+(function () {
+  const host = document.querySelector('.mf');
+  if (!host) return;
+  const JOBS = [
+    { n: 1, t: 'Spread the Straw', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.' },
+    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.' },
+    { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.' }
+  ];
+  const M = [
+    { j: 0, name: 'Super SMS', tag: 'Fitted on the combine', v: 'combine', imp: 'sms', out: 'spread', what: 'Chops and spreads loose straw as the paddy is harvested.', stage: 'During paddy harvest', plan: 'Not a sowing machine; another machine must follow.', result: 'Straw spread evenly' },
+    { j: 0, name: 'Straw chopper / mulcher', tag: 'Tractor-drawn', v: 'tractor', imp: 'mulcher', out: 'spread', what: 'Cuts the straw into small pieces and spreads it evenly.', stage: 'After harvest, before sowing', plan: 'Chopping alone is not sowing; plan the next machine.', result: 'Straw chopped and spread' },
+    { j: 1, name: 'Happy Seeder', tag: 'Tractor-drawn', v: 'tractor', imp: 'tines', out: 'mulch', what: 'Sows wheat through the straw, which stays on top as mulch.', stage: 'At wheat sowing', plan: 'Needs evenly spread straw and correct settings.', result: 'Seed in soil, straw on top' },
+    { j: 1, name: 'Surface Seeder', tag: 'Tractor-drawn, 40 hp', v: 'tractor', imp: 'surface', out: 'surface', what: 'Broadcasts seed and fertiliser, then cuts and spreads straw over it.', stage: 'At wheat sowing', plan: 'Must be irrigated straight after sowing.', result: 'Seed on surface, under straw' },
+    { j: 1, name: 'Smart Seeder', tag: 'Tractor-drawn', v: 'tractor', imp: 'strip', out: 'strip', what: 'Tills narrow strips for the seed and leaves the rest as mulch.', stage: 'At wheat sowing', plan: 'Built for fields with a heavy straw load.', result: 'Tilled seed strips, mulch between' },
+    { j: 2, name: 'Super Seeder', tag: 'High-hp tractor', v: 'tractor', imp: 'rotor', out: 'mixed', what: 'Mixes the straw into the soil and sows wheat in one pass.', stage: 'At wheat sowing', plan: 'Needs a powerful tractor; check the full running cost.', result: 'Straw mixed in, seed sown' },
+    { j: 2, name: 'Hydraulic reversible MB plough', tag: 'High-hp tractor', v: 'tractor', imp: 'plough', out: 'buried', what: 'Turns the soil over and buries the straw under it.', stage: 'After harvest, before sowing', plan: 'Wheat is sown in a separate pass afterwards.', result: 'Straw buried deep' }
+  ];
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 560, H = 270, G = 196;
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function rnd(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+
+  function scene(m, col) {
+    const svg = el('svg', { viewBox: `0 44 ${W} ${H - 44}`, role: 'img', 'aria-label': m.name + ': ' + m.result });
+    const defs = el('defs', {}, svg);
+    const sky = el('linearGradient', { id: 'mxsky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: 0, 'stop-color': '#e6eff4' }, sky); el('stop', { offset: 1, 'stop-color': '#f7f3ea' }, sky);
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#mxsky)' }, svg);
+    el('circle', { cx: 300, cy: 84, r: 16, fill: '#f2c96b', opacity: .6 }, svg);
+    // soil
+    el('rect', { x: 0, y: G, width: W, height: H - G, fill: '#8b6a45' }, svg);
+    el('rect', { x: 0, y: G, width: W, height: 6, fill: '#6f5233' }, svg);
+    const r = rnd(m.name.length * 7 + 3);
+    const split = m.v === 'combine' ? 205 : 215; // treated field to the left of this x
+    // untreated field ahead (right): standing stubble + loose straw
+    for (let x = split + 150; x < W; x += 11) {
+      el('line', { x1: x, y1: G, x2: x + (r() - .5) * 3, y2: G - 16 - r() * 8, stroke: '#c79a3c', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      if (r() > .4) el('line', { x1: x - 6, y1: G - 3 - r() * 4, x2: x + 10, y2: G - 6 - r() * 5, stroke: '#e3c477', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg);
+    }
+    // treated field behind (left)
+    const T = el('g', {}, svg);
+    const straw = (x, y, len, ang, w) => el('line', { x1: x, y1: y, x2: x + Math.cos(ang) * len, y2: y + Math.sin(ang) * len, stroke: '#e0bd68', 'stroke-width': w || 2.4, 'stroke-linecap': 'round' }, T);
+    const seed = (x, y) => el('ellipse', { cx: x, cy: y, rx: 3.2, ry: 2.2, fill: '#f4e2a6', stroke: '#9b7a2c', 'stroke-width': .8 }, T);
+    const sprout = (x) => { el('path', { d: `M${x} ${G} q-1 -10 -6 -16 M${x} ${G} q2 -12 7 -18`, stroke: '#4f9a4a', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }, T); };
+    const o = m.out;
+    if (o === 'spread') {
+      for (let x = 6; x < split; x += 6) straw(x, G - 1 - r() * 4, 7 + r() * 5, (r() - .5) * .7, 2.2);
+    } else if (o === 'mulch' || o === 'surface') {
+      for (let x = 10; x < split; x += 26) { seed(x + 6, o === 'mulch' ? G + 14 : G + 2); if (x < split - 60) sprout(x + 6); }
+      for (let x = 4; x < split; x += 7) straw(x, G - 3 - r() * 5, 12 + r() * 8, (r() - .5) * .5, 2.6);
+    } else if (o === 'strip') {
+      for (let x = 8; x < split; x += 40) {
+        el('rect', { x: x, y: G, width: 14, height: 22, fill: '#a07b50' }, T);
+        for (let k = 0; k < 4; k++) straw(x + 1 + r() * 11, G + 4 + r() * 14, 4 + r() * 3, r() * 3, 1.8);
+        seed(x + 7, G + 14); if (x < split - 60) sprout(x + 7);
+        for (let k = x + 16; k < x + 38 && k < split; k += 6) straw(k, G - 3 - r() * 4, 9 + r() * 5, (r() - .5) * .5, 2.4);
+      }
+    } else if (o === 'mixed') {
+      el('rect', { x: 0, y: G, width: split, height: 34, fill: '#a07b50' }, T);
+      for (let k = 0; k < split / 3.2; k++) straw(r() * split, G + 4 + r() * 26, 4 + r() * 6, r() * 3.1, 1.9);
+      for (let x = 14; x < split; x += 28) { seed(x, G + 12); if (x < split - 60) sprout(x); }
+    } else if (o === 'buried') {
+      for (let x = 0; x < split; x += 34) el('path', { d: `M${x} ${G + 2} q17 -12 34 0`, fill: '#a07b50', stroke: '#6f5233', 'stroke-width': 1.5 }, T);
+      el('rect', { x: 0, y: G + 2, width: split, height: 26, fill: '#a07b50' }, T);
+      for (let k = 0; k < split / 5; k++) straw(r() * split, G + 36 + r() * 12, 6 + r() * 7, (r() - .5) * .6, 2);
+    }
+    // vehicle
+    const V = el('g', {}, svg);
+    const wheel = (cx, cy, rr) => { el('circle', { cx, cy, r: rr, fill: '#26323a' }, V); el('circle', { cx, cy, r: rr * .45, fill: '#9aa6ad' }, V); };
+    if (m.v === 'combine') {
+      el('rect', { x: 220, y: 108, width: 160, height: 66, rx: 6, fill: col }, V);
+      el('rect', { x: 320, y: 70, width: 56, height: 44, rx: 5, fill: col }, V);
+      el('rect', { x: 330, y: 78, width: 38, height: 24, rx: 3, fill: '#cfe3ee' }, V);
+      el('rect', { x: 236, y: 92, width: 60, height: 18, rx: 3, fill: '#16314a' }, V);
+      el('rect', { x: 380, y: 160, width: 74, height: 14, fill: '#3b4b55' }, V);
+      el('circle', { cx: 430, cy: 150, r: 15, fill: 'none', stroke: '#3b4b55', 'stroke-width': 3 }, V);
+      wheel(352, 172, 26); wheel(250, 180, 17);
+      // SMS at rear
+      el('rect', { x: 196, y: 140, width: 26, height: 36, rx: 3, fill: '#cb3200' }, V);
+      for (let k = 0; k < 7; k++) straw(160 + r() * 34, 150 + r() * 34, 6 + r() * 5, (r() - .5) * 2, 2);
+    } else {
+      el('rect', { x: 330, y: 132, width: 106, height: 46, rx: 6, fill: col }, V);
+      el('rect', { x: 352, y: 90, width: 56, height: 46, rx: 5, fill: col }, V);
+      el('rect', { x: 360, y: 98, width: 40, height: 28, rx: 3, fill: '#cfe3ee' }, V);
+      el('rect', { x: 420, y: 112, width: 5, height: 22, fill: '#26323a' }, V);
+      wheel(362, 172, 30); wheel(420, 182, 18);
+      el('rect', { x: 296, y: 160, width: 36, height: 6, fill: '#26323a' }, V);
+      const I = m.imp, ix = 222;
+      if (I === 'mulcher') { el('rect', { x: ix, y: 148, width: 76, height: 34, rx: 4, fill: '#cb3200' }, V); for (let k = 0; k < 5; k++) el('line', { x1: ix + 8 + k * 14, y1: 184, x2: ix + 12 + k * 14, y2: 192, stroke: '#26323a', 'stroke-width': 3 }, V); }
+      if (I === 'tines') { el('rect', { x: ix, y: 140, width: 76, height: 24, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 8, y: 124, width: 40, height: 18, rx: 3, fill: '#e3c477' }, V); for (let k = 0; k < 5; k++) el('line', { x1: ix + 8 + k * 15, y1: 164, x2: ix + 6 + k * 15, y2: G + 12, stroke: '#26323a', 'stroke-width': 3 }, V); }
+      if (I === 'surface') { el('rect', { x: ix, y: 150, width: 76, height: 32, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 6, y: 124, width: 30, height: 26, rx: 3, fill: '#e3c477' }, V); el('rect', { x: ix + 40, y: 124, width: 30, height: 26, rx: 3, fill: '#d9d4c6' }, V); for (let k = 0; k < 6; k++) seed(ix + 6 + r() * 60, 186 + r() * 8); }
+      if (I === 'strip') { el('rect', { x: ix, y: 140, width: 76, height: 26, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 8, y: 122, width: 40, height: 18, rx: 3, fill: '#e3c477' }, V); for (let k = 0; k < 3; k++) el('circle', { cx: ix + 14 + k * 24, cy: 180, r: 10, fill: 'none', stroke: '#26323a', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, V); }
+      if (I === 'rotor') { el('rect', { x: ix - 4, y: 136, width: 84, height: 30, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 8, y: 118, width: 40, height: 20, rx: 3, fill: '#e3c477' }, V); el('circle', { cx: ix + 38, cy: 182, r: 16, fill: 'none', stroke: '#26323a', 'stroke-width': 4, 'stroke-dasharray': '6 4' }, V); }
+      if (I === 'plough') { el('rect', { x: ix + 10, y: 140, width: 66, height: 10, fill: '#26323a' }, V); for (let k = 0; k < 3; k++) el('path', { d: `M${ix + 14 + k * 22} 150 q14 10 4 ${G + 18 - 150}`, fill: 'none', stroke: '#cb3200', 'stroke-width': 6, 'stroke-linecap': 'round' }, V); }
+    }
+    // labels
+    const lab = (x, txt, anchor) => { const t = el('text', { x, y: 66, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 12, 'font-family': 'DM Mono, monospace', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };
+    lab(14, '← FIELD AFTER', 'start'); lab(W - 14, 'FIELD BEFORE →', 'end');
+    el('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, stroke: col, 'stroke-width': 3 }, svg);
+    return svg;
+  }
+
+  const root = document.createElement('div'); root.className = 'mx';
+  const rail = document.createElement('div'); rail.className = 'mx-rail'; rail.setAttribute('role', 'tablist'); rail.setAttribute('aria-label', 'CRM machines by job');
+  const buttons = [];
+  JOBS.forEach((job, ji) => {
+    const seg = document.createElement('div'); seg.className = 'mx-seg'; seg.style.setProperty('--c', job.c);
+    seg.innerHTML = `<div class="mx-seg-head"><span>Step ${job.n}</span><b>${job.t}</b><small>${job.when}</small></div>`;
+    const row = document.createElement('div'); row.className = 'mx-chips';
+    M.forEach((m, i) => { if (m.j !== ji) return; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); row.appendChild(b); buttons[i] = b; });
+    seg.appendChild(row); rail.appendChild(seg);
+  });
+  const panel = document.createElement('div'); panel.className = 'mx-panel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
+  root.append(rail, panel);
+  function show(i) {
+    const m = M[i], job = JOBS[m.j];
+    buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    panel.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
+    panel.innerHTML = '';
+    const art = document.createElement('div'); art.className = 'mx-art'; art.appendChild(scene(m, job.c));
+    const cap = document.createElement('p'); cap.className = 'mx-result'; cap.innerHTML = '<span>Result</span>' + m.result; art.appendChild(cap);
+    const info = document.createElement('div'); info.className = 'mx-info';
+    info.innerHTML = `<span class="mx-job">Step ${job.n} · ${job.t}</span><h3>${m.name}</h3><em>${m.tag}</em><p class="mx-what">${m.what}</p><dl><div><dt>Stage</dt><dd>${m.stage}</dd></div><div><dt>Plan for</dt><dd>${m.plan}</dd></div></dl><p class="mx-count">${i + 1} of ${M.length} machines</p>`;
+    panel.append(art, info);
+  }
+  buttons.forEach((b, i) => b.addEventListener('keydown', e => {
+    const n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!n) return; e.preventDefault(); const k = (i + n + M.length) % M.length; show(k); buttons[k].focus();
+  }));
+  host.after(root); host.hidden = true; show(0);
+})();
