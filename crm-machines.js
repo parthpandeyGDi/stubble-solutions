@@ -94,7 +94,7 @@
       if (I === 'plough') { el('rect', { x: ix + 10, y: 140, width: 66, height: 10, fill: '#26323a' }, V); for (let k = 0; k < 3; k++) el('path', { d: `M${ix + 14 + k * 22} 150 q14 10 4 ${G + 18 - 150}`, fill: 'none', stroke: '#cb3200', 'stroke-width': 6, 'stroke-linecap': 'round' }, V); }
     }
     // labels
-    const lab = (x, txt, anchor) => { const t = el('text', { x, y: 66, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 12, 'font-family': 'DM Mono, monospace', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };
+    const lab = (x, txt, anchor) => { const t = el('text', { x, y: 66, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 10, 'font-family': 'DM Mono, monospace', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };
     lab(14, '← FIELD AFTER', 'start'); lab(W - 14, 'FIELD BEFORE →', 'end');
     el('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, stroke: col, 'stroke-width': 3 }, svg);
     return svg;
@@ -112,22 +112,24 @@
     const list = document.createElement('div'); list.className = 'mx-btns';
     M.forEach((m, i) => { if (m.j !== ji) return; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); list.appendChild(b); buttons[i] = b; });
     seg.appendChild(list); rail.appendChild(seg); segs.push(seg);
+    seg.querySelector('summary').addEventListener('click', e => { e.preventDefault(); const cur = M.findIndex((mm, k) => buttons[k] && buttons[k].getAttribute('aria-selected') === 'true'); if (cur >= 0 && M[cur].j === ji) return; show(M.findIndex(mm => mm.j === ji)); });
   });
   const panel = document.createElement('div'); panel.className = 'mx-panel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
   root.append(rail, panel);
   function show(i) {
     const m = M[i], job = JOBS[m.j];
     buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-    segs.forEach((sg, k) => { if (k === m.j) sg.open = true; });
+    segs.forEach((sg, k) => { sg.open = k === m.j; sg.classList.toggle('is-active', k === m.j); });
     root.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
     panel.innerHTML = '';
     const head = document.createElement('div'); head.className = 'mx-head';
     head.innerHTML = `<div><span class="mx-job">Step ${job.n} · ${job.t}</span><h3>${m.name}</h3><p class="mx-what">${m.what}</p></div>` + (m.n ? `<div class="mx-num"><strong>${m.n}</strong><span>bought by Punjab farmers in the 2026 season</span></div>` : '');
     const art = document.createElement('div'); art.className = 'mx-art'; art.appendChild(scene(m, job.c));
     const cyc = document.createElement('div'); cyc.className = 'mx-cycle';
-    cyc.innerHTML = '<span class="mx-lab">When in the crop cycle</span><ol>' + PH.map((p, k) => `<li class="${m.ph.includes(k) ? 'on' : ''}"><b>${p[0]}</b><small>${p[1]}</small></li>`).join('') + '</ol>';
+    cyc.innerHTML = '<span class="mx-lab">When it is used in the crop cycle</span><ol>' + PH.map((p, k) => `<li class="${m.ph.includes(k) ? 'on' : ''}"><b>${p[0]}</b><small>${p[1]}</small>${m.ph.includes(k) ? '<em>Used here</em>' : ''}</li>`).join('') + '</ol>';
     const facts = document.createElement('dl'); facts.className = 'mx-facts';
-    facts.innerHTML = `<div><dt>Result in the field</dt><dd>${m.result}</dd></div><div><dt>Power</dt><dd>${m.tag}</dd></div><div><dt>Plan for</dt><dd>${m.plan}</dd></div>`;
+    const ic = { r: '<svg viewBox="0 0 20 20"><path d="M3 15h14M5 15c1-4 3-6 5-9 2 3 4 5 5 9"/></svg>', p: '<svg viewBox="0 0 20 20"><circle cx="7" cy="13" r="4"/><circle cx="15" cy="14" r="2.5"/><path d="M7 9V4h6v6"/></svg>', a: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v5M10 14h.01"/></svg>' };
+    facts.innerHTML = `<div><i>${ic.r}</i><dt>Result in the field</dt><dd>${m.result}</dd></div><div><i>${ic.p}</i><dt>What pulls it</dt><dd>${m.tag}</dd></div><div><i>${ic.a}</i><dt>Plan for</dt><dd>${m.plan}</dd></div>`;
     const body = document.createElement('div'); body.className = 'mx-body'; body.append(art, cyc, facts); panel.append(head, body);
   }
   buttons.forEach((b, i) => b.addEventListener('keydown', e => {
