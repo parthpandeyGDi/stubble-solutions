@@ -104,17 +104,21 @@
   const root = document.createElement('div'); root.className = 'mx mx2';
   const rail = document.createElement('div'); rail.className = 'mx-rail'; rail.setAttribute('role', 'tablist'); rail.setAttribute('aria-orientation', 'vertical'); rail.setAttribute('aria-label', 'CRM machines by job');
   const buttons = [];
+  const segs = [];
   JOBS.forEach((job, ji) => {
-    const seg = document.createElement('div'); seg.className = 'mx-seg'; seg.style.setProperty('--c', job.c);
-    seg.innerHTML = `<div class="mx-seg-head"><i>${job.n}</i><div><b>${job.t}</b><small>${job.d}</small></div></div>`;
-    M.forEach((m, i) => { if (m.j !== ji) return; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); seg.appendChild(b); buttons[i] = b; });
-    rail.appendChild(seg);
+    const seg = document.createElement('details'); seg.className = 'mx-seg'; seg.style.setProperty('--c', job.c);
+    const cnt = M.filter(m => m.j === ji).length;
+    seg.innerHTML = `<summary class="mx-seg-head"><i>${job.n}</i><div><b>${job.t}</b><small>${job.d}</small></div><em>${cnt}</em></summary>`;
+    const list = document.createElement('div'); list.className = 'mx-btns';
+    M.forEach((m, i) => { if (m.j !== ji) return; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); list.appendChild(b); buttons[i] = b; });
+    seg.appendChild(list); rail.appendChild(seg); segs.push(seg);
   });
   const panel = document.createElement('div'); panel.className = 'mx-panel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
   root.append(rail, panel);
   function show(i) {
     const m = M[i], job = JOBS[m.j];
     buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    segs.forEach((sg, k) => { if (k === m.j) sg.open = true; });
     root.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
     panel.innerHTML = '';
     const head = document.createElement('div'); head.className = 'mx-head';
@@ -124,11 +128,11 @@
     cyc.innerHTML = '<span class="mx-lab">When in the crop cycle</span><ol>' + PH.map((p, k) => `<li class="${m.ph.includes(k) ? 'on' : ''}"><b>${p[0]}</b><small>${p[1]}</small></li>`).join('') + '</ol>';
     const facts = document.createElement('dl'); facts.className = 'mx-facts';
     facts.innerHTML = `<div><dt>Result in the field</dt><dd>${m.result}</dd></div><div><dt>Power</dt><dd>${m.tag}</dd></div><div><dt>Plan for</dt><dd>${m.plan}</dd></div>`;
-    panel.append(head, art, cyc, facts);
+    const body = document.createElement('div'); body.className = 'mx-body'; body.append(art, cyc, facts); panel.append(head, body);
   }
   buttons.forEach((b, i) => b.addEventListener('keydown', e => {
     const n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
     if (!n) return; e.preventDefault(); const k = (i + n + M.length) % M.length; show(k); buttons[k].focus();
   }));
-  host.after(root); host.hidden = true; show(0);
+  host.after(root); host.remove(); show(0);
 })();
