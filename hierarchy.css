@@ -498,3 +498,33 @@ html,body{overflow-x:clip}
 .alg-bal ul{margin:0;padding-left:16px;color:#33495a;font-size:13px;line-height:1.5}
 @media(max-width:900px){.alg-cats,.alg-village{grid-template-columns:1fr}.alg{padding:18px}}
 @media(max-width:480px){.alg-split{grid-template-columns:1fr}}
+
+/* ===== Site-wide tidy: single-line headings, no forced gaps, boxes sized to content ===== */
+h1,h2,.is-section-head h2,.ex-section h2,.path-section h2{max-width:none!important}
+/* cards: size to content */
+.why-grid article,.research-grid a,.model-head article,.uses-grid article,.benefit-icons article,.benefit-icons h4,.model-row p,.opportunity-row>div,.revenue-models article,.plant-model .snapshot-grid div,
+.market-card,.work-grid article,.consequence-grid article,.pressure-flow article,.lever-grid article,.structural .lever-grid article,.biochar-feature,.pathways-expanded .biochar-feature,.cause-chain article,
+.punjab-numbers article,.punjab-numbers span,.crisis-chain article,.impact-grid article,.solution-levels article,.pathway-roadmap article,.is-route,.is-refreshed .is-route,.process-grid article,.path-tab-list button,
+.evidence-card,.ex-route,.ex-route>p,.cbg-value-grid article,.cbg-process-panel,.policy-timeline p,.boiler-value-grid article,.boiler-process-panel,.is-process-button,.benefit-card,.impact-metrics,.contact,
+.source-item,.decision-steps article,.ex-method-tabs button,footer{min-height:0!important}
+.path-tabs,.ex-method-explorer,.decision-map{min-height:0!important}
+.photo-band,.photo-band>img,.boiler-photo-band,.boiler-photo-band img{min-height:280px!important}
+/* heroes: shorter */
+.ex-hero,.cbg-hero,.boiler-hero,.path-hero,.rm-page .ex-hero{min-height:440px!important}
+.is-refreshed .is-photo-hero{min-height:420px!important}.is-refreshed .is-photo-hero.is-compact{min-height:360px!important}
+.hero{min-height:0!important}
+/* section spacing */
+.is-section,.is-refreshed .is-section,.ex-section,.path-section,.why-section,.problem-section,.framework-section,.pathways-section,.work,.diagnosis-teaser,.solution-logic,.costs-section,.cbg-gdi,.summary,.next,.path-next,.ex-next,.is-next,.se-section,.rc-section,.fw-section{padding-top:64px!important;padding-bottom:64px!important}
+.why-section{padding-bottom:0!important}
+.is-section-head{margin-bottom:24px!important;gap:28px!important}
+.is-section-head h2{margin-bottom:10px!important}
+@media(max-width:800px){.is-section,.is-refreshed .is-section,.ex-section,.path-section,.why-section,.problem-section,.framework-section,.pathways-section,.work,.diagnosis-teaser,.solution-logic,.costs-section,.cbg-gdi,.summary,.next,.path-next,.ex-next,.is-next,.se-section,.rc-section,.fw-section{padding-top:44px!important;padding-bottom:44px!important}.why-section{padding-bottom:0!important}}
+.section,.rm-section{padding-top:64px!important;padding-bottom:64px!important}
+@media(max-width:800px){.section,.rm-section{padding-top:44px!important;padding-bottom:44px!important}}
+/* headings sized so they read on one line */
+.hero h1,.is-hero h1,.is-photo-hero h1,.cbg-hero h1,.boiler-hero h1,.ex-hero h1,.path-hero h1,.hero-copy h1,.cbg-hero-copy h1,.boiler-hero-copy h1,.ex-hero-grid h1,.is-hero-grid h1{font-size:clamp(30px,3.3vw,48px)!important;line-height:1.12!important}
+.summary,.section-intro.split,.next-grid,.sources-method{grid-template-columns:1fr!important;gap:14px!important}
+.path-next h2,.ex-next h2,.page-next h2,.next h2,.summary h2,.section-intro h2,.sources-method h2,.is-next h2{font-size:clamp(22px,2.3vw,32px)!important;line-height:1.2!important}
+.path-next .container,.ex-next .container,.is-next .container{gap:24px}
+.ex-hero-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+@media(max-width:980px){.ex-hero-grid{grid-template-columns:1fr!important}}
