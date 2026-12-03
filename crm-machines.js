@@ -7,13 +7,13 @@
     { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.' }
   ];
   const M = [
-    { j: 0, name: 'Super SMS', tag: 'Fitted on the combine', v: 'combine', imp: 'sms', out: 'spread', what: 'Chops and spreads loose straw as the paddy is harvested.', stage: 'During paddy harvest', plan: 'Not a sowing machine; another machine must follow.', result: 'Straw spread evenly' },
-    { j: 0, name: 'Straw chopper / mulcher', tag: 'Tractor-drawn', v: 'tractor', imp: 'mulcher', out: 'spread', what: 'Cuts the straw into small pieces and spreads it evenly.', stage: 'After harvest, before sowing', plan: 'Chopping alone is not sowing; plan the next machine.', result: 'Straw chopped and spread' },
-    { j: 1, name: 'Happy Seeder', tag: 'Tractor-drawn', v: 'tractor', imp: 'tines', out: 'mulch', what: 'Sows wheat through the straw, which stays on top as mulch.', stage: 'At wheat sowing', plan: 'Needs evenly spread straw and correct settings.', result: 'Seed in soil, straw on top' },
-    { j: 1, name: 'Surface Seeder', tag: 'Tractor-drawn, 40 hp', v: 'tractor', imp: 'surface', out: 'surface', what: 'Broadcasts seed and fertiliser, then cuts and spreads straw over it.', stage: 'At wheat sowing', plan: 'Must be irrigated straight after sowing.', result: 'Seed on surface, under straw' },
-    { j: 1, name: 'Smart Seeder', tag: 'Tractor-drawn', v: 'tractor', imp: 'strip', out: 'strip', what: 'Tills narrow strips for the seed and leaves the rest as mulch.', stage: 'At wheat sowing', plan: 'Built for fields with a heavy straw load.', result: 'Tilled seed strips, mulch between' },
-    { j: 2, name: 'Super Seeder', tag: 'High-hp tractor', v: 'tractor', imp: 'rotor', out: 'mixed', what: 'Mixes the straw into the soil and sows wheat in one pass.', stage: 'At wheat sowing', plan: 'Needs a powerful tractor; check the full running cost.', result: 'Straw mixed in, seed sown' },
-    { j: 2, name: 'Hydraulic reversible MB plough', tag: 'High-hp tractor', v: 'tractor', imp: 'plough', out: 'buried', what: 'Turns the soil over and buries the straw under it.', stage: 'After harvest, before sowing', plan: 'Wheat is sown in a separate pass afterwards.', result: 'Straw buried deep' }
+    { j: 0, name: 'Super SMS', tag: 'Fitted on the combine', v: 'combine', imp: 'sms', out: 'spread', ph:[0], what: 'Chops and spreads loose straw as the paddy is harvested.', stage: 'During paddy harvest', plan: 'Not a sowing machine; another machine must follow.', result: 'Straw spread evenly' },
+    { j: 0, name: 'Straw chopper / mulcher', tag: 'Tractor-drawn', v: 'tractor', imp: 'mulcher', out: 'spread', ph:[1], n:'1,721', what: 'Cuts the straw into small pieces and spreads it evenly.', stage: 'After harvest, before sowing', plan: 'Chopping alone is not sowing; plan the next machine.', result: 'Straw chopped and spread' },
+    { j: 1, name: 'Happy Seeder', tag: 'Tractor-drawn', v: 'tractor', imp: 'tines', out: 'mulch', ph:[2], what: 'Sows wheat through the straw, which stays on top as mulch.', stage: 'At wheat sowing', plan: 'Needs evenly spread straw and correct settings.', result: 'Seed in soil, straw on top' },
+    { j: 1, name: 'Surface Seeder', tag: 'Tractor-drawn, 40 hp', v: 'tractor', imp: 'surface', out: 'surface', ph:[1,2], what: 'Broadcasts seed and fertiliser, then cuts and spreads straw over it.', stage: 'At wheat sowing', plan: 'Must be irrigated straight after sowing.', result: 'Seed on surface, under straw' },
+    { j: 1, name: 'Smart Seeder', tag: 'Tractor-drawn', v: 'tractor', imp: 'strip', out: 'strip', ph:[2], what: 'Tills narrow strips for the seed and leaves the rest as mulch.', stage: 'At wheat sowing', plan: 'Built for fields with a heavy straw load.', result: 'Tilled seed strips, mulch between' },
+    { j: 2, name: 'Super Seeder', tag: 'High-hp tractor', v: 'tractor', imp: 'rotor', out: 'mixed', ph:[2], n:'14,274', what: 'Mixes the straw into the soil and sows wheat in one pass.', stage: 'At wheat sowing', plan: 'Needs a powerful tractor; check the full running cost.', result: 'Straw mixed in, seed sown' },
+    { j: 2, name: 'Hydraulic reversible MB plough', tag: 'High-hp tractor', v: 'tractor', imp: 'plough', out: 'buried', ph:[1], n:'1,346', what: 'Turns the soil over and buries the straw under it.', stage: 'After harvest, before sowing', plan: 'Wheat is sown in a separate pass afterwards.', result: 'Straw buried deep' }
   ];
   const NS = 'http://www.w3.org/2000/svg';
   const W = 560, H = 270, G = 196;
@@ -100,28 +100,31 @@
     return svg;
   }
 
-  const root = document.createElement('div'); root.className = 'mx';
-  const rail = document.createElement('div'); rail.className = 'mx-rail'; rail.setAttribute('role', 'tablist'); rail.setAttribute('aria-label', 'CRM machines by job');
+  const PH = [['Paddy harvest','Oct'],['Straw handling','Oct–Nov'],['Wheat sowing','Nov'],['Wheat grows','Dec–Apr']];
+  const root = document.createElement('div'); root.className = 'mx mx2';
+  const rail = document.createElement('div'); rail.className = 'mx-rail'; rail.setAttribute('role', 'tablist'); rail.setAttribute('aria-orientation', 'vertical'); rail.setAttribute('aria-label', 'CRM machines by job');
   const buttons = [];
   JOBS.forEach((job, ji) => {
     const seg = document.createElement('div'); seg.className = 'mx-seg'; seg.style.setProperty('--c', job.c);
-    seg.innerHTML = `<div class="mx-seg-head"><span>Step ${job.n}</span><b>${job.t}</b><small>${job.when}</small></div>`;
-    const row = document.createElement('div'); row.className = 'mx-chips';
-    M.forEach((m, i) => { if (m.j !== ji) return; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); row.appendChild(b); buttons[i] = b; });
-    seg.appendChild(row); rail.appendChild(seg);
+    seg.innerHTML = `<div class="mx-seg-head"><i>${job.n}</i><div><b>${job.t}</b><small>${job.d}</small></div></div>`;
+    M.forEach((m, i) => { if (m.j !== ji) return; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); seg.appendChild(b); buttons[i] = b; });
+    rail.appendChild(seg);
   });
   const panel = document.createElement('div'); panel.className = 'mx-panel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
   root.append(rail, panel);
   function show(i) {
     const m = M[i], job = JOBS[m.j];
     buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-    panel.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
+    root.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
     panel.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'mx-head';
+    head.innerHTML = `<div><span class="mx-job">Step ${job.n} · ${job.t}</span><h3>${m.name}</h3><p class="mx-what">${m.what}</p></div>` + (m.n ? `<div class="mx-num"><strong>${m.n}</strong><span>bought by Punjab farmers in the 2026 season</span></div>` : '');
     const art = document.createElement('div'); art.className = 'mx-art'; art.appendChild(scene(m, job.c));
-    const cap = document.createElement('p'); cap.className = 'mx-result'; cap.innerHTML = '<span>Result</span>' + m.result; art.appendChild(cap);
-    const info = document.createElement('div'); info.className = 'mx-info';
-    info.innerHTML = `<span class="mx-job">Step ${job.n} · ${job.t}</span><h3>${m.name}</h3><em>${m.tag}</em><p class="mx-what">${m.what}</p><dl><div><dt>Stage</dt><dd>${m.stage}</dd></div><div><dt>Plan for</dt><dd>${m.plan}</dd></div></dl><p class="mx-count">${i + 1} of ${M.length} machines</p>`;
-    panel.append(art, info);
+    const cyc = document.createElement('div'); cyc.className = 'mx-cycle';
+    cyc.innerHTML = '<span class="mx-lab">When in the crop cycle</span><ol>' + PH.map((p, k) => `<li class="${m.ph.includes(k) ? 'on' : ''}"><b>${p[0]}</b><small>${p[1]}</small></li>`).join('') + '</ol>';
+    const facts = document.createElement('dl'); facts.className = 'mx-facts';
+    facts.innerHTML = `<div><dt>Result in the field</dt><dd>${m.result}</dd></div><div><dt>Power</dt><dd>${m.tag}</dd></div><div><dt>Plan for</dt><dd>${m.plan}</dd></div>`;
+    panel.append(head, art, cyc, facts);
   }
   buttons.forEach((b, i) => b.addEventListener('keydown', e => {
     const n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
