@@ -2,9 +2,9 @@
   const host = document.querySelector('.mf');
   if (!host) return;
   const JOBS = [
-    { n: 1, t: 'Spread the Straw', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.' },
-    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.' },
-    { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.' }
+    { n: 1, t: 'Spread It', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.', loose: 'Chopped and scattered evenly', stand: 'Left standing (a mulcher can cut it)', done: 'The combine leaves loose straw in heaps. It is chopped and spread evenly, so the sowing machine does not clog.' },
+    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', loose: 'Stays on the surface as mulch', stand: 'Stays rooted; seed is sown between it', done: 'Wheat is sown straight into the field. Nothing is removed or buried; the straw becomes a mulch cover.' },
+    { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.', loose: 'Worked into the soil', stand: 'Uprooted and worked into the soil', done: 'The soil is tilled or turned over, so both the stubble and the loose straw end up inside the soil.' }
   ];
   const M = [
     { j: 0, name: 'Super SMS', pros: ['Spreads straw evenly as the paddy is cut, with no extra pass', 'Makes Happy, Smart and Surface Seeders work properly'], cons: ['Slows the combine and adds to harvesting cost', 'Does nothing on its own; a sowing machine must follow'], tag: 'Fitted on the combine', v: 'combine', imp: 'sms', out: 'spread', ph:[0], what: 'Chops and spreads loose straw as the paddy is harvested.', stage: 'During paddy harvest', plan: 'Not a sowing machine; another machine must follow.', result: 'Straw spread evenly' },
@@ -21,19 +21,19 @@
   function rnd(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
 
   function scene(m, col) {
-    const svg = el('svg', { viewBox: `0 44 ${W} ${H - 44}`, role: 'img', 'aria-label': m.name + ': ' + m.result });
+    const svg = el('svg', { style: 'overflow:visible', viewBox: `0 62 ${W} ${H - 62}`, role: 'img', 'aria-label': m.name + ': ' + m.result });
     const defs = el('defs', {}, svg);
     const sky = el('linearGradient', { id: 'mxsky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     el('stop', { offset: 0, 'stop-color': '#e6eff4' }, sky); el('stop', { offset: 1, 'stop-color': '#f7f3ea' }, sky);
-    el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#mxsky)' }, svg);
-    el('circle', { cx: 300, cy: 84, r: 16, fill: '#f2c96b', opacity: .6 }, svg);
+    el('rect', { x: -1200, y: 0, width: W + 2400, height: H, fill: 'url(#mxsky)' }, svg);
+    el('circle', { cx: 300, cy: 96, r: 13, fill: '#f2c96b', opacity: .6 }, svg);
     // soil
-    el('rect', { x: 0, y: G, width: W, height: H - G, fill: '#8b6a45' }, svg);
-    el('rect', { x: 0, y: G, width: W, height: 6, fill: '#6f5233' }, svg);
+    el('rect', { x: -1200, y: G, width: W + 2400, height: H - G, fill: '#8b6a45' }, svg);
+    el('rect', { x: -1200, y: G, width: W + 2400, height: 6, fill: '#6f5233' }, svg);
     const r = rnd(m.name.length * 7 + 3);
     const split = m.v === 'combine' ? 205 : 215; // treated field to the left of this x
     // untreated field ahead (right): standing stubble + loose straw
-    for (let x = split + 150; x < W; x += 11) {
+    for (let x = split + 150; x < W + 700; x += 11) {
       el('line', { x1: x, y1: G, x2: x + (r() - .5) * 3, y2: G - 16 - r() * 8, stroke: '#c79a3c', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
       if (r() > .4) el('line', { x1: x - 6, y1: G - 3 - r() * 4, x2: x + 10, y2: G - 6 - r() * 5, stroke: '#e3c477', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg);
     }
@@ -44,25 +44,25 @@
     const sprout = (x) => { el('path', { d: `M${x} ${G} q-1 -10 -6 -16 M${x} ${G} q2 -12 7 -18`, stroke: '#4f9a4a', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }, T); };
     const o = m.out;
     if (o === 'spread') {
-      for (let x = 6; x < split; x += 6) straw(x, G - 1 - r() * 4, 7 + r() * 5, (r() - .5) * .7, 2.2);
+      for (let x = -700; x < split; x += 6) straw(x, G - 1 - r() * 4, 7 + r() * 5, (r() - .5) * .7, 2.2);
     } else if (o === 'mulch' || o === 'surface') {
-      for (let x = 10; x < split; x += 26) { seed(x + 6, o === 'mulch' ? G + 14 : G + 2); if (x < split - 60) sprout(x + 6); }
-      for (let x = 4; x < split; x += 7) straw(x, G - 3 - r() * 5, 12 + r() * 8, (r() - .5) * .5, 2.6);
+      for (let x = -700; x < split; x += 26) { seed(x + 6, o === 'mulch' ? G + 14 : G + 2); if (x < split - 60) sprout(x + 6); }
+      for (let x = -700; x < split; x += 7) straw(x, G - 3 - r() * 5, 12 + r() * 8, (r() - .5) * .5, 2.6);
     } else if (o === 'strip') {
-      for (let x = 8; x < split; x += 40) {
+      for (let x = -712; x < split; x += 40) {
         el('rect', { x: x, y: G, width: 14, height: 22, fill: '#a07b50' }, T);
         for (let k = 0; k < 4; k++) straw(x + 1 + r() * 11, G + 4 + r() * 14, 4 + r() * 3, r() * 3, 1.8);
         seed(x + 7, G + 14); if (x < split - 60) sprout(x + 7);
         for (let k = x + 16; k < x + 38 && k < split; k += 6) straw(k, G - 3 - r() * 4, 9 + r() * 5, (r() - .5) * .5, 2.4);
       }
     } else if (o === 'mixed') {
-      el('rect', { x: 0, y: G, width: split, height: 34, fill: '#a07b50' }, T);
-      for (let k = 0; k < split / 3.2; k++) straw(r() * split, G + 4 + r() * 26, 4 + r() * 6, r() * 3.1, 1.9);
-      for (let x = 14; x < split; x += 28) { seed(x, G + 12); if (x < split - 60) sprout(x); }
+      el('rect', { x: -700, y: G, width: split + 700, height: 34, fill: '#a07b50' }, T);
+      for (let k = 0; k < (split + 700) / 3.2; k++) straw(-700 + r() * (split + 700), G + 4 + r() * 26, 4 + r() * 6, r() * 3.1, 1.9);
+      for (let x = -686; x < split; x += 28) { seed(x, G + 12); if (x < split - 60) sprout(x); }
     } else if (o === 'buried') {
-      for (let x = 0; x < split; x += 34) el('path', { d: `M${x} ${G + 2} q17 -12 34 0`, fill: '#a07b50', stroke: '#6f5233', 'stroke-width': 1.5 }, T);
-      el('rect', { x: 0, y: G + 2, width: split, height: 26, fill: '#a07b50' }, T);
-      for (let k = 0; k < split / 5; k++) straw(r() * split, G + 36 + r() * 12, 6 + r() * 7, (r() - .5) * .6, 2);
+      for (let x = -714; x < split; x += 34) el('path', { d: `M${x} ${G + 2} q17 -12 34 0`, fill: '#a07b50', stroke: '#6f5233', 'stroke-width': 1.5 }, T);
+      el('rect', { x: -700, y: G + 2, width: split + 700, height: 26, fill: '#a07b50' }, T);
+      for (let k = 0; k < (split + 700) / 5; k++) straw(-700 + r() * (split + 700), G + 36 + r() * 12, 6 + r() * 7, (r() - .5) * .6, 2);
     }
     // vehicle
     const V = el('g', {}, svg);
@@ -94,32 +94,34 @@
       if (I === 'plough') { el('rect', { x: ix + 10, y: 140, width: 66, height: 10, fill: '#26323a' }, V); for (let k = 0; k < 3; k++) el('path', { d: `M${ix + 14 + k * 22} 150 q14 10 4 ${G + 18 - 150}`, fill: 'none', stroke: '#cb3200', 'stroke-width': 6, 'stroke-linecap': 'round' }, V); }
     }
     // labels
-    const lab = (x, txt, anchor) => { const t = el('text', { x, y: 66, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 10, 'font-family': 'DM Mono, monospace', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };
+    const lab = (x, txt, anchor) => { const t = el('text', { x, y: 80, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 10, 'font-family': 'DM Mono, monospace', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };
     lab(14, '← FIELD AFTER', 'start'); lab(W - 14, 'FIELD BEFORE →', 'end');
-    el('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, stroke: col, 'stroke-width': 3 }, svg);
+    
     return svg;
   }
 
   const PH = [['Paddy harvest','Oct'],['Straw handling','Oct–Nov'],['Wheat sowing','Nov'],['Wheat grows','Dec–Apr']];
-  const root = document.createElement('div'); root.className = 'mx mx2';
-  const rail = document.createElement('div'); rail.className = 'mx-rail'; rail.setAttribute('role', 'tablist'); rail.setAttribute('aria-orientation', 'vertical'); rail.setAttribute('aria-label', 'CRM machines by job');
-  const buttons = [];
-  const segs = [];
+  const root = document.createElement('div'); root.className = 'mx mx3';
+  const steps = document.createElement('div'); steps.className = 'mx-steps';
+  const buttons = [], cards = [];
   JOBS.forEach((job, ji) => {
-    const seg = document.createElement('details'); seg.className = 'mx-seg'; seg.style.setProperty('--c', job.c);
-    const cnt = M.filter(m => m.j === ji).length;
-    seg.innerHTML = `<summary class="mx-seg-head"><i>${job.n}</i><div><b>${job.t}</b><small>${job.d}</small></div><em>${cnt}</em></summary>`;
-    const list = document.createElement('div'); list.className = 'mx-btns';
-    M.forEach((m, i) => { if (m.j !== ji) return; const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); list.appendChild(b); buttons[i] = b; });
-    seg.appendChild(list); rail.appendChild(seg); segs.push(seg);
-    seg.querySelector('summary').addEventListener('click', e => { e.preventDefault(); const cur = M.findIndex((mm, k) => buttons[k] && buttons[k].getAttribute('aria-selected') === 'true'); if (cur >= 0 && M[cur].j === ji) return; show(M.findIndex(mm => mm.j === ji)); });
+    const card = document.createElement('div'); card.className = 'mx-step'; card.style.setProperty('--c', job.c);
+    const ms = M.map((m, i) => [m, i]).filter(x => x[0].j === ji);
+    card.innerHTML = `<button type="button" class="mx-step-top"><i>${job.n}</i><span><b>${job.t}</b><small>${job.when}</small></span></button>
+      <p class="mx-done">${job.done}</p>
+      <dl class="mx-deal"><div><dt><svg viewBox="0 0 20 20"><path d="M2 15l6-2M7 16l7-3M12 15l6-2"/></svg>Loose straw</dt><dd>${job.loose}</dd></div><div><dt><svg viewBox="0 0 20 20"><path d="M4 17V8M8 17V6M12 17V7M16 17V9M2 17h16"/></svg>Standing stubble</dt><dd>${job.stand}</dd></div></dl>
+      <div class="mx-mlab">Machines</div><div class="mx-chips2" role="tablist" aria-label="${job.t} machines"></div>`;
+    const chips = card.querySelector('.mx-chips2');
+    ms.forEach(([m, i]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); chips.appendChild(b); buttons[i] = b; });
+    card.querySelector('.mx-step-top').addEventListener('click', () => show(ms[0][1]));
+    steps.appendChild(card); cards.push(card);
   });
   const panel = document.createElement('div'); panel.className = 'mx-panel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
-  root.append(rail, panel);
+  root.append(steps, panel);
   function show(i) {
     const m = M[i], job = JOBS[m.j];
     buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-    segs.forEach((sg, k) => { sg.open = k === m.j; sg.classList.toggle('is-active', k === m.j); });
+    cards.forEach((c, k) => c.classList.toggle('is-active', k === m.j));
     root.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
     panel.innerHTML = '';
     const head = document.createElement('div'); head.className = 'mx-head';
@@ -132,7 +134,8 @@
     facts.innerHTML = `<div><i>${ic.r}</i><dt>Result in the field</dt><dd>${m.result}</dd></div><div><i>${ic.p}</i><dt>What pulls it</dt><dd>${m.tag}</dd></div><div><i>${ic.a}</i><dt>Plan for</dt><dd>${m.plan}</dd></div>`;
     const pc = document.createElement('div'); pc.className = 'mx-pc';
     pc.innerHTML = `<div class="mx-pros"><h4>Pros</h4><ul>${m.pros.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="mx-cons"><h4>Cons</h4><ul>${m.cons.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
-    const body = document.createElement('div'); body.className = 'mx-body'; body.append(art, cyc, facts, pc); panel.append(head, body);
+    const lower = document.createElement('div'); lower.className = 'mx-lower'; lower.append(cyc, facts, pc);
+    panel.append(head, art, lower);
   }
   buttons.forEach((b, i) => b.addEventListener('keydown', e => {
     const n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
