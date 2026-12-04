@@ -2,9 +2,9 @@
   const host = document.querySelector('.mf');
   if (!host) return;
   const JOBS = [
-    { n: 1, t: 'Spread It', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.', loose: 'Chopped and scattered evenly', stand: 'Left standing (a mulcher can cut it)', done: 'The combine leaves loose straw in heaps. It is chopped and spread evenly, so the sowing machine does not clog.' },
-    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', loose: 'Stays on the surface as mulch', stand: 'Stays rooted; seed is sown between it', done: 'Wheat is sown straight into the field. Nothing is removed or buried; the straw becomes a mulch cover.' },
-    { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.', loose: 'Worked into the soil', stand: 'Uprooted and worked into the soil', done: 'The soil is tilled or turned over, so both the stubble and the loose straw end up inside the soil.' }
+    { n: 1, t: 'Spread It', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.', aff: ['l'], done: 'The combine leaves loose straw in heaps. It is chopped and spread evenly, so the sowing machine does not clog.' },
+    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', aff: ['s'], done: 'Wheat is sown straight into the field. Nothing is removed or buried; the straw becomes a mulch cover.' },
+    { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.', aff: ['l', 's'], done: 'The soil is tilled or turned over, so both the stubble and the loose straw end up inside the soil.' }
   ];
   const M = [
     { j: 0, name: 'Super SMS', pros: ['Spreads straw evenly as the paddy is cut, with no extra pass', 'Makes Happy, Smart and Surface Seeders work properly'], cons: ['Slows the combine and adds to harvesting cost', 'Does nothing on its own; a sowing machine must follow'], tag: 'Fitted on the combine', v: 'combine', imp: 'sms', out: 'spread', ph:[0], what: 'Chops and spreads loose straw as the paddy is harvested.', stage: 'During paddy harvest', plan: 'Not a sowing machine; another machine must follow.', result: 'Straw spread evenly' },
@@ -101,6 +101,7 @@
   }
 
   const PH = [['Paddy harvest','Oct'],['Straw handling','Oct–Nov'],['Wheat sowing','Nov'],['Wheat grows','Dec–Apr']];
+  const AFF = { l: '<span class="aff aff-l"><svg viewBox="0 0 24 24"><path d="M2 18l7-3M7 20l9-4M13 18l8-3M4 14l6-2"/></svg>Loose straw</span>', s: '<span class="aff aff-s"><svg viewBox="0 0 24 24"><path d="M5 20V9M9 20V7M13 20V8M17 20V10M2 20h20"/></svg>Standing stubble</span>' };
   const root = document.createElement('div'); root.className = 'mx mx3';
   const steps = document.createElement('div'); steps.className = 'mx-steps';
   const buttons = [], cards = [];
@@ -109,7 +110,7 @@
     const ms = M.map((m, i) => [m, i]).filter(x => x[0].j === ji);
     card.innerHTML = `<button type="button" class="mx-step-top"><i>${job.n}</i><span><b>${job.t}</b><small>${job.when}</small></span></button>
       <p class="mx-done">${job.done}</p>
-      <dl class="mx-deal"><div><dt><svg viewBox="0 0 20 20"><path d="M2 15l6-2M7 16l7-3M12 15l6-2"/></svg>Loose straw</dt><dd>${job.loose}</dd></div><div><dt><svg viewBox="0 0 20 20"><path d="M4 17V8M8 17V6M12 17V7M16 17V9M2 17h16"/></svg>Standing stubble</dt><dd>${job.stand}</dd></div></dl>
+      <div class="mx-aff">${job.aff.map(a => AFF[a]).join('')}</div>
       <div class="mx-mlab">Machines</div><div class="mx-chips2" role="tablist" aria-label="${job.t} machines"></div>`;
     const chips = card.querySelector('.mx-chips2');
     ms.forEach(([m, i]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); chips.appendChild(b); buttons[i] = b; });
