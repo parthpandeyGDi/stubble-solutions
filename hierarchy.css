@@ -867,3 +867,22 @@ h1,h2,.is-section-head h2,.ex-section h2,.path-section h2{max-width:none!importa
 .mx-right h3{font-size:23px}
 .mx-right .mx-what{font-size:14.5px}
 @media(max-width:1100px){.mx-grid{grid-template-columns:1fr!important}}
+/* text column: narrower, step-coloured */
+.mx-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important}
+.mx-right{padding:14px 16px 16px;background:color-mix(in srgb,var(--c) 10%,#fff)!important}
+.mx-right h3{font-size:21px}
+.mx-right .mx-what{font-size:13.5px;margin-bottom:10px}
+.mx3 .mx-right .mx-facts{background:#fff;border-color:color-mix(in srgb,var(--c) 28%,#fff)}
+.mx3 .mx-right .mx-facts div{grid-template-columns:22px 1fr;gap:2px 8px;padding:7px 10px}
+.mx3 .mx-right .mx-facts div+div{border-top-color:color-mix(in srgb,var(--c) 15%,#fff)}
+.mx3 .mx-right .mx-facts i{grid-row:span 2;width:22px;height:22px}
+.mx3 .mx-right .mx-facts i svg{width:13px;height:13px}
+.mx3 .mx-right .mx-facts dt{font-size:10.5px;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.mx3 .mx-right .mx-facts dd{grid-column:2;font-size:13.5px}
+.mx3 .mx-right .mx-pc>div{grid-template-columns:1fr;padding:8px 10px;background:#fff;border-left:3px solid var(--c)!important}
+.mx3 .mx-right .mx-pc h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)!important}
+.mx3 .mx-right .mx-pc li{font-size:13px;padding-left:18px;white-space:normal}
+.mx3 .mx-right .mx-pros li:before{color:var(--c)}
+.mx3 .mx-right .mx-cons li:before{color:color-mix(in srgb,var(--c) 55%,#000)}
+.mx3 .mx-right .mx-cons{background:color-mix(in srgb,var(--c) 4%,#fff)!important;border-left-style:dashed!important}
+@media(max-width:1100px){.mx-grid{grid-template-columns:1fr!important}}
