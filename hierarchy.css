@@ -844,3 +844,6 @@ h1,h2,.is-section-head h2,.ex-section h2,.path-section h2{max-width:none!importa
 @media(max-width:1100px){.mx-grid{grid-template-columns:1fr}.mx-left{border-right:0}}
 @media(max-width:600px){.mx3 .mx-left .mx-cycle ol{grid-template-columns:1fr 1fr}.mx3 .mx-right .mx-pc{grid-template-columns:1fr!important}.mx3 .mx-right .mx-facts div{grid-template-columns:26px 1fr}.mx3 .mx-right .mx-facts dd{grid-column:2}}
 @media(max-width:1100px){.mx-right{order:-1}}
+.mx-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.mx-left{border-right:0;border-left:1px solid #e3e8eb}
+@media(max-width:1100px){.mx-left{border-left:0}}

@@ -134,8 +134,8 @@
     const ic = { r: '<svg viewBox="0 0 20 20"><path d="M3 15h14M5 15c1-4 3-6 5-9 2 3 4 5 5 9"/></svg>', p: '<svg viewBox="0 0 20 20"><circle cx="7" cy="13" r="4"/><circle cx="15" cy="14" r="2.5"/><path d="M7 9V4h6v6"/></svg>', a: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v5M10 14h.01"/></svg>' };
     right.innerHTML = `<span class="mx-job">Step ${job.n} · ${job.t}</span><h3>${m.name}</h3><p class="mx-what">${m.what}</p>
       <dl class="mx-facts"><div><i>${ic.r}</i><dt>Result in the field</dt><dd>${m.result}</dd></div><div><i>${ic.p}</i><dt>What pulls it</dt><dd>${m.tag}</dd></div><div><i>${ic.a}</i><dt>Plan for</dt><dd>${m.plan}</dd></div></dl>
-      <div class="mx-pc"><div class="mx-pros"><h4>Why choose the ${m.name}</h4><ul>${m.pros.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="mx-cons"><h4>Drawbacks of the ${m.name}</h4><ul>${m.cons.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`;
-    const grid = document.createElement('div'); grid.className = 'mx-grid'; grid.append(left, right);
+      <div class="mx-pc"><div class="mx-pros"><h4>${m.name}: Pros</h4><ul>${m.pros.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="mx-cons"><h4>${m.name}: Cons</h4><ul>${m.cons.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`;
+    const grid = document.createElement('div'); grid.className = 'mx-grid'; grid.append(right, left);
     panel.append(grid);
   }
   buttons.forEach((b, i) => b.addEventListener('keydown', e => {
