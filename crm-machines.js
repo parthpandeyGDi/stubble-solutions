@@ -123,7 +123,7 @@
     root.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
     panel.innerHTML = '';
     const head = document.createElement('div'); head.className = 'mx-head';
-    head.innerHTML = `<div><span class="mx-job">Step ${job.n} · ${job.t}</span><h3>${m.name}</h3><p class="mx-what">${m.what}</p></div>` + (m.n ? `<div class="mx-num"><strong>${m.n}</strong><span>bought by Punjab farmers in the 2026 season</span></div>` : '');
+    head.innerHTML = `<div><span class="mx-job">Step ${job.n} · ${job.t}</span><h3>${m.name}</h3><p class="mx-what">${m.what}</p></div>`;
     const art = document.createElement('div'); art.className = 'mx-art'; art.appendChild(scene(m, job.c));
     const cyc = document.createElement('div'); cyc.className = 'mx-cycle';
     cyc.innerHTML = '<span class="mx-lab">When it is used in the crop cycle</span><ol>' + PH.map((p, k) => `<li class="${m.ph.includes(k) ? 'on' : ''}"><b>${p[0]}</b><small>${p[1]}</small>${m.ph.includes(k) ? '<em>Used here</em>' : ''}</li>`).join('') + '</ol>';
