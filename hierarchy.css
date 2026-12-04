@@ -858,3 +858,12 @@ h1,h2,.is-section-head h2,.ex-section h2,.path-section h2{max-width:none!importa
 .mx3 .mx-right .mx-pc li{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1100px){.mx-right{order:-1}.mx-left{border-right:0!important}}
 @media(max-width:600px){.mx3 .mx-right .mx-pc li{white-space:normal}.mx3 .mx-right .mx-pc>div{grid-template-columns:1fr}.mx3 .mx-right .mx-facts div{grid-template-columns:28px 1fr}}
+.mx-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+.mx3 .mx-right .mx-facts div{grid-template-columns:26px 140px 1fr;padding:9px 12px}
+.mx3 .mx-right .mx-facts dt{font-size:11.5px}
+.mx3 .mx-right .mx-facts dd{font-size:14px}
+.mx3 .mx-right .mx-pc>div{grid-template-columns:48px 1fr}
+.mx3 .mx-right .mx-pc li{font-size:13.5px}
+.mx-right h3{font-size:23px}
+.mx-right .mx-what{font-size:14.5px}
+@media(max-width:1100px){.mx-grid{grid-template-columns:1fr!important}}
