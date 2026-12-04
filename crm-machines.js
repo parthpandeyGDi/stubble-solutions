@@ -3,7 +3,7 @@
   if (!host) return;
   const JOBS = [
     { n: 1, t: 'Spread It', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.', aff: ['l'], done: 'The combine leaves loose straw in heaps. It is chopped and spread evenly, so the sowing machine does not clog.' },
-    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', aff: ['s'], done: 'Wheat is sown straight into the field. Nothing is removed or buried; the straw becomes a mulch cover.' },
+    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', aff: ['s'], done: 'Wheat is sown straight into the standing stubble. Nothing is removed or buried; the stubble and spread straw stay on the field as a mulch cover.' },
     { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.', aff: ['l', 's'], done: 'The soil is tilled or turned over, so both the stubble and the loose straw end up inside the soil.' }
   ];
   const M = [
