@@ -1277,3 +1277,11 @@ a.xu b{color:var(--c)}a.xu:hover{box-shadow:0 8px 20px rgba(22,49,74,.12);transf
 .bihar-band .bb-cav{margin:0;color:#c9d9e6;font-size:13.5px}
 .bihar-band a{color:#fff;text-decoration:underline}
 @media(max-width:900px){.bihar-band{grid-template-columns:1fr;gap:14px}}
+/* equal-size, bottom-aligned CEEW boxes across the four service steps */
+.is-action-list{align-items:stretch!important}
+.is-action-list details{display:flex!important;flex-direction:column}
+.is-action-list details>div{flex:1;display:flex;flex-direction:column}
+.is-action-list .is-ceew{margin-top:auto!important;box-sizing:border-box;width:100%;min-height:112px}
+.is-action-list details>div>b{margin-bottom:12px}
+.is-action-list details>div{min-height:252px}
+.is-action-list summary{min-height:68px;box-sizing:border-box;align-items:flex-start!important}
