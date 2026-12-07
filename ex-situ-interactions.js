@@ -65,3 +65,7 @@ if (priceButtons.length) {
       : "The original workbook assumes 100% gas offtake at ₹70/kg. It excludes financing cost and tax.";
   }));
 }
+
+const xuFilter=document.querySelector(".xu-filter");
+if(xuFilter){const bs=[...xuFilter.querySelectorAll("button")];const tiles=[...document.querySelectorAll(".xu-grid .xu")];
+bs.forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));tiles.forEach(t=>{t.classList.toggle("xu-dim",f!=="all"&&!t.dataset.feed.includes(f));});}));}
