@@ -110,8 +110,8 @@
     const ms = M.map((m, i) => [m, i]).filter(x => x[0].j === ji);
     card.innerHTML = `<button type="button" class="mx-step-top"><i>${job.n}</i><span><b>${job.t}</b><small>${job.when}</small></span></button>
       <p class="mx-done">${job.done}</p>
-      <div class="mx-aff">${job.aff.map(a => AFF[a]).join('')}</div>
-      <div class="mx-mlab">Machines</div><div class="mx-chips2" role="tablist" aria-label="${job.t} machines"></div>`;
+      <div class="mx-aff"><span class="mx-aff-lab">Deals with</span>${job.aff.map(a => AFF[a]).join('')}</div>
+      <div class="mx-mlab">Machines <span>· click to see each at work</span></div><div class="mx-chips2" role="tablist" aria-label="${job.t} machines"></div>`;
     const chips = card.querySelector('.mx-chips2');
     ms.forEach(([m, i]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); chips.appendChild(b); buttons[i] = b; });
     card.querySelector('.mx-step-top').addEventListener('click', () => show(ms[0][1]));

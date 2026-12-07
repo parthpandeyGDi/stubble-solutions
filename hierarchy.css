@@ -993,3 +993,22 @@ a.xs-path:hover{background:color-mix(in srgb,var(--c) 15%,#fff)}
 @media(max-width:900px){.cbg-proof2 .cp-nums{grid-template-columns:1fr 1fr}}
 .xs-stepper a.xs-a,.xs-stage.xs-a{--c:#204b75}.xs-stepper a.xs-b,.xs-stage.xs-b{--c:#2f7d6d}.xs-stepper a.xs-c,.xs-stage.xs-c{--c:#cb3200}
 .xs-system .section-intro:after{display:none}
+
+/* ===== Step cards: aligned rows, clickable machines vs info tags ===== */
+.mx-steps{grid-template-rows:auto auto auto auto auto}
+.mx-step{display:grid!important;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.mx-mlab{margin:6px 16px 6px!important;align-self:end}
+.mx-mlab span{color:#8a9aa3;font:500 11px/1 'DM Sans',Arial,sans-serif;letter-spacing:0;text-transform:none}
+.mx-chips2{align-self:start;flex-wrap:wrap}
+/* info tags: flat, not clickable */
+.mx-aff{align-items:center;gap:4px 12px!important}
+.mx-aff-lab{color:#5a6b76;font:600 10.5px/1 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.aff{padding:0!important;background:none!important;border:0!important;border-radius:0!important;color:#6b5418!important;font-size:12.5px!important;font-weight:600!important;cursor:default}
+/* machine buttons: clearly clickable, one line */
+.mx-chips2 button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 10px 7px 12px!important;background:#fff!important;border:1.5px solid var(--c)!important;border-radius:6px!important;color:var(--c)!important;font:700 13px/1.1 'DM Sans',Arial,sans-serif!important;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 35%,transparent);cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.mx-chips2 button:after{content:"›";font-size:16px;line-height:1;opacity:.8}
+.mx-chips2 button:hover{transform:translateY(-1px);box-shadow:0 4px 8px -3px color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 8%,#fff)!important}
+.mx-chips2 button[aria-selected="true"]{background:var(--c)!important;color:#fff!important;box-shadow:none}
+.mx-chips2 button:focus-visible{outline:2px solid #cb3200;outline-offset:2px}
+@media(max-width:1280px){.mx-chips2 button{font-size:12px!important;padding:6px 8px 6px 10px!important}}
+@media(max-width:960px){.mx-step{grid-row:auto;grid-template-rows:none;display:flex!important}}
