@@ -1012,3 +1012,6 @@ a.xs-path:hover{background:color-mix(in srgb,var(--c) 15%,#fff)}
 .mx-chips2 button:focus-visible{outline:2px solid #cb3200;outline-offset:2px}
 @media(max-width:1280px){.mx-chips2 button{font-size:12px!important;padding:6px 8px 6px 10px!important}}
 @media(max-width:960px){.mx-step{grid-row:auto;grid-template-rows:none;display:flex!important}}
+.crm-challenges{align-items:stretch!important;grid-auto-rows:1fr}
+.crm-challenges details{height:100%!important;box-sizing:border-box;display:flex!important;flex-direction:column}
+.crm-challenges summary span{font-family:'DM Sans',Arial,sans-serif!important;font-weight:700}
