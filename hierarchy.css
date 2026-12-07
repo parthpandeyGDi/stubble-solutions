@@ -1015,3 +1015,23 @@ a.xs-path:hover{background:color-mix(in srgb,var(--c) 15%,#fff)}
 .crm-challenges{align-items:stretch!important;grid-auto-rows:1fr}
 .crm-challenges details{height:100%!important;box-sizing:border-box;display:flex!important;flex-direction:column}
 .crm-challenges summary span{font-family:'DM Sans',Arial,sans-serif!important;font-weight:700}
+
+/* ===== Our findings for Punjab ===== */
+.crm-findings{background:#f3f6f8}
+.crm-findings .is-section-head{margin-bottom:14px!important}
+.crm-findings .is-section-head:after{display:none}
+.crm-findings .numbers-heading{margin:0 0 14px!important;padding:12px 18px!important}
+.fd-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.fd-graph{margin:0;padding:14px;background:#fff;border:1px solid #dfe5e7}
+.fd-graph img{display:block;width:100%;height:auto}
+.fd-graph figcaption{margin-top:8px;color:#5a6b76;font-size:12.5px;line-height:1.5}
+.fd-text{display:flex;flex-direction:column;gap:12px}
+.fd-block{padding:16px 18px;background:#fff;border-left:4px solid #16314a}
+.fd-block+.fd-block{border-left-color:#cb3200;flex:1}
+.fd-block>span{color:#5a6b76;font:600 10.5px/1 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.fd-block p{margin:8px 0 0;color:#16314a;font-size:15px;line-height:1.55}
+.fd-block ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:fd}
+.fd-block li{position:relative;padding-left:34px;color:#33495a;font-size:14.5px;line-height:1.5;counter-increment:fd}
+.fd-block li:before{content:counter(fd);position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#cb3200;color:#fff;font:700 12px/1 'DM Sans',Arial,sans-serif}
+.fd-block li b{color:#16314a}
+@media(max-width:960px){.fd-grid{grid-template-columns:1fr}}
