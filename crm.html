@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="home.css" /><link rel="stylesheet" href="logo.css" /><link rel="stylesheet" href="in-situ.css" /><link rel="stylesheet" href="in-situ-refresh.css" />
-    <link rel="stylesheet" href="hierarchy.css?v=20261207-6" /><script src="in-situ-interactions.js?v=20261203-1" defer></script>
+    <link rel="stylesheet" href="hierarchy.css?v=20261207-7" /><script src="in-situ-interactions.js?v=20261203-1" defer></script>
 <script src="crm-findings.js?v=20261207-3" defer></script>
 <script src="crm-machines.js?v=20261207-1" defer></script>
 <script src="pathway-nav.js?v=20261203-3" defer></script></head>
@@ -113,7 +113,14 @@
 
 <div class="numbers-heading crm-sub"><div><span>Solution 3</span><h3>Turn Machines into a Bookable Service</h3></div><p>Organise the existing fleet around local demand before adding more equipment.</p></div>
 <section class="alg" aria-label="GDi CRM machine allocation system">
-<div class="alg-head"><span class="is-label">Our system design</span><h3>Allocating CRM machines to the villages that need them most</h3><p>Villages with more burnt area and fewer machines come first, so subsidised machines go where the gap is largest. Where applications exceed supply, a lottery decides.</p></div>
+<div class="alg-head"><span class="is-label">Our system design</span><h3>Allocating CRM machines to the villages that need them most</h3><p>Villages with more burnt area and fewer machines come first, so subsidised machines go where the gap is largest. Where applications exceed the machines available, a lottery decides.</p></div>
+<div class="alg-three">
+<article><i>1</i><h4>Split applications into three budgets</h4><ul><li><b>A · SC individuals and groups:</b> ₹213 Cr</li><li><b>B · Non-SC groups:</b> ₹40 Cr</li><li><b>C · Non-SC individuals:</b> ₹180 Cr</li></ul><p>A and B are approved first. What they receive is counted against each village’s need before Category C is allocated.</p></article>
+<article><i>2</i><h4>Rank the villages</h4><ul><li><b>Seeders and other machines:</b> Most burnt area and fewest machines go first</li><li><b>Balers and rakes:</b> Closest to industries that buy straw go first</li></ul></article>
+<article><i>3</i><h4>Allocate village by village</h4><ol><li>Work out what the village still needs after A and B.</li><li>If applications fit within that need, approve all.</li><li>If there are more applications than need, run a lottery.</li><li>If machines are left, move to the next village.</li></ol></article>
+</div>
+<div class="alg-eg"><span>Illustration, not actual data</span><p>A village still needs <b>3 machines</b> after A and B are approved. If <b>2 applications</b> come in, both are approved. If <b>6 come in</b>, a lottery picks 3.</p></div>
+<details class="alg-more"><summary>See the full rules for each category</summary>
 <div class="alg-stage"><span class="alg-n">1</span><div><h4>Sort all applications into three categories</h4></div></div>
 <div class="alg-top"><span>Total applications</span></div>
 <div class="alg-cats">
@@ -139,6 +146,7 @@
 </ol>
 <aside class="alg-bal"><span>Special rule: balers and rakes</span><ul><li>Choice 1 is a baler and choice 2 is a rake: approve both together.</li><li>Either choice is a baler or rake: approve that machine.</li></ul><p>These applications then follow the village list ranked by closeness to industries that buy straw.</p></aside>
 </div>
+</details>
 </section>
 <div class="is-action-list">
 <details class="is-service-step" open><summary><span>01</span><h3>Audit and Position</h3><i>+</i></summary><div><p>Map functional machines, tractor compatibility, trained operators and demand by village cluster.</p><b>Output: a usable fleet roster</b></div></details>
