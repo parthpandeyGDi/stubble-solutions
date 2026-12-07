@@ -1267,3 +1267,13 @@ a.xu b{color:var(--c)}a.xu:hover{box-shadow:0 8px 20px rgba(22,49,74,.12);transf
 .is-action-list .is-bihar p{margin:8px 0!important;color:#dbe6ee;font-size:13px!important;line-height:1.45!important}
 .is-action-list .is-bihar a{color:#fff;font-size:13px;text-decoration:underline}
 .is-action-list details>div>b{border:0!important;box-shadow:none!important;background:none!important}.is-action-list details>div>b:before{display:none!important}
+/* ===== CRM: Bihar example as a horizontal band under the service steps ===== */
+.bihar-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;margin-top:12px;padding:22px 28px;background:#204b75;color:#fff;border-top:4px solid #f0a27f}
+.bihar-band span{display:block;color:#f4c1af;font:700 11px/1.3 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.bihar-band strong{display:block;margin:8px 0 4px;font:700 42px/1.05 'DM Sans',Arial,sans-serif;letter-spacing:-.03em}
+.bihar-band em{display:block;font-style:normal;font-size:15.5px;line-height:1.4;color:#e6eef5}
+.bihar-band p{margin:0 0 8px;color:#fff;font-size:15.5px;line-height:1.55}
+.bihar-band b{color:#f4c1af}
+.bihar-band .bb-cav{margin:0;color:#c9d9e6;font-size:13.5px}
+.bihar-band a{color:#fff;text-decoration:underline}
+@media(max-width:900px){.bihar-band{grid-template-columns:1fr;gap:14px}}
