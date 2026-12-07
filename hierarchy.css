@@ -1241,3 +1241,14 @@ a.xu b{color:var(--c)}a.xu:hover{box-shadow:0 8px 20px rgba(22,49,74,.12);transf
 .alg-more>summary{cursor:pointer;color:#16314a;font-weight:700;font-size:15px}
 .alg-more[open]>summary{margin-bottom:6px}
 @media(max-width:900px){.alg-three{grid-template-columns:1fr}.alg-three article+article:before{display:none}}
+/* ===== CRM: CEEW stats in section 3, recommendations in service steps ===== */
+.chc-in3 .chc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#challenges .chc-in3{margin:18px 0 0!important}
+.is-action-list .is-rec{margin:0 0 8px!important;padding-left:9px;border-left:3px solid #8fb4d0;color:#33495a;font-size:13px!important;line-height:1.45!important}
+.is-action-list .is-rec strong{color:#16314a}
+.is-action-list .is-rec a{color:#204b75}
+.is-action-list details>div b{color:#16314a!important}
+.fd-src{margin-top:12px}
+@media(max-width:900px){.chc-in3 .chc-stats{grid-template-columns:1fr 1fr}}
+.is-action-list details>div>b{display:block;margin:2px 0 8px;padding:0}
+.is-action-list summary>span{color:#16314a!important}
