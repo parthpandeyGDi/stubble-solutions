@@ -113,26 +113,31 @@
 
 <div class="numbers-heading crm-sub"><div><span>Solution 3</span><h3>Turn Machines into a Bookable Service</h3></div><p>Organise the existing fleet around local demand before adding more equipment.</p></div>
 <section class="alg" aria-label="GDi CRM machine allocation system">
-<div class="alg-head"><span class="is-label">Our system design</span><h3>Allocating CRM machines to the villages that need them most</h3><p>An algorithm that prioritises villages by burnt area and existing CRM machine availability, so subsidised machines go where the gap is largest.</p></div>
+<div class="alg-head"><span class="is-label">Our system design</span><h3>Allocating CRM machines to the villages that need them most</h3><p>Villages with more burnt area and fewer machines come first, so subsidised machines go where the gap is largest. Where applications exceed supply, a lottery decides.</p></div>
 <div class="alg-stage"><span class="alg-n">1</span><div><h4>Sort all applications into three categories</h4></div></div>
+<div class="alg-top"><span>Total applications</span></div>
 <div class="alg-cats">
-<article class="alg-a"><span>Category A</span><h5>Individuals and groups (SC)</h5><b>Allocation ₹213 Cr</b><div class="alg-rule ok">Approve all applications</div></article>
+<article class="alg-a"><span>Category A</span><h5>Individuals and groups (SC)</h5><b>Allocation ₹213 Cr</b><div class="alg-rule ok">Approve all applications</div><p class="alg-feed">↓ Counted against each village’s need in step 2</p></article>
 <article class="alg-b"><span>Category B</span><h5>Groups (non-SC)</h5><b>Allocation ₹40 Cr</b>
-<div class="alg-sub"><strong>B1 · Panchayats, cooperatives, FPOs</strong><div class="alg-split"><div class="alg-rule ok">Supply ≥ demand<br/><small>Approve all</small></div><div class="alg-rule">Supply &lt; demand<br/><small>Approve as per rule C.1.1.1.1</small></div></div></div>
-<div class="alg-down">Supply still available ↓</div>
-<div class="alg-sub"><strong>B2 · Registered farmer groups, rural entrepreneurs</strong><div class="alg-rule">Approve as per rule C.1.1.1.1</div></div></article>
-<article class="alg-c"><span>Category C</span><h5>Individuals (non-SC)</h5><b>Allocation ₹180 Cr</b><div class="alg-rule go">Allocated village by village (step 2) →</div></article>
+<div class="alg-sub"><strong>B1 · Panchayats, cooperatives, FPOs</strong><div class="alg-split"><div class="alg-rule ok">Supply ≥ demand<br/><small>Approve all</small></div><div class="alg-rule warn">Supply &lt; demand<br/><small>Allocate village by village, as in Category C (rule C.1.1.1.1)</small></div></div></div>
+<div class="alg-down">If supply is still left ↓</div>
+<div class="alg-sub"><strong>B2 · Registered farmer groups, rural entrepreneurs</strong><div class="alg-rule">Allocate village by village, as in Category C (rule C.1.1.1.1)</div></div>
+<p class="alg-feed">↓ Approved machines count against each village’s need in step 2</p></article>
+<article class="alg-c"><span>Category C</span><h5>Individuals (non-SC)</h5><b>Allocation ₹180 Cr</b>
+<div class="alg-sub"><strong>C1 · All machines except balers and rakes</strong><div class="alg-rule">Villages ranked by burnt area and machine shortage</div></div>
+<div class="alg-sub"><strong>C2 · Balers and rakes</strong><div class="alg-rule">Villages ranked by closeness to industries that buy straw</div></div>
+<div class="alg-rule go">Allocated village by village (step 2) ↓</div></article>
 </div>
 <div class="alg-stage"><span class="alg-n">2</span><div><h4>Allocate within each village</h4></div></div>
 <div class="alg-village">
 <ol class="alg-steps">
-<li><b>Work through the village priority list</b><small>Villages ranked for allocation</small></li>
-<li><b>Measure the remaining need</b><small>Subtract machines already approved for the village under Categories A and B</small></li>
+<li><b>Take the next village on the priority list</b><small>Seeders and other machines: ranked by burnt area and machine shortage. Balers and rakes: ranked by closeness to industries.</small></li>
+<li><b>Work out the remaining need</b><small>Subtract machines already approved for the village under Categories A and B</small></li>
 <li class="alg-fork"><b>Compare demand with need</b>
-<div class="alg-split"><div class="alg-rule ok">Demand ≤ need<br/><small>Approve all applications</small></div><div class="alg-rule warn">Demand &gt; need<br/><small>Randomise applications and allocate</small></div></div></li>
-<li><b>If supply remains, move to the next village</b><small>Repeat until supply runs out</small></li>
+<div class="alg-split"><div class="alg-rule ok">Demand ≤ need<br/><small>Approve all applications</small></div><div class="alg-rule warn">Demand &gt; need<br/><small>Lottery among applications, then allocate</small></div></div></li>
+<li><b>If supply remains, go back to the next village</b><small>Repeat until supply runs out</small></li>
 </ol>
-<aside class="alg-bal"><span>Balers and rakes</span><p>Villages are prioritised by <b>proximity to industries</b> that buy straw.</p><ul><li>Choice 1 is a baler and choice 2 a rake: approve both together.</li><li>Either choice is a baler or rake: approve that machine.</li></ul></aside>
+<aside class="alg-bal"><span>Special rule: balers and rakes</span><ul><li>Choice 1 is a baler and choice 2 is a rake: approve both together.</li><li>Either choice is a baler or rake: approve that machine.</li></ul><p>These applications then follow the village list ranked by closeness to industries that buy straw.</p></aside>
 </div>
 </section>
 <div class="is-action-list">
