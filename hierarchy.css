@@ -1252,3 +1252,8 @@ a.xu b{color:var(--c)}a.xu:hover{box-shadow:0 8px 20px rgba(22,49,74,.12);transf
 @media(max-width:900px){.chc-in3 .chc-stats{grid-template-columns:1fr 1fr}}
 .is-action-list details>div>b{display:block;margin:2px 0 8px;padding:0}
 .is-action-list summary>span{color:#16314a!important}
+/* ===== CRM allocation: full flowchart (SVG) ===== */
+.alg-flow{margin-top:22px;padding-top:16px;border-top:1px solid #dfe5e7}
+.alg-flow h4{margin:0 0 12px;color:#16314a;font-size:17px}
+.alg-flow-wrap{overflow-x:auto}
+.alg-flow-wrap svg{display:block;width:100%;min-width:880px;height:auto}
