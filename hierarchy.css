@@ -1512,3 +1512,22 @@ a.xu:hover{box-shadow:0 14px 30px rgba(22,49,74,.14)}
 .boiler-numbers em{display:block;margin-top:8px;font:500 12px/1 'DM Mono',monospace;font-style:normal;color:#8fa6b6}
 .boiler-numbers{padding-bottom:42px!important}
 .boiler-process-buttons{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+/* ex-situ use cards v4: no yellow, catchier */
+.xu:before{display:none}
+.xu{border-top:1px solid #dfe5e7;overflow:hidden}
+.xu-ic{position:relative;height:96px;display:flex;align-items:center;padding:0 20px;background:linear-gradient(135deg,#204b75,#16314a);overflow:hidden}
+.xu-ic:after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07)}
+.xu[data-feed="pellets"] .xu-ic{background:linear-gradient(135deg,#2f6d5e,#1f4d42)}
+.xu[data-feed="bales pellets"] .xu-ic{background:linear-gradient(135deg,#204b75 0 50%,#2f6d5e 50% 100%)}
+.xu .xu-ic .xi{box-sizing:content-box;width:30px;height:30px;padding:13px;margin:0;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;stroke:#fff}
+.xu b{padding-top:18px}
+.xu em{top:31px;right:20px;background:rgba(255,255,255,.16);color:#fff}
+a.xu:hover em{background:#cb3200;color:#fff}
+a.xu:hover .xu-ic .xi{background:rgba(255,255,255,.24)}
+.xu-stat{margin:12px 20px 0;padding:10px 12px;background:#fbeee8;border-left:3px solid #cb3200;font-size:12.5px;line-height:1.4;color:#33495a}
+.xu-stat strong{display:block;font-size:26px;line-height:1.05;color:#cb3200;margin-bottom:3px}
+.xu-tags .tg-bales{background:#e4ecf4;color:#204b75}
+.xu-filter button[data-f=bales][aria-pressed=true]{background:#204b75}
+.xu-key .k-b{background:#204b75}.xu-key .k-bp{background:linear-gradient(90deg,#204b75 50%,#2f6d5e 50%)}
+.xm-start{background:#f2f6f7!important;border-top-color:#5a6b76!important}
+.xm-start .xi{color:#5a6b76!important}
