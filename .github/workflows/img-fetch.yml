@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/commons_candidates.py
+      - run: python3 tools/fetch_selected.py
       - run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add cand && git commit -m "Image candidates" && git push
+          git add final cand2 && git commit -m "Image candidates" && git push
