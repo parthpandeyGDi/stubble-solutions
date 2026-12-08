@@ -1329,3 +1329,4 @@ a.xu b{color:var(--c)}a.xu:hover{box-shadow:0 8px 20px rgba(22,49,74,.12);transf
 .lib-cover img.logo-crop-left{width:270px;height:80px}
 .lib-cover img[src*="icar.org.in"]{width:100%;max-width:100%}
 .lib-cover img[src*="iforest"]{width:70%;max-height:none}
+.lib-cover img.logo-crop-left{width:322px;max-width:100%}
