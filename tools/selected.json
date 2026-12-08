@@ -40,12 +40,12 @@
   "w": 6016
  },
  "biochar-lowtech": {
-  "title": "File:Convergence 2016 - making biochar.jpg",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Convergence_2016_-_making_biochar.jpg/500px-Convergence_2016_-_making_biochar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "license": "CC BY-SA 2.0",
-  "artist": "Permaculture Association",
-  "page": "https://commons.wikimedia.org/wiki/File:Convergence_2016_-_making_biochar.jpg",
-  "w": 2592
+  "title": "File:Kilns placed in the ground.png",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Kilns_placed_in_the_ground.png/500px-Kilns_placed_in_the_ground.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "artist": "GIZ Bush Control and Biomass Utilisation Project",
+  "page": "https://commons.wikimedia.org/wiki/File:Kilns_placed_in_the_ground.png",
+  "w": 1279
  },
  "biochar-hybrid": {
   "title": "File:Climate Foundation team and pieces of the pyrolysis reactor on display - and Indian security guards (13359294153).jpg",
@@ -54,5 +54,13 @@
   "artist": "SuSanA Secretariat",
   "page": "https://commons.wikimedia.org/wiki/File:Climate_Foundation_team_and_pieces_of_the_pyrolysis_reactor_on_display_-_and_Indian_security_guards_(13359294153).jpg",
   "w": 2272
+ },
+ "biochar-hightech": {
+  "title": "File:Ac-pyrolysis-machine-1998-3.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Ac-pyrolysis-machine-1998-3.jpg/500px-Ac-pyrolysis-machine-1998-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "artist": "\u0410\u043d\u0430\u0442\u043e\u043b\u0438\u0439 \u0413\u0440\u0438\u0433\u043e\u0440\u044c\u0435\u0432\u0438\u0447 \u0427\u0430\u0439\u043a\u043e (OTRS)",
+  "page": "https://commons.wikimedia.org/wiki/File:Ac-pyrolysis-machine-1998-3.jpg",
+  "w": 1600
  }
 }
