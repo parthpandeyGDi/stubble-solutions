@@ -1537,3 +1537,7 @@ a.xu:hover .xu-ic .xi{background:rgba(255,255,255,.24)}
 .img-credit a{color:inherit;text-decoration:underline}
 .photo-credits{margin:0 0 12px;font-size:12px;color:#5a6b76}.photo-credits a{color:#cb3200}
 figcaption a{color:inherit;text-decoration:underline}
+.lib-section[data-sec=blog]{background:#fff}
+.lib-sub{display:flex;align-items:center;gap:10px;margin:8px 0 14px;font-size:19px;color:#16314a}
+.lib-sub b{background:#cb3200;color:#fff;font:600 12px/1 'DM Mono',monospace;padding:4px 7px}
+.lib-grid+.lib-sub{margin-top:34px}
