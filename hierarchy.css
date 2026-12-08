@@ -1354,3 +1354,5 @@ a.xu b{color:var(--c)}a.xu:hover{box-shadow:0 8px 20px rgba(22,49,74,.12);transf
 .gv-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1000px){.gv-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.gv-tiles{grid-template-columns:1fr 1fr}}
+.gv-h{margin-bottom:10px}
+.gv-role{margin:0 0 24px;max-width:900px;font-size:16.5px;line-height:1.55;color:#33495a}
