@@ -1323,3 +1323,6 @@ a.xu b{color:var(--c)}a.xu:hover{box-shadow:0 8px 20px rgba(22,49,74,.12);transf
 .lib-cover.nologo{background:#16314a}
 .lib-cover.nologo b{display:block;color:#fff;font-size:20px;line-height:1.25}
 .lib-cover.nologo span{display:block;font:500 13px/1 'DM Mono',monospace!important;color:#b8c7d3}
+.lib-cover img{max-width:84%;max-height:92px}
+.lib-cover img[src*="icar.org.in"],.lib-cover img[src*="prsindia"]{max-height:none;width:84%}
+.lib-cover img.logo-crop-left{max-width:none;max-height:none;width:230px;height:100px;object-fit:cover;object-position:left center}
