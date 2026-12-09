@@ -231,7 +231,7 @@
   "file": "cand/020.jpg"
  },
  "File:Rice Straw Power Project.jpg": {
-  "tag": "q:straw pellets",
+  "tag": "cat:Rice straw",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Rice_Straw_Power_Project.jpg/500px-Rice_Straw_Power_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 2596,
   "h": 3217,
@@ -682,7 +682,7 @@
   "file": "cand/061.jpg"
  },
  "File:Burning of rice residues after harvest (9190).jpg": {
-  "tag": "q:rice harvest Punjab",
+  "tag": "cat:Agriculture in Punjab, India",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Burning_of_rice_residues_after_harvest_%289190%29.jpg/500px-Burning_of_rice_residues_after_harvest_%289190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 1280,
   "h": 850,
@@ -902,7 +902,7 @@
   "file": "cand/081.jpg"
  },
  "File:NP India burning 8 (6314802183).jpg": {
-  "tag": "q:rice harvest Punjab",
+  "tag": "cat:Agriculture in Punjab, India",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/NP_India_burning_8_%286314802183%29.jpg/500px-NP_India_burning_8_%286314802183%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 1280,
   "h": 850,
@@ -1165,6 +1165,28 @@
   "page": "https://commons.wikimedia.org/wiki/File:Climate_Foundation_team_and_pieces_of_the_pyrolysis_reactor_on_display_-_and_Indian_security_guards_(13359294153).jpg",
   "file": "cand/105.jpg"
  },
+ "File:Convergence 2016 - making biochar - 29993678012.jpg": {
+  "tag": "cat:Biochar",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Convergence_2016_-_making_biochar_-_29993678012.jpg/500px-Convergence_2016_-_making_biochar_-_29993678012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2592,
+  "h": 1728,
+  "license": "CC BY-SA 2.0",
+  "artist": "Permaculture Association",
+  "desc": "Making biochar in a small pit. Photo: Lorraine Ishak",
+  "page": "https://commons.wikimedia.org/wiki/File:Convergence_2016_-_making_biochar_-_29993678012.jpg",
+  "file": "cand/106.jpg"
+ },
+ "File:Convergence 2016 - making biochar - 30024250671.jpg": {
+  "tag": "cat:Biochar",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Convergence_2016_-_making_biochar_-_30024250671.jpg/500px-Convergence_2016_-_making_biochar_-_30024250671.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2592,
+  "h": 1728,
+  "license": "CC BY-SA 2.0",
+  "artist": "Permaculture Association",
+  "desc": "Making biochar in a small pit. Photo: Lorraine Ishak",
+  "page": "https://commons.wikimedia.org/wiki/File:Convergence_2016_-_making_biochar_-_30024250671.jpg",
+  "file": "cand/107.jpg"
+ },
  "File:Convergence 2016 - making biochar.jpg": {
   "tag": "cat:Biochar",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Convergence_2016_-_making_biochar.jpg/500px-Convergence_2016_-_making_biochar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1175,6 +1197,28 @@
   "desc": "Making biochar in a small pit. Photo: Lorraine Ishak",
   "page": "https://commons.wikimedia.org/wiki/File:Convergence_2016_-_making_biochar.jpg",
   "file": "cand/108.jpg"
+ },
+ "File:Crushed biochar.jpg": {
+  "tag": "cat:Biochar",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Crushed_biochar.jpg/500px-Crushed_biochar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 6016,
+  "h": 4016,
+  "license": "CC BY-SA 4.0",
+  "artist": " GIZ Bush Control and Biomass Utilisation Project",
+  "desc": "Large chunks of biochar can be crushed into smaller pieces after quenching for improved applicability.",
+  "page": "https://commons.wikimedia.org/wiki/File:Crushed_biochar.jpg",
+  "file": "cand/109.jpg"
+ },
+ "File:Emissionless biochar production.JPG": {
+  "tag": "cat:Biochar",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Emissionless_biochar_production.JPG/500px-Emissionless_biochar_production.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2029,
+  "h": 2381,
+  "license": "Public domain",
+  "artist": "KVDP",
+  "desc": "A schematic showing emissionless biochar production. The schematic makes it clear that the co\u00b2 cannot escape at the pyrolysis unit due to the fact the the pyrolysis unit is hot; hot air rises and thus",
+  "page": "https://commons.wikimedia.org/wiki/File:Emissionless_biochar_production.JPG",
+  "file": "cand/110.jpg"
  },
  "File:Exhaust filter using biochar produced by the system to absorb odors (13358660533).jpg": {
   "tag": "cat:Biochar",
@@ -1187,16 +1231,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:Exhaust_filter_using_biochar_produced_by_the_system_to_absorb_odors_(13358660533).jpg",
   "file": "cand/111.jpg"
  },
- "File:Brihan-Maharashtra-Sugar-Syndicate-biogas-plant-circa-2003.jpg": {
-  "tag": "cat:Biogas plants in India",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Brihan-Maharashtra-Sugar-Syndicate-biogas-plant-circa-2003.jpg/500px-Brihan-Maharashtra-Sugar-Syndicate-biogas-plant-circa-2003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 3856,
-  "h": 2692,
+ "File:Khokbawa Kanchanaburi Delivery.jpg": {
+  "tag": "cat:Biochar",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Khokbawa_Kanchanaburi_Delivery.jpg/500px-Khokbawa_Kanchanaburi_Delivery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 1527,
+  "h": 1011,
   "license": "CC BY-SA 4.0",
-  "artist": "The Agashe Foundation",
-  "desc": "Biogas plant of the Brihan Maharashtra Sugar Syndicate Ltd. in Shreepur, Maharashtra, circa 2003.",
-  "page": "https://commons.wikimedia.org/wiki/File:Brihan-Maharashtra-Sugar-Syndicate-biogas-plant-circa-2003.jpg",
-  "file": "cand/114.jpg"
+  "artist": "Wethew",
+  "desc": "Khokbawa delivering a biochar furnace in Kanchanaburi, Thailand",
+  "page": "https://commons.wikimedia.org/wiki/File:Khokbawa_Kanchanaburi_Delivery.jpg",
+  "file": "cand/113.jpg"
+ },
+ "File:Building the digester.jpg": {
+  "tag": "cat:Biogas plants in India",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Building_the_digester.jpg/500px-Building_the_digester.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 1500,
+  "h": 980,
+  "license": "CC BY-SA 4.0",
+  "artist": "BiogasME",
+  "desc": "MyClimate project in India",
+  "page": "https://commons.wikimedia.org/wiki/File:Building_the_digester.jpg",
+  "file": "cand/115.jpg"
  },
  "File:Klimaschutzprojekt-indien-7149-4.jpg": {
   "tag": "cat:Biogas plants in India",
@@ -1209,16 +1264,38 @@
   "page": "https://commons.wikimedia.org/wiki/File:Klimaschutzprojekt-indien-7149-4.jpg",
   "file": "cand/117.jpg"
  },
- "File:\u092a\u093e\u092f\u0935\u093f\u0939\u0940\u0930 \u092e\u0927\u0940\u0932 \u0938\u093e\u092e\u0941\u0939\u093f\u0915 \u092c\u093e\u092f\u094b\u0917\u0945\u0938 Common Biogas Plant of Payvihir.jpg": {
+ "File:Samuchit Household Biogas Plant - Urban.jpg": {
   "tag": "cat:Biogas plants in India",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%E0%A4%AA%E0%A4%BE%E0%A4%AF%E0%A4%B5%E0%A4%BF%E0%A4%B9%E0%A5%80%E0%A4%B0_%E0%A4%AE%E0%A4%A7%E0%A5%80%E0%A4%B2_%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A4%BF%E0%A4%95_%E0%A4%AC%E0%A4%BE%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A5%85%E0%A4%B8_Common_Biogas_Plant_of_Payvihir.jpg/500px-%E0%A4%AA%E0%A4%BE%E0%A4%AF%E0%A4%B5%E0%A4%BF%E0%A4%B9%E0%A5%80%E0%A4%B0_%E0%A4%AE%E0%A4%A7%E0%A5%80%E0%A4%B2_%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A4%BF%E0%A4%95_%E0%A4%AC%E0%A4%BE%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A5%85%E0%A4%B8_Common_Biogas_Plant_of_Payvihir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 4320,
-  "h": 3240,
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Samuchit_Household_Biogas_Plant_-_Urban.jpg/500px-Samuchit_Household_Biogas_Plant_-_Urban.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 683,
+  "h": 1185,
   "license": "CC BY-SA 4.0",
-  "artist": "MGB CEE",
-  "desc": "Common Biogas Plant of Payvihir,\nPlace - Payvihir, Taluka - Achalpur, District - Amravati, State - Maharashtra, Country - India",
-  "page": "https://commons.wikimedia.org/wiki/File:%E0%A4%AA%E0%A4%BE%E0%A4%AF%E0%A4%B5%E0%A4%BF%E0%A4%B9%E0%A5%80%E0%A4%B0_%E0%A4%AE%E0%A4%A7%E0%A5%80%E0%A4%B2_%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A4%BF%E0%A4%95_%E0%A4%AC%E0%A4%BE%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A5%85%E0%A4%B8_Common_Biogas_Plant_of_Payvihir.jpg",
-  "file": "cand/120.jpg"
+  "artist": "Priyadarshini Karve",
+  "desc": "Samuchit Household biogas Plant can be constructed by anyone with basic knowledge of plumbing. This can be kept on an open terrace or in a courtyard, and uses kitchen waste and plate waste as feed sto",
+  "page": "https://commons.wikimedia.org/wiki/File:Samuchit_Household_Biogas_Plant_-_Urban.jpg",
+  "file": "cand/119.jpg"
+ },
+ "File:111017 Biogasanlagen Karte IGP0964.jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/111017_Biogasanlagen_Karte_IGP0964.jpg/500px-111017_Biogasanlagen_Karte_IGP0964.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2392,
+  "h": 3760,
+  "license": "FAL",
+  "artist": "Charlez k (talk)",
+  "desc": "Karte der Biogasanlagen im Bau/in Betrieb im Raum Husum/Friedrichstadt. \u00d6ffentlicher Aushang in Schwabstedt.",
+  "page": "https://commons.wikimedia.org/wiki/File:111017_Biogasanlagen_Karte_IGP0964.jpg",
+  "file": "cand/121.jpg"
+ },
+ "File:2010-10-19 Gut B\u00f6ckel Biogasanlage R\u00f6dinghausen (10).jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%2810%29.jpg/500px-2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 1600,
+  "h": 1200,
+  "license": "Public domain",
+  "artist": "TUBS  ",
+  "desc": "B\u00f6ckel Castle in R\u00f6dinghausen, District of Herford, North Rhine-Westphalia, Germany.",
+  "page": "https://commons.wikimedia.org/wiki/File:2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_(10).jpg",
+  "file": "cand/122.jpg"
  },
  "File:2010-10-19 Gut B\u00f6ckel Biogasanlage R\u00f6dinghausen (11).jpg": {
   "tag": "cat:Biogas plants in Germany",
@@ -1231,16 +1308,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_(11).jpg",
   "file": "cand/123.jpg"
  },
- "File:2010-10-19 Gut B\u00f6ckel Biogasanlage R\u00f6dinghausen (2).jpg": {
+ "File:2010-10-19 Gut B\u00f6ckel Biogasanlage R\u00f6dinghausen (15).jpg": {
   "tag": "cat:Biogas plants in Germany",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%282%29.jpg/500px-2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%2815%29.jpg/500px-2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 1600,
   "h": 1200,
   "license": "Public domain",
   "artist": "TUBS  ",
   "desc": "B\u00f6ckel Castle in R\u00f6dinghausen, District of Herford, North Rhine-Westphalia, Germany.",
-  "page": "https://commons.wikimedia.org/wiki/File:2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_(2).jpg",
-  "file": "cand/126.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_(15).jpg",
+  "file": "cand/125.jpg"
+ },
+ "File:2010-10-19 Gut B\u00f6ckel Biogasanlage R\u00f6dinghausen (3).jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%283%29.jpg/500px-2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 1600,
+  "h": 1200,
+  "license": "Public domain",
+  "artist": "TUBS  ",
+  "desc": "B\u00f6ckel Castle in R\u00f6dinghausen, District of Herford, North Rhine-Westphalia, Germany.",
+  "page": "https://commons.wikimedia.org/wiki/File:2010-10-19_Gut_B%C3%B6ckel_Biogasanlage_R%C3%B6dinghausen_(3).jpg",
+  "file": "cand/127.jpg"
  },
  "File:2012-05-13 Nordsee-Luftbilder DSCF8567.jpg": {
   "tag": "cat:Biogas plants in Germany",
@@ -1253,27 +1341,49 @@
   "page": "https://commons.wikimedia.org/wiki/File:2012-05-13_Nordsee-Luftbilder_DSCF8567.jpg",
   "file": "cand/129.jpg"
  },
- "File:2012-05-28 Fotoflug Cuxhaven Wilhelmshaven DSCF9876.jpg": {
+ "File:2012-05-28 Fotoflug Cuxhaven Wilhelmshaven DSCF9875.jpg": {
   "tag": "cat:Biogas plants in Germany",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/2012-05-28_Fotoflug_Cuxhaven_Wilhelmshaven_DSCF9876.jpg/500px-2012-05-28_Fotoflug_Cuxhaven_Wilhelmshaven_DSCF9876.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2012-05-28_Fotoflug_Cuxhaven_Wilhelmshaven_DSCF9875.jpg/500px-2012-05-28_Fotoflug_Cuxhaven_Wilhelmshaven_DSCF9875.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 4256,
   "h": 2848,
   "license": "CC BY-SA 3.0 de",
   "artist": "Martina Nolte",
   "desc": "Fotoflug vom  Flugplatz Nordholz-Spieka \u00fcber Cuxhaven und  Wilhelmshaven",
-  "page": "https://commons.wikimedia.org/wiki/File:2012-05-28_Fotoflug_Cuxhaven_Wilhelmshaven_DSCF9876.jpg",
-  "file": "cand/132.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:2012-05-28_Fotoflug_Cuxhaven_Wilhelmshaven_DSCF9875.jpg",
+  "file": "cand/131.jpg"
  },
- "File:2013-05-03 Fotoflug Leer Papenburg DSCF6866.jpg": {
+ "File:2013-05-03 Fotoflug Leer Papenburg DSCF6864.jpg": {
   "tag": "cat:Biogas plants in Germany",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2013-05-03_Fotoflug_Leer_Papenburg_DSCF6866.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF6866.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/2013-05-03_Fotoflug_Leer_Papenburg_DSCF6864.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF6864.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2500,
+  "h": 1673,
+  "license": "CC BY-SA 3.0 de",
+  "artist": "Martina Nolte",
+  "desc": "Photo-flight from Nordholz-Spieka to Oldenburg und Papenburg",
+  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6864.jpg",
+  "file": "cand/133.jpg"
+ },
+ "File:2013-05-03 Fotoflug Leer Papenburg DSCF6865.jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2013-05-03_Fotoflug_Leer_Papenburg_DSCF6865.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF6865.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 2500,
   "h": 1673,
   "license": "CC BY-SA 3.0 de",
   "artist": "Martina Nolte",
   "desc": "Fotoflug von Nordholz-Spieka nach Oldenburg und Papenburg",
-  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6866.jpg",
-  "file": "cand/135.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6865.jpg",
+  "file": "cand/134.jpg"
+ },
+ "File:2013-05-03 Fotoflug Leer Papenburg DSCF6868.jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/2013-05-03_Fotoflug_Leer_Papenburg_DSCF6868.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF6868.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2500,
+  "h": 1673,
+  "license": "CC BY-SA 3.0 de",
+  "artist": "Martina Nolte",
+  "desc": "Biogasanlage, Edewecht / Fotoflug von Nordholz-Spieka nach Oldenburg und Papenburg",
+  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6868.jpg",
+  "file": "cand/136.jpg"
  },
  "File:2013-05-03 Fotoflug Leer Papenburg DSCF6884.jpg": {
   "tag": "cat:Biogas plants in Germany",
@@ -1286,16 +1396,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6884.jpg",
   "file": "cand/138.jpg"
  },
- "File:2013-05-03 Fotoflug Leer Papenburg DSCF6944.jpg": {
+ "File:2013-05-03 Fotoflug Leer Papenburg DSCF6943.jpg": {
   "tag": "cat:Biogas plants in Germany",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/2013-05-03_Fotoflug_Leer_Papenburg_DSCF6944.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF6944.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2013-05-03_Fotoflug_Leer_Papenburg_DSCF6943.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF6943.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 2500,
   "h": 1673,
   "license": "CC BY-SA 3.0 de",
   "artist": "Martina Nolte",
   "desc": "Fotoflug von Nordholz-Spieka nach Oldenburg und Papenburg",
-  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6944.jpg",
-  "file": "cand/141.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6943.jpg",
+  "file": "cand/140.jpg"
+ },
+ "File:2013-05-03 Fotoflug Leer Papenburg DSCF6945.jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/2013-05-03_Fotoflug_Leer_Papenburg_DSCF6945.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF6945.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2500,
+  "h": 1673,
+  "license": "CC BY-SA 3.0 de",
+  "artist": "Martina Nolte",
+  "desc": "Fotoflug von Nordholz-Spieka nach Oldenburg und Papenburg",
+  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6945.jpg",
+  "file": "cand/142.jpg"
  },
  "File:2013-05-03 Fotoflug Leer Papenburg DSCF6949.jpg": {
   "tag": "cat:Biogas plants in Germany",
@@ -1308,6 +1429,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF6949.jpg",
   "file": "cand/144.jpg"
  },
+ "File:2013-05-03 Fotoflug Leer Papenburg DSCF7346.jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/2013-05-03_Fotoflug_Leer_Papenburg_DSCF7346.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF7346.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2500,
+  "h": 1673,
+  "license": "CC BY-SA 3.0 de",
+  "artist": "Martina Nolte",
+  "desc": "Biogasanlage / Fotoflug von Nordholz-Spieka nach Oldenburg und Papenburg",
+  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF7346.jpg",
+  "file": "cand/146.jpg"
+ },
  "File:2013-05-03 Fotoflug Leer Papenburg DSCF7347.jpg": {
   "tag": "cat:Biogas plants in Germany",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/2013-05-03_Fotoflug_Leer_Papenburg_DSCF7347.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF7347.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1318,6 +1450,17 @@
   "desc": "Biogasanlage / Fotoflug von Nordholz-Spieka nach Oldenburg und Papenburg",
   "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF7347.jpg",
   "file": "cand/147.jpg"
+ },
+ "File:2013-05-03 Fotoflug Leer Papenburg DSCF7512.jpg": {
+  "tag": "cat:Biogas plants in Germany",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/2013-05-03_Fotoflug_Leer_Papenburg_DSCF7512.jpg/500px-2013-05-03_Fotoflug_Leer_Papenburg_DSCF7512.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2500,
+  "h": 1673,
+  "license": "CC BY-SA 3.0 de",
+  "artist": "Martina Nolte",
+  "desc": "Biogasanlage in Land Wursten / Fotoflug von Nordholz-Spieka nach Oldenburg und Papenburg",
+  "page": "https://commons.wikimedia.org/wiki/File:2013-05-03_Fotoflug_Leer_Papenburg_DSCF7512.jpg",
+  "file": "cand/148.jpg"
  },
  "File:20140412 120452 Hof D\u00f6pper, L\u00fcdinghausen (DSC00169).jpg": {
   "tag": "cat:Biogas plants in Germany",
@@ -1330,6 +1473,28 @@
   "page": "https://commons.wikimedia.org/wiki/File:20140412_120452_Hof_D%C3%B6pper,_L%C3%BCdinghausen_(DSC00169).jpg",
   "file": "cand/150.jpg"
  },
+ "File:(1913) STOLPEN Spezialfabrik C.A. Klinger Abb3.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%281913%29_STOLPEN_Spezialfabrik_C.A._Klinger_Abb3.jpg/500px-%281913%29_STOLPEN_Spezialfabrik_C.A._Klinger_Abb3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 951,
+  "h": 684,
+  "license": "Public domain",
+  "artist": "Wilhelm Wendlandt (1859-1937)",
+  "desc": "Alstadt-Stolpen - Ansicht einer Glattstrohpresse der Firma C.A. Klinger, Weltneuheit bei der Markteinf\u00fchrung.",
+  "page": "https://commons.wikimedia.org/wiki/File:(1913)_STOLPEN_Spezialfabrik_C.A._Klinger_Abb3.jpg",
+  "file": "cand/151.jpg"
+ },
+ "File:1957 New Holland Baler - Miami Valley Steam Thresher 2011.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/1957_New_Holland_Baler_-_Miami_Valley_Steam_Thresher_2011.jpg/500px-1957_New_Holland_Baler_-_Miami_Valley_Steam_Thresher_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2592,
+  "h": 1936,
+  "license": "CC BY-SA 4.0",
+  "artist": "DatraxMada",
+  "desc": "A 1957 New Holland baler at the 2011 Miami Valley Steam Thresher parade in Plain City, Ohio.",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_New_Holland_Baler_-_Miami_Valley_Steam_Thresher_2011.jpg",
+  "file": "cand/152.jpg"
+ },
  "File:Hay baler tractor at Hatfield Broad Oak, Essex, England.jpg": {
   "tag": "cat:Balers",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Hay_baler_tractor_at_Hatfield_Broad_Oak%2C_Essex%2C_England.jpg/500px-Hay_baler_tractor_at_Hatfield_Broad_Oak%2C_Essex%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1341,16 +1506,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hay_baler_tractor_at_Hatfield_Broad_Oak,_Essex,_England.jpg",
   "file": "cand/153.jpg"
  },
- "File:6.1x6.1 Beveiliging stropers, Bestanddeelnr 256-0851.jpg": {
+ "File:6.1x6.1 Beveiliging stropers, Bestanddeelnr 256-0849.jpg": {
   "tag": "cat:Balers",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/6.1x6.1_Beveiliging_stropers%2C_Bestanddeelnr_256-0851.jpg/500px-6.1x6.1_Beveiliging_stropers%2C_Bestanddeelnr_256-0851.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/6.1x6.1_Beveiliging_stropers%2C_Bestanddeelnr_256-0849.jpg/500px-6.1x6.1_Beveiliging_stropers%2C_Bestanddeelnr_256-0849.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 2587,
   "h": 2583,
   "license": "CC0",
   "artist": "Nationaal Archief",
   "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6.1x6.1 Beveiliging stropers\nDatum\u00a0: juli 1951\nTrefwoorden\u00a0: beveiligingen\nFotograaf\u00a0: [onbekend]\nA",
-  "page": "https://commons.wikimedia.org/wiki/File:6.1x6.1_Beveiliging_stropers,_Bestanddeelnr_256-0851.jpg",
-  "file": "cand/156.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:6.1x6.1_Beveiliging_stropers,_Bestanddeelnr_256-0849.jpg",
+  "file": "cand/155.jpg"
+ },
+ "File:6.1x6.1 Beveiliging van stropers door houten raamwerk bespannen met gaas (beveil, Bestanddeelnr 256-0858.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/6.1x6.1_Beveiliging_van_stropers_door_houten_raamwerk_bespannen_met_gaas_%28beveil%2C_Bestanddeelnr_256-0858.jpg/500px-6.1x6.1_Beveiliging_van_stropers_door_houten_raamwerk_bespannen_met_gaas_%28beveil%2C_Bestanddeelnr_256-0858.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2587,
+  "h": 2583,
+  "license": "CC0",
+  "artist": "Nationaal Archief",
+  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6.1x6.1 Beveiliging van stropers door houten raamwerk bespannen met gaas (beveiliging geheel aangeb",
+  "page": "https://commons.wikimedia.org/wiki/File:6.1x6.1_Beveiliging_van_stropers_door_houten_raamwerk_bespannen_met_gaas_(beveil,_Bestanddeelnr_256-0858.jpg",
+  "file": "cand/157.jpg"
  },
  "File:6.1x6.2 Aanzicht stro-uitvoerbeveiliging dorsmachine en stropers (opname gemaakt, Bestanddeelnr 256-0854.jpg": {
   "tag": "cat:Balers",
@@ -1363,6 +1539,28 @@
   "page": "https://commons.wikimedia.org/wiki/File:6.1x6.2_Aanzicht_stro-uitvoerbeveiliging_dorsmachine_en_stropers_(opname_gemaakt,_Bestanddeelnr_256-0854.jpg",
   "file": "cand/159.jpg"
  },
+ "File:6.1x6.2 Aanzicht van de hoofdriemzijde aan de stropers. Blindering van riemschij, Bestanddeelnr 256-0871.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/6.1x6.2_Aanzicht_van_de_hoofdriemzijde_aan_de_stropers._Blindering_van_riemschij%2C_Bestanddeelnr_256-0871.jpg/500px-6.1x6.2_Aanzicht_van_de_hoofdriemzijde_aan_de_stropers._Blindering_van_riemschij%2C_Bestanddeelnr_256-0871.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2587,
+  "h": 2583,
+  "license": "CC0",
+  "artist": "Nationaal Archief",
+  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6.1x6.2 Aanzicht van de hoofdriemzijde aan de stropers. Blindering van riemschijf en riemvanger\nDat",
+  "page": "https://commons.wikimedia.org/wiki/File:6.1x6.2_Aanzicht_van_de_hoofdriemzijde_aan_de_stropers._Blindering_van_riemschij,_Bestanddeelnr_256-0871.jpg",
+  "file": "cand/160.jpg"
+ },
+ "File:6.1x6.2 Beveiliging stropers met dorsmachine (compleet garnituur) )door middel v, Bestanddeelnr 256-0859.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/6.1x6.2_Beveiliging_stropers_met_dorsmachine_%28compleet_garnituur%29_%29door_middel_v%2C_Bestanddeelnr_256-0859.jpg/500px-6.1x6.2_Beveiliging_stropers_met_dorsmachine_%28compleet_garnituur%29_%29door_middel_v%2C_Bestanddeelnr_256-0859.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2573,
+  "h": 2583,
+  "license": "CC0",
+  "artist": "Nationaal Archief",
+  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6.1x6.2 Beveiliging stropers met dorsmachine (compleet garnituur) )door middel van houten raamwerk ",
+  "page": "https://commons.wikimedia.org/wiki/File:6.1x6.2_Beveiliging_stropers_met_dorsmachine_(compleet_garnituur)_)door_middel_v,_Bestanddeelnr_256-0859.jpg",
+  "file": "cand/161.jpg"
+ },
  "File:6.1x6.2 Beveiliging van stropers door middel van raamwerk van buizen met gaas be, Bestanddeelnr 256-0861.jpg": {
   "tag": "cat:Balers",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/6.1x6.2_Beveiliging_van_stropers_door_middel_van_raamwerk_van_buizen_met_gaas_be%2C_Bestanddeelnr_256-0861.jpg/500px-6.1x6.2_Beveiliging_van_stropers_door_middel_van_raamwerk_van_buizen_met_gaas_be%2C_Bestanddeelnr_256-0861.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1373,6 +1571,28 @@
   "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6.1x6.2 Beveiliging van stropers door middel van raamwerk van buizen met gaas bespannen (naaldinvoe",
   "page": "https://commons.wikimedia.org/wiki/File:6.1x6.2_Beveiliging_van_stropers_door_middel_van_raamwerk_van_buizen_met_gaas_be,_Bestanddeelnr_256-0861.jpg",
   "file": "cand/162.jpg"
+ },
+ "File:6.1x6.2 Beveiliging van stropers door middel van schermen van buizen met gaas be, Bestanddeelnr 256-0855.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/6.1x6.2_Beveiliging_van_stropers_door_middel_van_schermen_van_buizen_met_gaas_be%2C_Bestanddeelnr_256-0855.jpg/500px-6.1x6.2_Beveiliging_van_stropers_door_middel_van_schermen_van_buizen_met_gaas_be%2C_Bestanddeelnr_256-0855.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2587,
+  "h": 2583,
+  "license": "CC0",
+  "artist": "Nationaal Archief",
+  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6.1x6.2 Beveiliging van stropers door middel van schermen van buizen met gaas bespannen\nDatum\u00a0: okt",
+  "page": "https://commons.wikimedia.org/wiki/File:6.1x6.2_Beveiliging_van_stropers_door_middel_van_schermen_van_buizen_met_gaas_be,_Bestanddeelnr_256-0855.jpg",
+  "file": "cand/163.jpg"
+ },
+ "File:6.1x6.2 Beveiliging van stropers door middel van schermen van buizen met gaas be, Bestanddeelnr 256-0860.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/6.1x6.2_Beveiliging_van_stropers_door_middel_van_schermen_van_buizen_met_gaas_be%2C_Bestanddeelnr_256-0860.jpg/500px-6.1x6.2_Beveiliging_van_stropers_door_middel_van_schermen_van_buizen_met_gaas_be%2C_Bestanddeelnr_256-0860.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2587,
+  "h": 2583,
+  "license": "CC0",
+  "artist": "Nationaal Archief",
+  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6.1x6.2 Beveiliging van stropers door middel van schermen van buizen met gaas bespannen (zijaanzich",
+  "page": "https://commons.wikimedia.org/wiki/File:6.1x6.2_Beveiliging_van_stropers_door_middel_van_schermen_van_buizen_met_gaas_be,_Bestanddeelnr_256-0860.jpg",
+  "file": "cand/164.jpg"
  },
  "File:6.1x6.2 Zijaanzicht stro-uitvoerbeveiliging dorsmachine en stropers, Bestanddeelnr 256-0856.jpg": {
   "tag": "cat:Balers",
@@ -1385,16 +1605,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:6.1x6.2_Zijaanzicht_stro-uitvoerbeveiliging_dorsmachine_en_stropers,_Bestanddeelnr_256-0856.jpg",
   "file": "cand/165.jpg"
  },
- "File:Aanzicht van de stro-uitvoerbeveiliging van een dorsmachine en een stropers fo\u2026, Bestanddeelnr 256-3330.jpg": {
+ "File:6x6.1 Beveiliging stropers, Bestanddeelnr 256-0853.jpg": {
   "tag": "cat:Balers",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Aanzicht_van_de_stro-uitvoerbeveiliging_van_een_dorsmachine_en_een_stropers_fo%E2%80%A6%2C_Bestanddeelnr_256-3330.jpg/500px-Aanzicht_van_de_stro-uitvoerbeveiliging_van_een_dorsmachine_en_een_stropers_fo%E2%80%A6%2C_Bestanddeelnr_256-3330.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 2508,
-  "h": 3558,
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/6x6.1_Beveiliging_stropers%2C_Bestanddeelnr_256-0853.jpg/500px-6x6.1_Beveiliging_stropers%2C_Bestanddeelnr_256-0853.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2587,
+  "h": 2583,
+  "license": "CC0",
+  "artist": "Nationaal Archief",
+  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: [ onbekend ]\nBeschrijving\u00a0: 6x6.1 Beveiliging stropers\nDatum\u00a0: juli 1951\nTrefwoorden\u00a0: beveiligingen\nFotograaf\u00a0: [onbekend]\nAut",
+  "page": "https://commons.wikimedia.org/wiki/File:6x6.1_Beveiliging_stropers,_Bestanddeelnr_256-0853.jpg",
+  "file": "cand/167.jpg"
+ },
+ "File:Aanzicht van een stropers aan de hoofdriemzijde blindering aan de riemschijf en, Bestanddeelnr 256-3416.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Aanzicht_van_een_stropers_aan_de_hoofdriemzijde_blindering_aan_de_riemschijf_en%2C_Bestanddeelnr_256-3416.jpg/500px-Aanzicht_van_een_stropers_aan_de_hoofdriemzijde_blindering_aan_de_riemschijf_en%2C_Bestanddeelnr_256-3416.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2538,
+  "h": 3564,
   "license": "CC0",
   "artist": "[onbekend]",
-  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: Landbouwwerktuigen\nBeschrijving\u00a0: Aanzicht van de stro-uitvoerbeveiliging van een dorsmachine en een stropers; foto is gemaakt ",
-  "page": "https://commons.wikimedia.org/wiki/File:Aanzicht_van_de_stro-uitvoerbeveiliging_van_een_dorsmachine_en_een_stropers_fo%E2%80%A6,_Bestanddeelnr_256-3330.jpg",
-  "file": "cand/168.jpg"
+  "desc": "Collectie / Archief\u00a0: Fotocollectie Arbeidsinspectie\nReportage / Serie\u00a0: Beveiliging van stropersen\nBeschrijving\u00a0: Aanzicht van een stropers aan de hoofdriemzijde; blindering aan de riemschijf en riem",
+  "page": "https://commons.wikimedia.org/wiki/File:Aanzicht_van_een_stropers_aan_de_hoofdriemzijde_blindering_aan_de_riemschijf_en,_Bestanddeelnr_256-3416.jpg",
+  "file": "cand/169.jpg"
  },
  "File:Agricultural bric-a-brac at Bushfield - geograph.org.uk - 691176.jpg": {
   "tag": "cat:Balers",
@@ -1418,6 +1649,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:Baler,_McNicol_Homestead.jpg",
   "file": "cand/172.jpg"
  },
+ "File:Baling silage in Salcombe - geograph.org.uk - 276471.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Baling_silage_in_Salcombe_-_geograph.org.uk_-_276471.jpg/500px-Baling_silage_in_Salcombe_-_geograph.org.uk_-_276471.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 640,
+  "h": 480,
+  "license": "CC BY-SA 2.0",
+  "artist": "Richard Weymouth",
+  "desc": "Baling silage in Salcombe, near to Salcombe, Devon, Great Britain. The beautiful patchwork countryside of Salcombe.",
+  "page": "https://commons.wikimedia.org/wiki/File:Baling_silage_in_Salcombe_-_geograph.org.uk_-_276471.jpg",
+  "file": "cand/174.jpg"
+ },
  "File:Ballenpresse Kuhn (Moorlandschaft Rothenthurm).jpg": {
   "tag": "cat:Balers",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Ballenpresse_Kuhn_%28Moorlandschaft_Rothenthurm%29.jpg/500px-Ballenpresse_Kuhn_%28Moorlandschaft_Rothenthurm%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1429,81 +1671,26 @@
   "page": "https://commons.wikimedia.org/wiki/File:Ballenpresse_Kuhn_(Moorlandschaft_Rothenthurm).jpg",
   "file": "cand/175.jpg"
  },
- "File:Belowanie s\u0142omy - DSCF9788.jpg": {
+ "File:Belowanie s\u0142omy - 2019.08.17.jpg": {
   "tag": "cat:Balers",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Belowanie_s%C5%82omy_-_DSCF9788.jpg/500px-Belowanie_s%C5%82omy_-_DSCF9788.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Belowanie_s%C5%82omy_-_2019.08.17.jpg/500px-Belowanie_s%C5%82omy_-_2019.08.17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2621,
+  "h": 3156,
+  "license": "CC BY-SA 4.0",
+  "artist": "Aw58",
+  "desc": "Belowanie s\u0142omy.",
+  "page": "https://commons.wikimedia.org/wiki/File:Belowanie_s%C5%82omy_-_2019.08.17.jpg",
+  "file": "cand/177.jpg"
+ },
+ "File:Belowanie s\u0142omy - DSCF9789.jpg": {
+  "tag": "cat:Balers",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Belowanie_s%C5%82omy_-_DSCF9789.jpg/500px-Belowanie_s%C5%82omy_-_DSCF9789.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "w": 4608,
   "h": 3456,
   "license": "CC BY-SA 4.0",
   "artist": "Aw58",
-  "desc": "Belowanie s\u0142omy.",
-  "page": "https://commons.wikimedia.org/wiki/File:Belowanie_s%C5%82omy_-_DSCF9788.jpg",
-  "file": "cand/178.jpg"
- },
- "File:Agriculture in India tractor farming Punjab preparing field for a wheat crop without burning previous crop stalk.jpg": {
-  "tag": "q:rice harvest Punjab",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Agriculture_in_India_tractor_farming_Punjab_preparing_field_for_a_wheat_crop_without_burning_previous_crop_stalk.jpg/500px-Agriculture_in_India_tractor_farming_Punjab_preparing_field_for_a_wheat_crop_without_burning_previous_crop_stalk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 1280,
-  "h": 848,
-  "license": "CC BY-SA 2.0",
-  "artist": "CIAT",
-  "desc": "Agriculture in Punjab, Tractor in field, Field preparation\nWheat farming in Punjab, India\n\n(CIAT). Wheat planting in a field of rice stubble, using the tractor-pulled Happy Seeder, which eliminates th",
-  "page": "https://commons.wikimedia.org/wiki/File:Agriculture_in_India_tractor_farming_Punjab_preparing_field_for_a_wheat_crop_without_burning_previous_crop_stalk.jpg",
-  "file": "cand/181.jpg"
- },
- "File:NP India burning 46 (6314792401).jpg": {
-  "tag": "q:rice harvest Punjab",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/NP_India_burning_46_%286314792401%29.jpg/500px-NP_India_burning_46_%286314792401%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 1280,
-  "h": 850,
-  "license": "CC BY-SA 2.0",
-  "artist": "CIAT",
-  "desc": "Pic by Neil Palmer (CIAT). Preparing to burn crop residues in harvested rice fields in SE Punjab, India, prior to the wheat season.",
-  "page": "https://commons.wikimedia.org/wiki/File:NP_India_burning_46_(6314792401).jpg",
-  "file": "cand/184.jpg"
- },
- "File:British birds' nests; how, where, and when to find and identify them (1898) (14769440143).jpg": {
-  "tag": "q:straw pellets",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/British_birds%27_nests%3B_how%2C_where%2C_and_when_to_find_and_identify_them_%281898%29_%2814769440143%29.jpg/500px-British_birds%27_nests%3B_how%2C_where%2C_and_when_to_find_and_identify_them_%281898%29_%2814769440143%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 1588,
-  "h": 2278,
-  "license": "No restrictions",
-  "artist": "Internet Archive Book Images",
-  "desc": "\nIdentifier: britishbirdsnest00kear (find matches)\nTitle: British birds' nests; how, where, and when to find and identify them\nYear: 1898 (1890s)\nAuthors:  Kearton, Richard, 1862-1928\nSubjects:  Birds",
-  "page": "https://commons.wikimedia.org/wiki/File:British_birds%27_nests;_how,_where,_and_when_to_find_and_identify_them_(1898)_(14769440143).jpg",
-  "file": "cand/187.jpg"
- },
- "File:Global warming mitigation potentials for forest residues, straw and slurry.png": {
-  "tag": "q:straw pellets",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Global_warming_mitigation_potentials_for_forest_residues%2C_straw_and_slurry.png/500px-Global_warming_mitigation_potentials_for_forest_residues%2C_straw_and_slurry.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 1398,
-  "h": 1156,
-  "license": "CC BY 4.0",
-  "artist": "Camia A., Robert N., Jonsson R., Pilli R., Garc\u00eda-Condado S., L\u00f3pez-Lozano R., van der Velde M., Ronzon T., Gurr\u00eda P., M\u2019Barek R., Tamosiunas S., Fiore G., Araujo R., Hoepffner N., Marelli L., Giuntoli J.",
-  "desc": "Global temperature response from 3 electricity production pathways in the EU. Climate change mitigation potential is relative to no-bioenergy scenarios in all cases: Wood pellets from otherwise slowly",
-  "page": "https://commons.wikimedia.org/wiki/File:Global_warming_mitigation_potentials_for_forest_residues,_straw_and_slurry.png",
-  "file": "cand/190.jpg"
- },
- "File:Straw pellet mill.jpg": {
-  "tag": "q:straw pellets",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Straw_pellet_mill.jpg/500px-Straw_pellet_mill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 3648,
-  "h": 2736,
-  "license": "CC BY-SA 4.0",
-  "artist": "RICHI Manufacture",
-  "desc": "Straw pellet mill",
-  "page": "https://commons.wikimedia.org/wiki/File:Straw_pellet_mill.jpg",
-  "file": "cand/193.jpg"
- },
- "File:Wood chip pellet machine.jpg": {
-  "tag": "q:straw pellets",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Wood_chip_pellet_machine.jpg/500px-Wood_chip_pellet_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "w": 1913,
-  "h": 1080,
-  "license": "CC BY-SA 4.0",
-  "artist": "RICHI Manufacture",
-  "desc": "Wood chip pellet machine is a biomass energy equipment that converts wood chips, straw, rice husks, and other agricultural and forestry wastes into high-density biomass pellet fuels.",
-  "page": "https://commons.wikimedia.org/wiki/File:Wood_chip_pellet_machine.jpg",
-  "file": "cand/194.jpg"
+  "desc": "Belowanie s\u0142omy. \u017bniwa 2022.",
+  "page": "https://commons.wikimedia.org/wiki/File:Belowanie_s%C5%82omy_-_DSCF9789.jpg",
+  "file": "cand/179.jpg"
  }
 }
