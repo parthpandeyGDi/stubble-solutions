@@ -12,7 +12,7 @@
     { j: 1, name: 'Happy Seeder', pros: ['Sows in one pass, with no burning or tillage', 'Mulch keeps moisture in and weeds down'], cons: ['Clogs if straw is wet, heavy or uneven', 'Often left idle at hiring centres (CEEW, 2025)'], tag: 'Tractor-drawn', v: 'tractor', imp: 'tines', out: 'mulch', ph:[2], what: 'Sows wheat through the straw, which stays on top as mulch.', stage: 'At wheat sowing', plan: 'Needs evenly spread straw.', result: 'Seed in soil, straw on top' },
     { j: 1, name: 'Surface Seeder', pros: ['Lowest cost per acre of the sowing options', 'Runs on a 40 hp tractor'], cons: ['Needs irrigation straight after sowing', 'Still new, with limited field data'], tag: 'Tractor-drawn, 40 hp', v: 'tractor', imp: 'surface', out: 'surface', ph:[1,2], what: 'Broadcasts seed and fertiliser, then cuts and spreads straw over it.', stage: 'At wheat sowing', plan: 'Irrigate straight after sowing.', result: 'Seed on surface, under straw' },
     { j: 1, name: 'Smart Seeder', pros: ['Copes with a heavy straw load', 'Better seed placement in tilled strips'], cons: ['Newer machine, with few units in the field', 'Needs evenly spread straw'], tag: 'Tractor-drawn', v: 'tractor', imp: 'strip', out: 'strip', ph:[2], what: 'Tills narrow strips for the seed and leaves the rest as mulch.', stage: 'At wheat sowing', plan: 'Best for heavy straw loads.', result: 'Tilled seed strips, mulch between' },
-    { j: 2, name: 'Super Seeder', pros: ['Mixes straw and sows wheat in one pass', 'Leaves a clean field, which farmers prefer'], cons: ['Needs a high-hp tractor and a lot of diesel', 'Pays off only above ~105 acres a year (CEEW)'], tag: 'High-hp tractor', v: 'tractor', imp: 'rotor', out: 'mixed', ph:[2], n:'14,274', what: 'Mixes the straw into the soil and sows wheat in one pass.', stage: 'At wheat sowing', plan: 'Check tractor power and running cost.', result: 'Straw mixed in, seed sown' },
+    { j: 2, js: [0, 1, 2], name: 'Super Seeder', pros: ['Does all three jobs in one pass: spreads, mixes and sows', 'Leaves a clean field, which farmers prefer'], cons: ['Needs a high-hp tractor and a lot of diesel', 'Pays off only above ~105 acres a year (CEEW)'], tag: 'High-hp tractor', v: 'tractor', imp: 'rotor', out: 'mixed', ph:[2], n:'14,274', what: 'Chops and spreads the straw, mixes it into the soil and sows wheat, all in one pass.', stage: 'At wheat sowing', plan: 'Check tractor power and running cost.', result: 'Straw spread and mixed in, seed sown' },
     { j: 2, name: 'Hydraulic reversible MB plough', pros: ['Buries even a heavy straw load', 'Leaves a clean seedbed'], cons: ['Needs a high-hp tractor', 'Extra passes to sow add cost and time'], tag: 'High-hp tractor', v: 'tractor', imp: 'plough', out: 'buried', ph:[1], n:'1,346', what: 'Turns the soil over and buries the straw under it.', stage: 'After harvest, before sowing', plan: 'Sow wheat in a separate pass.', result: 'Straw buried deep' }
   ];
   const NS = 'http://www.w3.org/2000/svg';
@@ -107,23 +107,23 @@
   const buttons = [], cards = [];
   JOBS.forEach((job, ji) => {
     const card = document.createElement('div'); card.className = 'mx-step'; card.style.setProperty('--c', job.c);
-    const ms = M.map((m, i) => [m, i]).filter(x => x[0].j === ji);
+    const ms = M.map((m, i) => [m, i]).filter(x => (x[0].js || [x[0].j]).includes(ji));
     card.innerHTML = `<button type="button" class="mx-step-top"><i>${job.n}</i><span><b>${job.t}</b><small>${job.when}</small></span></button>
       <p class="mx-done">${job.done}</p>
       <div class="mx-aff"><span class="mx-aff-lab">Deals with</span>${job.aff.map(a => AFF[a]).join('')}</div>
       <div class="mx-mlab">Machines <span>· click to see each at work</span></div><div class="mx-chips2" role="tablist" aria-label="${job.t} machines"></div>`;
     const chips = card.querySelector('.mx-chips2');
-    ms.forEach(([m, i]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i; b.textContent = m.name; b.addEventListener('click', () => show(i)); chips.appendChild(b); buttons[i] = b; });
-    card.querySelector('.mx-step-top').addEventListener('click', () => show(ms[0][1]));
+    ms.forEach(([m, i]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'mx-tab-' + i + '-' + ji; b.textContent = m.name; b.addEventListener('click', () => show(i, ji)); chips.appendChild(b); buttons.push({ b, i, ji }); });
+    card.querySelector('.mx-step-top').addEventListener('click', () => show(ms[0][1], ji));
     steps.appendChild(card); cards.push(card);
   });
   const panel = document.createElement('div'); panel.className = 'mx-panel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
   root.append(steps, panel);
-  function show(i) {
-    const m = M[i], job = JOBS[m.j];
-    buttons.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-    cards.forEach((c, k) => c.classList.toggle('is-active', k === m.j));
-    root.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i);
+  function show(i, step) {
+    const m = M[i], sj = step == null ? m.j : step, job = JOBS[sj];
+    buttons.forEach(o => { const on = o.i === i && o.ji === sj; o.b.setAttribute('aria-selected', String(on)); o.b.tabIndex = on ? 0 : -1; });
+    cards.forEach((c, k) => c.classList.toggle('is-active', k === sj));
+    root.style.setProperty('--c', job.c); panel.setAttribute('aria-labelledby', 'mx-tab-' + i + '-' + sj);
     panel.innerHTML = '';
     const left = document.createElement('div'); left.className = 'mx-left';
     const art = document.createElement('div'); art.className = 'mx-art'; art.appendChild(scene(m, job.c));
@@ -138,9 +138,9 @@
     const grid = document.createElement('div'); grid.className = 'mx-grid'; grid.append(left, right);
     panel.append(grid);
   }
-  buttons.forEach((b, i) => b.addEventListener('keydown', e => {
+  buttons.forEach((o, idx) => o.b.addEventListener('keydown', e => {
     const n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-    if (!n) return; e.preventDefault(); const k = (i + n + M.length) % M.length; show(k); buttons[k].focus();
+    if (!n) return; e.preventDefault(); const k = (idx + n + buttons.length) % buttons.length; show(buttons[k].i, buttons[k].ji); buttons[k].b.focus();
   }));
   host.after(root); host.remove(); show(0);
 })();
