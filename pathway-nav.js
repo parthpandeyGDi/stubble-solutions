@@ -14,7 +14,7 @@
       code: "02",
       title: "Ex-Situ Management",
       note: "Collect, move and convert",
-      links: [["Overview", "ex-situ.html"], ["Baling and Storage", "baling-storage.html"], ["Compressed Biogas", "cbg.html"], ["Industrial Boilers", "industrial-boilers.html"], ["Pellet-Based Solutions", "pellets.html"], ["Paddy-Based Biochar", "biochar.html"]],
+      links: [["Overview", "ex-situ.html"], ["Baling and Storage", "baling-storage.html"], ["Compressed Biogas", "cbg.html"], ["Industrial Boilers", "industrial-boilers.html"], ["Paddy-Based Biochar", "biochar.html"]],
     },
     {
       code: "03",
