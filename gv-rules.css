@@ -1,0 +1,35 @@
+/* Governance: one-line duties on tiles, and the penalties section */
+.gov-page .gv-duty{font-size:13.5px;line-height:1.5;color:#33495a;font-weight:400}
+.gov-page .gv-tile{gap:10px}
+.gov-page .gv-tile .gv-name{margin-top:2px}
+.gv-s4{background:#fff}
+.gv-s4 .gv-h span{background:#16314a}
+.gv-s4 .gv-h{font-size:26px;line-height:1.25;align-items:flex-start}
+.gv-s4 .gv-h span{flex:none}
+.gv-mandate{margin:0 0 28px;max-width:920px;font-size:16.5px;line-height:1.6;color:#33495a}
+.gv-cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px}
+.gv-con{background:#f2f6f7;border:1px solid #dfe5e7;border-top:5px solid #16314a;padding:22px 22px 20px}
+.gv-con:nth-child(2){border-top-color:#2f6d5e}.gv-con:nth-child(3){border-top-color:#cb3200}
+.gv-con .lbl{display:block;font:600 12.5px/1 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#526977;margin-bottom:10px}
+.gv-con h3{margin:0 0 10px;font-size:21px;line-height:1.25;color:#16314a}
+.gv-con p{margin:0 0 10px;font-size:15px;line-height:1.55;color:#33495a}
+.gv-con .by{display:block;margin-top:12px;font-size:12.5px;color:#526977}
+.gv-rates{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14.5px}
+.gv-rates th,.gv-rates td{padding:7px 0;border-bottom:1px solid #d3dde1;text-align:left;font-weight:400;color:#33495a}
+.gv-rates th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#526977;font-weight:600}
+.gv-rates td:last-child,.gv-rates th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.gv-rates td:last-child b{color:#16314a;font-size:16px}
+.gv-rates s{color:#8a99a3;margin-right:6px;font-size:13px}
+.gv-who{margin:0 0 20px;border:1px solid #dfe5e7}
+.gv-who h3{margin:0;padding:14px 18px;background:#16314a;color:#fff;font-size:16px}
+.gv-who dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;margin:0}
+.gv-who dt,.gv-who dd{margin:0;padding:11px 18px;border-bottom:1px solid #eef2f3;font-size:15px;line-height:1.5}
+.gv-who dt{font-weight:700;color:#16314a;background:#f8fafb}
+.gv-who dd{color:#33495a}
+.gv-who dl>*:nth-last-child(-n+2){border-bottom:0}
+.gv-season{margin:0 0 14px;font-size:15px;color:#33495a}
+.gv-season b{color:#16314a}
+.gv-src{margin:18px 0 0;font-size:13px;line-height:1.6;color:#526977}
+.gv-src b{font:600 11.5px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;margin-right:8px;color:#16314a}
+.gv-src a{color:#173b5c}
+@media(max-width:900px){.gv-cons{grid-template-columns:1fr}.gv-who dl{grid-template-columns:1fr}.gv-who dt{border-bottom:0;padding-bottom:2px}}
