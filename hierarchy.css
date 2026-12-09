@@ -1592,3 +1592,4 @@ figcaption a{color:inherit;text-decoration:underline}
 .st-card strong{display:block;margin-top:10px;font-size:46px;line-height:1;color:#204b75}.st-card strong small{font-size:18px}
 .st-tot{background:#16314a;border-color:#16314a;border-top-color:#cb3200}.st-tot span{color:#b8c7d3}.st-tot strong{color:#f0a37f}
 @media(max-width:800px){.cbg-status{grid-template-columns:1fr 1fr}}
+.cp-noimg{grid-template-columns:1fr!important}
