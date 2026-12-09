@@ -119,60 +119,65 @@
     show(0);
   }
 
-  /* ---------- 3. District map ---------- */
-  const mapHost = document.getElementById("rm-map");
-  if (mapHost) {
+  /* ---------- 3. District maps ---------- */
+  const hostF = document.getElementById("rm-map-fires"), hostB = document.getElementById("rm-map-burnt");
+  if (hostF && hostB) {
     const metrics = {
-      fires: { label: "Active fire detections", note: "1 Oct to 31 Dec 2025", get: (d) => d.fires, f: (v) => fmt(v) },
-      burnt: { label: "Burnt area (sq km)", note: "kharif 2025", get: (d) => d.burnt, f: (v) => fmt(v) },
-      pct: { label: "Share of agricultural area burnt", note: "kharif 2025", get: (d) => d.pct, f: (v) => v.toFixed(0) + "%" },
+      fires: { label: "Active fire detections", note: "1 Oct to 31 Dec 2025", red: false, get: (d) => d.fires, f: (v) => fmt(v) },
+      burnt: { label: "Burnt area (sq km)", note: "kharif 2025", red: true, get: (d) => d.burnt, f: (v) => fmt(v) },
     };
-    let metric = "fires", sel = "Tarn Taran";
+    const panes = { fires: { host: hostF, scale: document.getElementById("rm-scale-fires") }, burnt: { host: hostB, scale: document.getElementById("rm-scale-burnt") } };
+    let rank = "burnt", sel = "Tarn Taran";
     const withData = D.districts.filter((x) => x.data);
     const bb = D.bbox;
     const vb = `${(bb[0] - 10).toFixed(0)} ${(bb[1] - 6).toFixed(0)} ${(bb[2] - bb[0] + 20).toFixed(0)} ${(bb[3] - bb[1] + 12).toFixed(0)}`;
     const mix = (t, red) => hex(lerp(red ? [250, 236, 230] : [230, 238, 242], red ? [150, 34, 8] : [23, 59, 92], t));
-    const toggles = document.getElementById("rm-toggle"), rows = document.getElementById("rm-rows"), readout = document.getElementById("rm-readout"), scale = document.getElementById("rm-scale");
-    toggles.innerHTML = Object.entries(metrics).map(([k, m]) => `<button type="button" data-k="${k}" aria-pressed="${k === metric}">${m.label}</button>`).join("");
-    const draw = () => {
-      const m = metrics[metric];
+    const toggles = document.getElementById("rm-toggle"), rows = document.getElementById("rm-rows"), readout = document.getElementById("rm-readout");
+    toggles.innerHTML = Object.entries(metrics).map(([k, m]) => `<button type="button" data-k="${k}" aria-pressed="${k === rank}">Rank by ${m.label.toLowerCase()}</button>`).join("");
+    const drawMap = (key) => {
+      const m = metrics[key], { host, scale } = panes[key], red = m.red;
       const vals = withData.map((x) => m.get(x.data));
       const lo = Math.min(...vals), hi = Math.max(...vals);
       const t = (x) => (m.get(x.data) - lo) / (hi - lo);
-      let s = `<defs><pattern id="rm-nd" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f1f4f5"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b9c3c8" stroke-width="1.5"/></pattern></defs>`;
+      let s = `<defs><pattern id="rm-nd-${key}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f1f4f5"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b9c3c8" stroke-width="1.5"/></pattern></defs>`;
       D.districts.forEach((x) => {
         const on = x.name === sel ? "true" : "false";
-        if (x.data) s += `<path d="${x.d}" fill="${mix(t(x), metric !== "fires")}" tabindex="0" role="button" aria-pressed="${on}" data-n="${x.name}" aria-label="${x.name}: ${m.f(m.get(x.data))}, ${m.label.toLowerCase()}"/>`;
-        else s += `<path d="${x.d}" fill="url(#rm-nd)" tabindex="0" role="button" aria-pressed="${on}" data-n="${x.name}" aria-label="${x.name}: no separate value in the iFOREST files"/>`;
+        if (x.data) s += `<path d="${x.d}" fill="${mix(t(x), red)}" tabindex="0" role="button" aria-pressed="${on}" data-n="${x.name}" aria-label="${x.name}: ${m.f(m.get(x.data))}, ${m.label.toLowerCase()}"/>`;
+        else s += `<path d="${x.d}" fill="url(#rm-nd-${key})" tabindex="0" role="button" aria-pressed="${on}" data-n="${x.name}" aria-label="${x.name}: no separate value in the data"/>`;
       });
       D.districts.forEach((x) => {
         if (!x.lab) return;
         const dark = x.data && t(x) > 0.5;
         s += `<text x="${x.lab.x}" y="${x.lab.y}" font-size="${x.lab.fs}" text-anchor="middle" fill="${dark ? "#fff" : INK}">${x.lab.lines.map((ln, i) => `<tspan x="${x.lab.x}" dy="${i ? x.lab.fs + 1 : 0}">${ln}</tspan>`).join("")}</text>`;
       });
-      mapHost.innerHTML = `<svg data-red="${metric !== "fires"}" viewBox="${vb}" role="group" aria-label="Map of Punjab districts shaded by ${m.label.toLowerCase()}">${s}</svg>`;
-      const red = metric !== "fires";
-      scale.innerHTML = `<span>${m.f(lo)}</span><i style="background:${red ? "linear-gradient(90deg,#faece6,#962208)" : ""}"></i><span>${m.f(hi)}</span><span>${m.label}, ${m.note}</span>`;
+      host.innerHTML = `<svg data-red="${red}" viewBox="${vb}" role="group" aria-label="Map of Punjab districts shaded by ${m.label.toLowerCase()}">${s}</svg>`;
+      scale.innerHTML = `<span>${m.f(lo)}</span><i style="background:${red ? "linear-gradient(90deg,#faece6,#962208)" : ""}"></i><span>${m.f(hi)}</span>`;
+    };
+    const drawRows = () => {
+      const m = metrics[rank], red = m.red;
+      const hi = Math.max(...withData.map((x) => m.get(x.data)));
       const sorted = [...withData].sort((a, b) => m.get(b.data) - m.get(a.data));
       rows.innerHTML = sorted.map((x) => `<div class="rm-row" role="button" tabindex="0" aria-pressed="${x.name === sel}" data-n="${x.name}"><span>${x.name}</span><i style="width:${Math.max(1, (100 * m.get(x.data)) / hi).toFixed(1)}%;background:${red ? "#c93612" : ""}"></i><span>${m.f(m.get(x.data))}</span></div>`).join("");
-      toggles.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === metric)));
-      info();
+      toggles.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === rank)));
     };
     const info = () => {
       const x = D.districts.find((d) => d.name === sel);
       if (!x) return;
-      if (!x.data) { readout.innerHTML = `<h3>${x.name}</h3><p style="margin:0;font-size:15px">The iFOREST files list 22 districts and give no separate value for ${x.name}.</p>`; return; }
+      if (!x.data) { readout.innerHTML = `<h3>${x.name}</h3><p style="margin:0;font-size:15px">The data lists 22 districts and gives no separate value for ${x.name}.</p>`; return; }
       const d = x.data;
-      readout.innerHTML = `<h3>${x.name}</h3><dl><dt>Active fire detections, 1 Oct to 31 Dec 2025</dt><dd>${fmt(d.fires)}</dd><dt>Burnt area, kharif 2025</dt><dd>${fmt(d.burnt)} sq km</dd><dt>Share of agricultural area burnt</dt><dd>${d.pct.toFixed(0)}%</dd><dt>Hectares burnt per detection</dt><dd>${fmt((d.burnt * 100) / d.fires)}</dd></dl>`;
+      readout.innerHTML = `<h3>${x.name}</h3><dl><dt>Active fire detections, 1 Oct to 31 Dec 2025</dt><dd>${fmt(d.fires)}</dd><dt>Burnt area, kharif 2025</dt><dd>${fmt(d.burnt)} sq km</dd><dt>Hectares burnt per detection</dt><dd>${fmt((d.burnt * 100) / d.fires)}</dd></dl>`;
     };
-    const pick = (name) => { sel = name; draw(); };
-    toggles.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { metric = b.dataset.k; draw(); } });
-    const act = (e) => { const t = e.target.closest("[data-n]"); if (t) pick(t.dataset.n); };
-    mapHost.addEventListener("click", act); rows.addEventListener("click", act);
+    const draw = () => { drawMap("fires"); drawMap("burnt"); drawRows(); info(); };
+    const mark = () => {
+      document.querySelectorAll(".rm-pane path, .rm-row").forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.n === sel)));
+      info();
+    };
+    toggles.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { rank = b.dataset.k; drawRows(); } });
+    const act = (e) => { const t = e.target.closest("[data-n]"); if (t) { sel = t.dataset.n; mark(); } };
     const key = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e); } };
-    mapHost.addEventListener("keydown", key); rows.addEventListener("keydown", key);
+    [hostF, hostB, rows].forEach((el) => { el.addEventListener("click", act); el.addEventListener("keydown", key); });
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      mapHost.addEventListener("mouseover", (e) => { const t = e.target.closest("[data-n]"); if (t && t.dataset.n !== sel) { sel = t.dataset.n; info(); mapHost.querySelectorAll("path").forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.n === sel))); rows.querySelectorAll(".rm-row").forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.n === sel))); } });
+      [hostF, hostB].forEach((el) => el.addEventListener("mouseover", (e) => { const t = e.target.closest("[data-n]"); if (t && t.dataset.n !== sel) { sel = t.dataset.n; mark(); } }));
     }
     draw();
   }

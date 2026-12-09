@@ -21,11 +21,11 @@
     <link rel="stylesheet" href="consulting-polish.css" />
     <link rel="stylesheet" href="logo.css" />
     <link rel="stylesheet" href="ex-situ.css" />
-    <link rel="stylesheet" href="rm.css?v=2026111702" />
+    <link rel="stylesheet" href="rm.css?v=2026120901" />
     <link rel="stylesheet" href="hierarchy.css?v=20261208-21" />
     <script src="pathway-nav.js?v=20261208-3" defer></script>
-    <script src="rm-data.js?v=2026111702" defer></script>
-    <script src="rm-interactions.js?v=2026111702" defer></script>
+    <script src="rm-data.js?v=2026120901" defer></script>
+    <script src="rm-interactions.js?v=2026120901" defer></script>
   </head>
   <body class="ex-page rm-page">
     <header class="topbar">
@@ -117,19 +117,29 @@
       </div></section>
 
       <section id="districts" class="rm-section pale"><div class="container">
-        <div class="section-intro split"><div><p class="kicker section-title"><span class="section-num">04</span><span class="section-name">Reading the District Picture</span></p><h2>Districts with the same fire count can have very different burnt area.</h2></div><p>Switch the map between the measures. All three come from district data for 2025.</p></div>
-        <div class="rm-toggle" id="rm-toggle" role="group" aria-label="Choose a measure"></div>
+        <div class="section-intro split"><div><p class="kicker section-title"><span class="section-num">04</span><span class="section-name">Reading the District Picture</span></p><h2>Districts with the same fire count can have very different burnt area.</h2></div><p>The two maps cover the whole state on the same district boundaries. Both use district data for 2025.</p></div>
+        <div class="rm-pair">
+          <figure class="rm-fig rm-pane">
+            <header><span class="lbl">Active fire detections</span><small>1 October to 31 December 2025, by district</small></header>
+            <div class="rm-map" id="rm-map-fires"></div><div class="rm-scale" id="rm-scale-fires"></div>
+          </figure>
+          <figure class="rm-fig rm-pane red">
+            <header><span class="lbl">Burnt area</span><strong>11,085 sq km</strong><small>across Punjab, kharif 2025. Shaded by district.</small></header>
+            <div class="rm-map" id="rm-map-burnt"></div><div class="rm-scale" id="rm-scale-burnt"></div>
+          </figure>
+        </div>
+        <p class="rm-figcap">Hatched: Malerkotla, which has no separate value in the data. Select a district on either map to see both measures for it.</p>
         <div class="rm-mapgrid">
-          <div class="rm-map"><figure class="rm-fig"><div id="rm-map"></div><div class="rm-scale" id="rm-scale"></div><figcaption>Hatched: Malerkotla, which has no separate value in the data.</figcaption></figure></div>
+          <div class="rm-readout" id="rm-readout" aria-live="polite"></div>
           <div>
-            <div class="rm-readout" id="rm-readout" aria-live="polite"></div>
+            <div class="rm-toggle" id="rm-toggle" role="group" aria-label="Rank districts by"></div>
             <div class="rm-rows" id="rm-rows" aria-label="Districts ranked by the chosen measure"></div>
           </div>
         </div>
         <div class="rm-callouts">
-          <article class="rm-card"><span class="lbl">Same count, different burn</span><strong>934</strong><p>detections each in Sangrur and Tarn Taran. Sangrur has 1,436 sq km burnt, 44% of its agricultural area. Tarn Taran has 605 sq km, 28%.</p></article>
-          <article class="rm-card"><span class="lbl">Few detections, large burn</span><strong>122</strong><p>detections in Barnala, with 668 sq km burnt, 52% of its agricultural area. Faridkot has 194 detections and 756 sq km, 57%.</p></article>
-          <article class="rm-card"><span class="lbl">Many detections, small burn</span><strong>8%</strong><p>of Amritsar’s agricultural area is burnt, with 382 detections. Gurdaspur has 149 detections and 3% burnt.</p></article>
+          <article class="rm-card"><span class="lbl">Same count, different burn</span><strong>934</strong><p>detections each in Sangrur and Tarn Taran. Sangrur has 1,436 sq km burnt. Tarn Taran has 605 sq km.</p></article>
+          <article class="rm-card"><span class="lbl">Few detections, large burn</span><strong>122</strong><p>detections in Barnala, with 668 sq km burnt. Faridkot has 194 detections and 756 sq km burnt.</p></article>
+          <article class="rm-card"><span class="lbl">Many detections, small burn</span><strong>382</strong><p>detections in Amritsar, with 184 sq km burnt. Gurdaspur has 149 detections and 70 sq km burnt.</p></article>
         </div>
         <p class="rm-src"><b>Source</b>iFOREST Fire Watch district files: fire count, 1 October to 31 December 2025; burnt area, kharif 2025.</p>
       </div></section>
