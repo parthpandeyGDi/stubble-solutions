@@ -21,11 +21,11 @@
     <link rel="stylesheet" href="consulting-polish.css" />
     <link rel="stylesheet" href="logo.css" />
     <link rel="stylesheet" href="ex-situ.css" />
-    <link rel="stylesheet" href="rm.css?v=2026120901" />
+    <link rel="stylesheet" href="rm.css?v=2026120902" />
     <link rel="stylesheet" href="hierarchy.css?v=20261209-2" />
     <script src="pathway-nav.js?v=20261208-3" defer></script>
-    <script src="rm-data.js?v=2026120901" defer></script>
-    <script src="rm-interactions.js?v=2026120901" defer></script>
+    <script src="rm-data.js?v=2026120902" defer></script>
+    <script src="rm-interactions.js?v=2026120902" defer></script>
   </head>
   <body class="ex-page rm-page">
     <header class="topbar">
@@ -117,22 +117,16 @@
       </div></section>
 
       <section id="districts" class="rm-section pale"><div class="container">
-        <div class="section-intro split"><div><p class="kicker section-title"><span class="section-num">04</span><span class="section-name">Reading the District Picture</span></p><h2>Districts with the same fire count can have very different burnt area.</h2></div><p>The two maps cover the whole state on the same district boundaries. Both use district data for 2025.</p></div>
-        <div class="rm-pair">
-          <figure class="rm-fig rm-pane">
-            <header><span class="lbl">Active fire detections</span><small>1 October to 31 December 2025, by district</small></header>
-            <div class="rm-map" id="rm-map-fires"></div><div class="rm-scale" id="rm-scale-fires"></div>
-          </figure>
-          <figure class="rm-fig rm-pane red">
-            <header><span class="lbl">Burnt area</span><strong>11,085 sq km</strong><small>across Punjab, kharif 2025. Shaded by district.</small></header>
-            <div class="rm-map" id="rm-map-burnt"></div><div class="rm-scale" id="rm-scale-burnt"></div>
-          </figure>
+        <div class="section-intro split"><div><p class="kicker section-title"><span class="section-num">04</span><span class="section-name">Reading the District Picture</span></p><h2>Districts with the same fire count can have very different burnt area.</h2></div><p>Switch the map between the two measures. Both come from district data for 2025.</p></div>
+        <div class="rm-stats two rm-state">
+          <article class="rm-card"><span class="lbl">Whole state · active fire count</span><strong>5,114</strong><p>Fire events recorded across Punjab in the 2025 season.</p><span class="by">Source: CAQM, via PIB, December 2025</span></article>
+          <article class="rm-card red"><span class="lbl">Whole state · burnt area</span><strong>11,085<small>sq km</small></strong><p>Burnt area across Punjab, kharif 2025.</p><span class="by">Source: iFOREST district burnt-area file</span></article>
         </div>
-        <p class="rm-figcap">Hatched: Malerkotla, which has no separate value in the data. Select a district on either map to see both measures for it.</p>
+        <div class="rm-toggle" id="rm-toggle" role="group" aria-label="Choose a measure"></div>
         <div class="rm-mapgrid">
-          <div class="rm-readout" id="rm-readout" aria-live="polite"></div>
+          <div class="rm-map"><figure class="rm-fig"><div id="rm-map"></div><div class="rm-scale" id="rm-scale"></div><figcaption>Hatched: Malerkotla, which has no separate value in the data.</figcaption></figure></div>
           <div>
-            <div class="rm-toggle" id="rm-toggle" role="group" aria-label="Rank districts by"></div>
+            <div class="rm-readout" id="rm-readout" aria-live="polite"></div>
             <div class="rm-rows" id="rm-rows" aria-label="Districts ranked by the chosen measure"></div>
           </div>
         </div>
