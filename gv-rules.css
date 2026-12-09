@@ -33,3 +33,4 @@
 .gv-src b{font:600 11.5px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;margin-right:8px;color:#16314a}
 .gv-src a{color:#173b5c}
 @media(max-width:900px){.gv-cons{grid-template-columns:1fr}.gv-who dl{grid-template-columns:1fr}.gv-who dt{border-bottom:0;padding-bottom:2px}}
+.gv-eco{padding-top:40px}
