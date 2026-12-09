@@ -124,7 +124,6 @@
   if (mapHost) {
     const metrics = {
       fires: { label: "Active fire detections", note: "1 Oct to 31 Dec 2025", get: (d) => d.fires, f: (v) => fmt(v) },
-      burnt: { label: "Burnt area (sq km)", note: "kharif 2025", get: (d) => d.burnt, f: (v) => fmt(v) },
       pct: { label: "Share of agricultural area burnt", note: "kharif 2025", get: (d) => d.pct, f: (v) => v.toFixed(0) + "%" },
     };
     let metric = "fires", sel = "Tarn Taran";
