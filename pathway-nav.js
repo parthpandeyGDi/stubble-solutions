@@ -20,7 +20,7 @@
       code: "03",
       title: "System Enablers",
       note: "Change incentives and choices",
-      links: [["Agricultural Reforms", "agri-reforms.html"], ["Behaviour Change", "behaviour-change.html"], ["Governance and Monitoring", "governance-and-monitoring.html"]],
+      links: [["Agricultural Reforms", "agri-reforms.html"], ["Behaviour Change", "behaviour-change.html"], ["Review and Monitoring", "governance-and-monitoring.html"], ["Governance", "governance.html"]],
     },
   ];
 
@@ -36,7 +36,7 @@
 
   nav.className = "pathway-nav";
   nav.setAttribute("aria-label", "Pathway navigation");
-  nav.innerHTML = `<a href="index.html#why">The Crisis</a><a href="why-it-persists.html">Why It Persists</a><details class="pathway-menu"><summary class="pathway-trigger"><span>Pathway Library</span></summary><div class="pathway-panel"><span class="pathway-panel-label">Explore the complete framework</span>${bucketMarkup}<a class="pathway-news" href="governance.html">Governance →</a><a class="pathway-news" href="news.html">News &amp; Reports →</a><a class="pathway-news" href="ecosystem.html">Ecosystem Partners →</a></div></details><a href="governance.html"${location.pathname.endsWith("governance.html")?' aria-current="page"':""}>Governance</a><a href="news.html"${location.pathname.endsWith("news.html")?' aria-current="page"':""}>News &amp; Reports</a><a href="ecosystem.html"${location.pathname.endsWith("ecosystem.html")?' aria-current="page"':""}>Ecosystem Partners</a>`;
+  nav.innerHTML = `<a href="index.html#why">The Crisis</a><a href="why-it-persists.html">Why It Persists</a><details class="pathway-menu"><summary class="pathway-trigger"><span>Pathway Library</span></summary><div class="pathway-panel"><span class="pathway-panel-label">Explore the complete framework</span>${bucketMarkup}<a class="pathway-news" href="news.html">News &amp; Reports →</a><a class="pathway-news" href="ecosystem.html">Ecosystem Partners →</a></div></details><a href="news.html"${location.pathname.endsWith("news.html")?' aria-current="page"':""}>News &amp; Reports</a><a href="ecosystem.html"${location.pathname.endsWith("ecosystem.html")?' aria-current="page"':""}>Ecosystem Partners</a>`;
 
   const oldCta = header.querySelector(":scope > .top-cta");
   if (oldCta) {
