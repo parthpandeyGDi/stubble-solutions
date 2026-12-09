@@ -1593,3 +1593,8 @@ figcaption a{color:inherit;text-decoration:underline}
 .st-tot{background:#16314a;border-color:#16314a;border-top-color:#cb3200}.st-tot span{color:#b8c7d3}.st-tot strong{color:#f0a37f}
 @media(max-width:800px){.cbg-status{grid-template-columns:1fr 1fr}}
 .cp-noimg{grid-template-columns:1fr!important}
+/* biochar: benefits heading stacked */
+.benefits-head{display:block!important}
+.benefits-head>p{max-width:820px;margin:10px 0 0!important;text-align:left!important}
+.benefit-source i{font-style:italic}
+.research-grid h3{font-size:16.5px!important;line-height:1.35!important}
