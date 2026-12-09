@@ -2,9 +2,9 @@
   const host = document.querySelector('.mf');
   if (!host) return;
   const JOBS = [
-    { n: 1, t: 'Spread It', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.', aff: ['l'], done: 'The combine leaves loose straw in heaps. It is chopped and spread evenly, so the sowing machine does not clog.' },
-    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', aff: ['s'], done: 'Wheat is sown straight into the standing stubble. Nothing is removed or buried; the stubble and spread straw stay on the field as a mulch cover.' },
-    { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.', aff: ['l', 's'], done: 'The soil is tilled or turned over, so both the stubble and the loose straw end up inside the soil.' }
+    { n: 1, t: 'Spread It', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.', aff: ['l'], done: 'The combine leaves loose straw in heaps. It is chopped and spread evenly, so the sowing machine does not clog. The Super Seeder does this itself.' },
+    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', aff: ['l', 's'], done: 'Wheat is sown straight into the field with the stubble and straw still on it. Nothing is removed. The straw is either dropped back on top as a mulch cover or partly mixed in.' },
+    { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.', aff: ['l', 's'], done: 'The soil is tilled or turned over, so both the stubble and the loose straw end up inside the soil. Super and Smart Seeders sow in the same pass; a plough needs a separate sowing pass.' }
   ];
   const M = [
     { j: 0, name: 'Super SMS', pros: ['Spreads straw evenly as the paddy is cut', 'Lets Happy, Smart and Surface Seeders work well'], cons: ['Slows the combine and adds to harvest cost', 'Cannot sow; another machine must follow'], tag: 'Fitted on the combine', v: 'combine', imp: 'sms', out: 'spread', ph:[0], what: 'Chops and spreads loose straw as the paddy is harvested.', stage: 'During paddy harvest', plan: 'Must be followed by a sowing machine.', result: 'Straw spread evenly' },
