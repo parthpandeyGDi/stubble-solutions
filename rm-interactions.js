@@ -125,6 +125,7 @@
     const metrics = {
       fires: { label: "Active fire detections", note: "1 Oct to 31 Dec 2025", get: (d) => d.fires, f: (v) => fmt(v) },
       burnt: { label: "Burnt area (sq km)", note: "kharif 2025", get: (d) => d.burnt, f: (v) => fmt(v) },
+      pct: { label: "Share of agricultural area burnt", note: "kharif 2025", get: (d) => d.pct, f: (v) => v.toFixed(0) + "%" },
     };
     let metric = "fires", sel = "Tarn Taran";
     const withData = D.districts.filter((x) => x.data);
@@ -162,7 +163,7 @@
       if (!x) return;
       if (!x.data) { readout.innerHTML = `<h3>${x.name}</h3><p style="margin:0;font-size:15px">The iFOREST files list 22 districts and give no separate value for ${x.name}.</p>`; return; }
       const d = x.data;
-      readout.innerHTML = `<h3>${x.name}</h3><dl><dt>Active fire detections, 1 Oct to 31 Dec 2025</dt><dd>${fmt(d.fires)}</dd><dt>Burnt area, kharif 2025</dt><dd>${fmt(d.burnt)} sq km</dd><dt>Hectares burnt per detection</dt><dd>${fmt((d.burnt * 100) / d.fires)}</dd></dl>`;
+      readout.innerHTML = `<h3>${x.name}</h3><dl><dt>Active fire detections, 1 Oct to 31 Dec 2025</dt><dd>${fmt(d.fires)}</dd><dt>Burnt area, kharif 2025</dt><dd>${fmt(d.burnt)} sq km</dd><dt>Share of agricultural area burnt</dt><dd>${d.pct.toFixed(0)}%</dd><dt>Hectares burnt per detection</dt><dd>${fmt((d.burnt * 100) / d.fires)}</dd></dl>`;
     };
     const pick = (name) => { sel = name; draw(); };
     toggles.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { metric = b.dataset.k; draw(); } });
