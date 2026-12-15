@@ -1691,3 +1691,13 @@ figcaption a{color:inherit;text-decoration:underline}
 .fh-bases{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .fh-g{--c:#16314a}
 @media(max-width:1000px){.fh-bases{grid-template-columns:1fr!important}}
+/* CRM declutter */
+.crm-s1-note{margin:14px 0 0;padding:16px 20px;background:#fff;border-left:3px solid #cb3200;color:#33454e;font-size:15px;line-height:1.55;max-width:980px}
+.crm-s1-note a{color:#cb3200}
+.crm-src{display:block;margin-top:6px;font:11px 'DM Mono',monospace;color:#60717a}
+.alg-more{margin-top:18px;border:1px solid #dfe5e7;background:#fff}
+.alg-more>summary{cursor:pointer;list-style:none;padding:14px 18px;font:600 14px 'DM Sans',Arial,sans-serif;color:#16314a;display:flex;align-items:center;gap:10px}
+.alg-more>summary::-webkit-details-marker{display:none}
+.alg-more>summary:before{content:'+';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#16314a;color:#fff;font-size:14px}
+.alg-more[open]>summary:before{content:'−'}
+.alg-more .alg-flow-wrap{padding:0 18px 18px}
