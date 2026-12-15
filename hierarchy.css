@@ -1598,3 +1598,37 @@ figcaption a{color:inherit;text-decoration:underline}
 .benefits-head>p{max-width:820px;margin:10px 0 0!important;text-align:left!important}
 .benefit-source i{font-style:italic}
 .research-grid h3{font-size:16.5px!important;line-height:1.35!important}
+.wp-buckets{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}
+.wp-bucket{padding:22px 18px 20px!important}
+.wp-bucket h3{font-size:18px!important}
+@media(max-width:1100px){.wp-buckets{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){.wp-buckets{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.wp-buckets{grid-template-columns:1fr!important}}
+/* CRM: government support + findings close */
+.is-tint-light{background:#f6f4ee}
+.gs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.gs-card{padding:22px 20px;background:#fff;border:1px solid #dfe5e7;border-top:4px solid #16314a}
+.gs-card strong{display:block;margin:12px 0 8px;color:#16314a;font:700 clamp(30px,2.6vw,40px)/1 'DM Sans',Arial,sans-serif;letter-spacing:-.04em}
+.gs-card p{margin:0 0 10px;color:#4d5f6b;font-size:14px;line-height:1.5}
+.gs-card .is-sources{margin:0}
+.gs-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gs-list li{padding:16px 18px;background:#fff;border-left:3px solid #cb3200;color:#4d5f6b;font-size:14px;line-height:1.5}
+.gs-list b{color:#16314a}
+.gs-list a{color:#cb3200;font-size:12px;white-space:nowrap}
+.fd-src{display:block;margin-top:6px;font-style:normal;font:11px 'DM Mono',monospace;color:#60717a}
+.fd-close{margin-top:22px;padding:22px 26px;background:#16314a;color:#fff;display:grid;grid-template-columns:200px 1fr;gap:24px}
+.fd-close span{font:500 11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:#f4c1af;padding-top:4px}
+.fd-close p{margin:0;font-size:16px;line-height:1.55;color:#e8eef2}
+@media(max-width:1000px){.gs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gs-list{grid-template-columns:1fr}}
+@media(max-width:600px){.gs-grid{grid-template-columns:1fr}.fd-close{grid-template-columns:1fr;gap:8px}}
+/* Governance: categories within each level */
+.gv-cats{display:grid;gap:22px;margin-top:22px}
+.gv-cat-l{margin:0 0 10px;display:flex;align-items:center;gap:12px;font:500 11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:#cb3200}
+.gv-cat-l:after{content:'';flex:1;height:1px;background:#d9e0e2}
+.gv-cat .gv-tiles{margin-top:0}
+.gv-cats{display:flex!important;flex-wrap:wrap;gap:24px 16px}
+.gv-cat{flex:var(--n) 1 calc(var(--n) * 190px);min-width:0}
+.gv-cat .gv-tiles{display:grid!important;grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;gap:12px}
+@media(max-width:700px){.gv-cat .gv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gv-cat{flex-basis:100%}}
+.gv-cat{flex:0 0 calc(var(--n) * 205px + (var(--n) - 1) * 12px)!important;max-width:100%}
+@media(max-width:700px){.gv-cat{flex-basis:100%!important}}
