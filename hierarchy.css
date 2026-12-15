@@ -1688,3 +1688,6 @@ figcaption a{color:inherit;text-decoration:underline}
 .fh-f{--c:#5b4a8a}
 .fh-base2 .fh-capital small{display:none}
 @media(max-width:1000px){.fh-gov{grid-template-columns:1fr}.fh-gov ul{grid-template-columns:1fr}.fh-bases{grid-template-columns:1fr}}
+.fh-bases{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.fh-g{--c:#16314a}
+@media(max-width:1000px){.fh-bases{grid-template-columns:1fr!important}}
