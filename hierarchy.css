@@ -1632,3 +1632,43 @@ figcaption a{color:inherit;text-decoration:underline}
 @media(max-width:700px){.gv-cat .gv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gv-cat{flex-basis:100%}}
 .gv-cat{flex:0 0 calc(var(--n) * 205px + (var(--n) - 1) * 12px)!important;max-width:100%}
 @media(max-width:700px){.gv-cat{flex-basis:100%!important}}
+/* Governance section 3: penalties */
+.pe-top{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:26px}
+.pe-k{display:block;margin-bottom:12px;font:500 11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}
+.pe-mandate{padding:24px 26px;background:#16314a;color:#e8eef2}
+.pe-mandate .pe-k{color:#f4c1af}
+.pe-mandate ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pe-mandate li{position:relative;padding-left:20px;font-size:15px;line-height:1.5}
+.pe-mandate li:before{content:'';position:absolute;left:0;top:8px;width:8px;height:8px;background:#cb3200}
+.pe-mandate b{color:#fff}
+.pe-season{padding:24px 26px;background:#fff;border:1px solid #dfe5e7;border-top:4px solid #cb3200;display:flex;flex-direction:column}
+.pe-season .pe-k{color:#60717a}
+.pe-nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;align-items:center}
+.pe-nums strong{display:block;color:#cb3200;font:700 46px/1 'DM Sans',Arial,sans-serif;letter-spacing:-.04em}
+.pe-nums span{display:block;margin-top:6px;color:#16314a;font-size:14px;font-weight:600}
+.pe-season p{margin:12px 0 0;font:11px 'DM Mono',monospace;color:#60717a}
+.pe-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.pe-card{display:flex;flex-direction:column;background:#fff;border:1px solid #dfe5e7}
+.pe-head{display:flex;align-items:center;gap:14px;padding:20px 22px;border-bottom:1px solid #e6ebec}
+.pe-head i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#16314a;color:#fff}
+.pe-card:nth-child(2) .pe-head i{background:#23706e}.pe-card:nth-child(3) .pe-head i{background:#cb3200}
+.pe-head svg,.pe-around svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pe-head span{font:500 11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:#60717a}
+.pe-head h3{margin:2px 0 0;color:#16314a;font-size:22px;letter-spacing:-.02em}
+.pe-what{margin:18px 22px 14px;color:#33454e;font-size:15px;line-height:1.5}
+.pe-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 22px}
+.pe-rates div{padding:12px 10px;background:#f4f6f5;text-align:center}
+.pe-rates b{display:block;color:#16314a;font-size:19px;letter-spacing:-.02em}
+.pe-rates small{display:block;margin-top:4px;color:#60717a;font-size:12px;line-height:1.3}
+.pe-big{margin:0 22px;padding:14px 16px;background:#f4f6f5}
+.pe-big b{display:block;color:#16314a;font-size:19px;letter-spacing:-.02em}
+.pe-big small{display:block;margin-top:4px;color:#60717a;font-size:13px;line-height:1.4}
+.pe-law{margin:14px 22px 18px;color:#60717a;font-size:13px;line-height:1.5;flex:1}
+.pe-by{display:flex;align-items:baseline;gap:10px;padding:14px 22px;background:#16314a;color:#fff;font-weight:600;font-size:14px}
+.pe-by span{font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:#f4c1af}
+.pe-around{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pe-around>div{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#fff;border:1px dashed #b9c6cb}
+.pe-around i{flex:none;color:#16314a}
+.pe-around p{margin:0;color:#4d5f6b;font-size:14px}
+.pe-around b{color:#16314a}
+@media(max-width:980px){.pe-top,.pe-cards,.pe-around{grid-template-columns:1fr}}
