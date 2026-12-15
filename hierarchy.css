@@ -1681,7 +1681,7 @@ figcaption a{color:inherit;text-decoration:underline}
 .fh-gov li{padding:10px 12px;background:rgba(255,255,255,.08);border-left:3px solid #f4c1af;font-size:13.5px;line-height:1.35;color:#e8eef2;display:flex;align-items:center}
 .fh-gov .fh-more{margin:0;color:#f4c1af;white-space:nowrap}
 .fh-gov:hover{background:#13304a}
-.fh-basewrap2{padding:4px 20px 22px!important}
+.fh-basewrap2{padding:0 20px 22px!important}
 .fh-found{margin:0 0 10px;font:500 11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:#60717a;display:flex;gap:12px;align-items:center}
 .fh-found:after{content:'';flex:1;height:1px;background:#d5dde0}
 .fh-bases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
