@@ -1737,3 +1737,10 @@ h1 em,h1 i{font-family:inherit!important}
 .path-section.tint.pv-sec{background:#f4f1ea!important}
 .sources-register{background:#f4f1ea;padding-top:56px!important;padding-bottom:56px!important}
 .sources-register .source-item{background:#fff!important}
+.convening-photo{margin:22px 0 0}
+.convening-photo img{display:block;width:100%;height:auto;aspect-ratio:1800/605;object-fit:cover}
+.convening-photo figcaption{margin-top:8px;font:11px 'DM Mono',monospace;color:#60717a}
+.convening-photo{margin-bottom:28px!important;position:relative;z-index:1}
+.convening-photo figcaption{position:static!important;background:none!important;padding:0!important;max-width:none!important;width:auto!important;margin-top:8px!important}
+.conv-cap{margin:8px 0 0!important;font:11px 'DM Mono',monospace!important;color:#60717a!important;background:none!important}
+.convening-photo{background:none!important;padding:0!important;border:0!important}
