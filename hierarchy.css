@@ -1744,3 +1744,14 @@ h1 em,h1 i{font-family:inherit!important}
 .convening-photo figcaption{position:static!important;background:none!important;padding:0!important;max-width:none!important;width:auto!important;margin-top:8px!important}
 .conv-cap{margin:8px 0 0!important;font:11px 'DM Mono',monospace!important;color:#60717a!important;background:none!important}
 .convening-photo{background:none!important;padding:0!important;border:0!important}
+/* Ecosystem page */
+.eco-lede{max-width:760px;margin:14px 0 0;color:#c9d6e0;font-size:18px;line-height:1.5}
+.gv-eco{background:#f4f1ea;padding-top:56px!important;padding-bottom:72px!important}
+.eco-cats{margin-top:30px!important;gap:30px 22px!important}
+.eco-cats .gv-cat{flex:1 1 calc(var(--n) * 190px)!important;max-width:100%}
+.eco-cats .gv-cat:nth-child(2){flex-basis:100%!important}
+.eco-cats .gv-tile{background:#fff}
+@media(max-width:700px){.eco-cats .gv-cat{flex-basis:100%!important}}
+.eco-cats .gv-cat:nth-child(2){flex-basis:calc(var(--n) * 190px)!important}
+.eco-cats .gv-cat:nth-child(1){flex-basis:100%!important}
+.eco-cats .gv-cat{flex-grow:var(--n)!important}
