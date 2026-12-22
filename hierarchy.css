@@ -1764,7 +1764,6 @@ h1 em,h1 i{font-family:inherit!important}
 @media(max-width:760px){.mx-spec dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Why it persists: stubble explainer fits one screen */
 #se-player.se-player{margin-top:20px!important}
-#se-player.se-player{max-width:max(520px,calc((100vh - 530px) * 960 / 440));margin-left:auto;margin-right:auto}
 .se-stage{height:auto!important}
 /* Home crisis: six stats, peak line, measurement note */
 .punjab-numbers.q5.q6{grid-template-columns:repeat(6,minmax(0,1fr))!important}
