@@ -1762,3 +1762,28 @@ h1 em,h1 i{font-family:inherit!important}
 .mx-spec dd{margin:3px 0 0;color:#16314a;font-weight:700;font-size:13.5px;line-height:1.3}
 .mx-spec p{margin:10px 0 0;font:11px 'DM Mono',monospace;color:#60717a}
 @media(max-width:760px){.mx-spec dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Why it persists: stubble explainer fits one screen */
+#se-player.se-player{margin-top:20px!important}
+#se-player.se-player{max-width:max(520px,calc((100vh - 530px) * 960 / 440));margin-left:auto;margin-right:auto}
+.se-stage{height:auto!important}
+/* Home crisis: six stats, peak line, measurement note */
+.punjab-numbers.q5.q6{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.punjab-numbers.q6 article strong{font-size:clamp(24px,1.95vw,30px)!important}
+.punjab-numbers.q6 article:nth-child(3):before{background:var(--red)}
+.punjab-numbers.q6 article:nth-child(4):before{background:#e07a55}
+.punjab-numbers.q6 article:nth-child(5):before{background:#947139}
+.punjab-numbers.q6 article:nth-child(6):before{background:#1d5f86}
+.punjab-numbers .fire-count{background:#fdf1ec}
+.punjab-numbers .peak-line{margin-top:10px!important;padding-top:10px;border-top:1px dashed #c9d6e0}
+.punjab-numbers .peak-line b{display:block;color:#16314a;font-size:15px;margin-bottom:3px}
+.measure-note{display:flex;align-items:center;gap:28px;margin-top:18px;padding:18px 22px;background:#fff;border:1px solid var(--line,#e2ddd3);border-left:4px solid #16314a}
+.measure-note .mn-text{flex:1;color:#33495a;font-size:14px;line-height:1.55}
+.measure-note .mn-text b{color:#16314a}
+.measure-note .q-src{margin:6px 0 0;font:10.5px 'DM Mono',monospace;color:#60717a}
+.measure-note .mn-btn{flex:none;display:inline-flex;gap:8px;align-items:center;padding:12px 18px;background:#16314a;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-radius:4px}
+.measure-note .mn-btn:hover{background:#204b75}
+.fl-kind{display:inline-block;margin-right:6px;padding:2px 6px;font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;opacity:.85}
+@media(max-width:1180px){.punjab-numbers.q5.q6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){.punjab-numbers.q5.q6{grid-template-columns:repeat(2,minmax(0,1fr))!important}.measure-note{flex-direction:column;align-items:flex-start}}
+@media(max-width:520px){.punjab-numbers.q5.q6{grid-template-columns:1fr!important}}
+.punjab-numbers.q6 article>span{min-height:30px!important;height:30px}
