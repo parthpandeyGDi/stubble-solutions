@@ -37,7 +37,7 @@
   var clip2 = el('clipPath', { id: 'se-right' }, defs); el('rect', { x: W / 2, y: 0, width: W / 2, height: H }, clip2);
 
   el('rect', { width: W, height: H, fill: 'url(#se-sky)' }, svg);
-  var sun = el('circle', { cx: W * .82, cy: 120, r: 38, fill: '#f6c65b', opacity: .9 }, svg);
+  var sun = el('circle', { cx: W * .82, cy: 120, r: 38, fill: '#f2a07b', opacity: .9 }, svg);
   var hills = el('path', { d: 'M0 300 Q120 255 250 290 T520 280 T780 285 T960 270 V340 H0Z', fill: '#c9d6b0', opacity: .7, transform: 'scale(' + K + ' 1)' }, svg);
 
   /* ---------- field (zoomable) ---------- */
