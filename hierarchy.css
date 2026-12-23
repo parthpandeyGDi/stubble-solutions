@@ -1844,3 +1844,10 @@ html body .source-legend{display:grid!important;grid-template-columns:repeat(3,m
 /* Cards: footers (channels, strength/risk, sources) line up across a row */
 .pv-gate,.pv-var{display:flex!important;flex-direction:column}
 .pv-gate dl,.pv-var dl{margin-top:auto!important}
+/* footer: about + contact only; breadcrumb at the bottom */
+footer.site-foot .sf-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+footer.site-foot .sf-grid>.sf-col{justify-self:end;min-width:260px}
+footer.site-foot .sf-crumb a{color:#fff!important;text-decoration:none}
+footer.site-foot .sf-crumb a:hover{color:#f4c1af!important}
+footer.site-foot .sf-crumb{color:#9fb1c0!important}
+@media(max-width:900px){footer.site-foot .sf-grid{grid-template-columns:1fr!important}footer.site-foot .sf-grid>.sf-col{justify-self:start}}
