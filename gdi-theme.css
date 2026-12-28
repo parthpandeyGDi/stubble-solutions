@@ -72,3 +72,7 @@ html body .site-name b{font-size:18px;font-weight:700;color:var(--gdi-navy)}
 html body .site-name small{font-size:10px;font-weight:700;letter-spacing:.1em!important;color:var(--gdi-red);text-transform:uppercase}
 html body .topbar nav a,html body .topbar nav button,html body .topbar [class*=pathway] button,html body .topbar [class*=pathway]>*{font-size:14px;font-weight:700}
 html body .topbar [class*=pathway] button,html body .topbar [class*=pathway]>button{color:var(--gdi-navy)!important;font-size:14px!important;font-weight:700!important}
+/* boiler stage tabs on the dark band: light when inactive, red when active */
+.boiler-how button{background:#eef2f6!important;color:var(--ink)!important;border:1px solid #eef2f6!important}
+.boiler-how button *{color:inherit!important}
+.boiler-how button[aria-selected=true],.boiler-how button.active,.boiler-how button.is-active,.boiler-how button.on{background:var(--gdi-red)!important;color:#fff!important;border-color:var(--gdi-red)!important}
