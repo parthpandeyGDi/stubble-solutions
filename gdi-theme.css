@@ -84,3 +84,7 @@ html body .punjab-numbers.q6 article>span{min-height:0!important;height:auto!imp
 html body .punjab-numbers p{font-size:13px}
 html body .crisis-visual{margin-top:24px!important}
 html body .crisis-visual .punjab-numbers{margin-top:0!important}
+/* key-message callout: dark so it stands apart from the light section */
+html body .crisis-caption{background:var(--ink)!important;color:#fff!important;border-left:6px solid var(--gdi-red)!important;padding:20px 26px!important;font-size:16px}
+html body .crisis-caption b,html body .crisis-caption strong{color:var(--gdi-gold)!important}
+html body .crisis-caption a{color:#fff!important}
