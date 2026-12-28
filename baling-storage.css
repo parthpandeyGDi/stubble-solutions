@@ -40,7 +40,7 @@
 .bs-node em{position:absolute;top:-4px;right:-4px;width:24px;height:24px;border-radius:50%;background:#cb3600;color:#fff;font:normal 600 12px/24px Calibri,Carlito,monospace}
 .bs-steps b{margin-top:16px;color:#17395b;font-size:19px;line-height:1.2}
 .bs-steps small{margin-top:3px;color:#60717a;font-size:13px}
-.bs-risk{margin-top:18px;align-self:stretch;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 14px 18px;background:#fbeee8;border-top:3px solid #cb3600;color:#7a2a0c;font-size:14px;font-weight:600;line-height:1.35}
+.bs-risk{margin-top:18px;align-self:stretch;flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 14px 18px;background:#eef2f6;border-top:3px solid #cb3600;color:#7a2a0c;font-size:14px;font-weight:600;line-height:1.35}
 .bs-risk .bs-ri{width:20px;height:20px;color:#cb3600}
 
 /* 03 cost */
