@@ -79,7 +79,7 @@
   var labels = el('g', { opacity: 0 }, svg);
   function tag(text, sub, fill, tx, ty) {
     var g = el('g', {}, labels);
-    var line = el('path', { stroke: '#16314a', 'stroke-width': 2, 'stroke-dasharray': '5 5', fill: 'none' }, g);
+    var line = el('path', { stroke: '#17395b', 'stroke-width': 2, 'stroke-dasharray': '5 5', fill: 'none' }, g);
     var ring = el('circle', { r: 9, fill: 'none', stroke: fill, 'stroke-width': 3 }, g);
     var dot = el('circle', { r: 4, fill: fill }, g);
     var w = Math.max(text.length * 10.2, sub.length * 7.4) + 36;
@@ -88,8 +88,8 @@
     var t2 = el('text', { x: tx, y: ty + 18, 'text-anchor': 'middle', class: 'se-sub' }, g); t2.textContent = sub;
     return { g: g, line: line, ring: ring, dot: dot, tx: tx, ty: ty };
   }
-  var tagA = tag('Stubble', 'straw stalks still rooted in the soil', '#16314a', CX - 230, 120);
-  var tagB = tag('Loose paddy straw', 'cut and spread by the combine', '#cb3200', CX + 220, 120);
+  var tagA = tag('Stubble', 'straw stalks still rooted in the soil', '#17395b', CX - 230, 120);
+  var tagB = tag('Loose paddy straw', 'cut and spread by the combine', '#cb3600', CX + 220, 120);
   function placeTag(tg, x, y, s, z) {
     var X = CX + (x - CX) * s, Y = (GROUND - GROUND * s + z * 30) + y * s;
     tg.ring.setAttribute('cx', X); tg.ring.setAttribute('cy', Y);
@@ -103,13 +103,13 @@
   el('rect', { x: 110, y: 90, width: 740, height: 230, rx: 14, fill: '#fff', opacity: .96 }, dl);
   var dlt = el('text', { x: 480, y: 140, 'text-anchor': 'middle', class: 'se-h' }, dl); dlt.textContent = 'The clock is ticking';
   el('rect', { x: 160, y: 190, width: 640, height: 18, rx: 9, fill: '#eef1f3' }, dl);
-  var dlFill = el('rect', { x: 160, y: 190, width: 0, height: 18, rx: 9, fill: '#cb3200' }, dl);
+  var dlFill = el('rect', { x: 160, y: 190, width: 0, height: 18, rx: 9, fill: '#cb3600' }, dl);
   var a = el('text', { x: 160, y: 245, class: 'se-s' }, dl); a.textContent = 'Paddy harvest';
   var b = el('text', { x: 800, y: 245, 'text-anchor': 'end', class: 'se-s' }, dl); b.textContent = 'Wheat sowing';
   var mid = el('text', { x: 480, y: 290, 'text-anchor': 'middle', class: 'se-r' }, dl); mid.textContent = 'Only a few weeks to clear the field';
   var clock = el('g', { transform: 'translate(480 245)' }, dl);
-  el('circle', { r: 22, fill: '#fff', stroke: '#16314a', 'stroke-width': 3 }, clock);
-  var hand = el('line', { x1: 0, y1: 0, x2: 0, y2: -15, stroke: '#cb3200', 'stroke-width': 3, 'stroke-linecap': 'round' }, clock);
+  el('circle', { r: 22, fill: '#fff', stroke: '#17395b', 'stroke-width': 3 }, clock);
+  var hand = el('line', { x1: 0, y1: 0, x2: 0, y2: -15, stroke: '#cb3600', 'stroke-width': 3, 'stroke-linecap': 'round' }, clock);
 
   /* ---------- choice: three options ---------- */
   var choice = el('g', { opacity: 0 }, svg);
@@ -156,9 +156,9 @@
     var u = el('text', { x: cx - 78, y: 74, class: 'se-sub' }, g); u.textContent = sub;
     return g;
   }
-  var bA = badge(P / 2, 'A', 'Mix it into the soil', 'In-situ management', '#2f7d6d');
+  var bA = badge(P / 2, 'A', 'Mix it into the soil', 'In-situ management', '#348e85');
   var bB = badge(P * 1.5, 'B', 'Cut and take it out', 'Ex-situ management', '#204b75');
-  var bC = badge(P * 2.5, 'C', 'Burn it', 'Fast, but costly for everyone', '#cb3200');
+  var bC = badge(P * 2.5, 'C', 'Burn it', 'Fast, but costly for everyone', '#cb3600');
 
   /* ---------- UI ---------- */
   var cap = root.querySelector('.se-caption'), btn = root.querySelector('.se-play');

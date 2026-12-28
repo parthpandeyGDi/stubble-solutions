@@ -16,7 +16,7 @@
   el('rect', { x: L, y: y(0), width: W - L - R, height: y(YMIN) - y(0), fill: '#e8f0f6' });
   // grid + y labels
   for (let v = YMIN; v <= YMAX; v += 10) {
-    el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? '#16314a' : '#e3e9ed', 'stroke-width': v === 0 ? 1.6 : 1 });
+    el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? '#17395b' : '#e3e9ed', 'stroke-width': v === 0 ? 1.6 : 1 });
     el('text', { x: L - 10, y: y(v) + 4, 'text-anchor': 'end', class: 'fd-ax' }, null, (v > 0 ? '+' : '') + v + '%');
   }
   for (let v = 0; v <= XMAX; v += 1000) el('text', { x: x(v), y: H - B + 20, 'text-anchor': 'middle', class: 'fd-ax' }, null, v.toLocaleString('en-IN'));
@@ -32,17 +32,17 @@
 
   // pair: same machines, different result
   const tt = D.find(d => d[0] === 'Tarn Taran'), mg = D.find(d => d[0] === 'Moga'), bx = x(2060);
-  el('line', { x1: bx, x2: bx, y1: y(tt[2]), y2: y(mg[2]), stroke: '#cb3200', 'stroke-width': 2 });
-  el('line', { x1: bx, x2: bx + 10, y1: y(tt[2]), y2: y(tt[2]), stroke: '#cb3200', 'stroke-width': 2 });
-  el('line', { x1: bx, x2: bx + 10, y1: y(mg[2]), y2: y(mg[2]), stroke: '#cb3200', 'stroke-width': 2 });
+  el('line', { x1: bx, x2: bx, y1: y(tt[2]), y2: y(mg[2]), stroke: '#cb3600', 'stroke-width': 2 });
+  el('line', { x1: bx, x2: bx + 10, y1: y(tt[2]), y2: y(tt[2]), stroke: '#cb3600', 'stroke-width': 2 });
+  el('line', { x1: bx, x2: bx + 10, y1: y(mg[2]), y2: y(mg[2]), stroke: '#cb3600', 'stroke-width': 2 });
   const cx = x(2450), cy = y(4.8), g = el('g', {});
-  el('path', { d: `M${cx + 14} ${cy} L${x(mg[1]) + 3} ${y(mg[2]) + 9}`, stroke: '#cb3200', 'stroke-width': 1.5, fill: 'none' }, g);
-  el('rect', { x: cx, y: cy, width: 150, height: 42, rx: 4, fill: '#cb3200' }, g);
+  el('path', { d: `M${cx + 14} ${cy} L${x(mg[1]) + 3} ${y(mg[2]) + 9}`, stroke: '#cb3600', 'stroke-width': 1.5, fill: 'none' }, g);
+  el('rect', { x: cx, y: cy, width: 150, height: 42, rx: 4, fill: '#cb3600' }, g);
   el('text', { x: cx + 10, y: cy + 17, class: 'fd-ct' }, g, 'Same machines,');
   el('text', { x: cx + 10, y: cy + 33, class: 'fd-ct' }, g, '3× the difference');
 
   // most machines ring
-  el('rect', { x: x(3800), y: y(5.3) - 17, width: x(4420) - x(3800), height: y(3) - y(5.3) + 34, rx: 16, fill: 'none', stroke: '#16314a', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
+  el('rect', { x: x(3800), y: y(5.3) - 17, width: x(4420) - x(3800), height: y(3) - y(5.3) + 34, rx: 16, fill: 'none', stroke: '#17395b', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
   el('text', { x: x(4300), y: y(5.3) - 24, 'text-anchor': 'end', class: 'fd-lb fd-lb-st' }, null, 'Most machines');
 
   // dots
@@ -50,7 +50,7 @@
   const labelLeft = { 'Sangrur': 1, 'Firozpur': 1, 'Muktsar': 1, 'Tarn Taran': 0 };
   D.forEach(([name, a, b]) => {
     const key = hi[name] ? 'hi' : st[name] ? 'st' : fell[name] ? 'fl' : 'ot';
-    const c = { hi: '#cb3200', st: '#16314a', fl: '#1d5f86', ot: '#8fb4d0' }[key];
+    const c = { hi: '#cb3600', st: '#17395b', fl: '#204b75', ot: '#8fb4d0' }[key];
     const dot = el('circle', { cx: x(a), cy: y(b), r: key === 'ot' ? 5.5 : 7, fill: c, stroke: '#fff', 'stroke-width': 1.5, tabindex: 0 });
     el('title', {}, dot, `${name}: ${a.toLocaleString('en-IN')} machines, burnt area ${b > 0 ? 'up' : 'down'} ${Math.abs(b)}%`);
     if (key !== 'ot') {

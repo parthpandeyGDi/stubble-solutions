@@ -19,15 +19,15 @@
 }
 
 .evidence-link {
-  font: 600 12px "DM Sans", sans-serif;
-  color: #c93612;
+  font: 600 12px Calibri,Carlito, sans-serif;
+  color: #cb3600;
   text-decoration: none;
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
 }
 
 .evidence-link:hover {
-  color: #173b5c;
+  color: #17395b;
 }
 
 @media (max-width: 800px) {

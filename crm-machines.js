@@ -3,7 +3,7 @@
   if (!host) return;
   const JOBS = [
     { n: 1, t: 'Spread It', when: 'During and just after harvest', c: '#204b75', d: 'Prepare the straw so the next machine can work.', aff: ['l'], done: 'The combine leaves loose straw in heaps. It is chopped and spread evenly, so the sowing machine does not clog. The Super Seeder does this itself.' },
-    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#2f7d6d', d: 'Sow wheat while the straw stays on top as mulch.', aff: ['l', 's'], done: 'Wheat is sown straight into the field with the stubble and straw still on it. Nothing is removed. The straw is either dropped back on top as a mulch cover or partly mixed in.' },
+    { n: 2, t: 'Sow Through It', when: 'At wheat sowing', c: '#348e85', d: 'Sow wheat while the straw stays on top as mulch.', aff: ['l', 's'], done: 'Wheat is sown straight into the field with the stubble and straw still on it. Nothing is removed. The straw is either dropped back on top as a mulch cover or partly mixed in.' },
     { n: 3, t: 'Mix It In', when: 'Before or at wheat sowing', c: '#8f3f4f', d: 'Work the straw into the soil.', aff: ['l', 's'], done: 'The soil is tilled or turned over, so both the stubble and the loose straw end up inside the soil. Super and Smart Seeders sow in the same pass; a plough needs a separate sowing pass.' }
   ];
   const M = [
@@ -72,12 +72,12 @@
       el('rect', { x: 220, y: 108, width: 160, height: 66, rx: 6, fill: col }, V);
       el('rect', { x: 320, y: 70, width: 56, height: 44, rx: 5, fill: col }, V);
       el('rect', { x: 330, y: 78, width: 38, height: 24, rx: 3, fill: '#cfe3ee' }, V);
-      el('rect', { x: 236, y: 92, width: 60, height: 18, rx: 3, fill: '#16314a' }, V);
+      el('rect', { x: 236, y: 92, width: 60, height: 18, rx: 3, fill: '#17395b' }, V);
       el('rect', { x: 380, y: 160, width: 74, height: 14, fill: '#3b4b55' }, V);
       el('circle', { cx: 430, cy: 150, r: 15, fill: 'none', stroke: '#3b4b55', 'stroke-width': 3 }, V);
       wheel(352, 172, 26); wheel(250, 180, 17);
       // SMS at rear
-      el('rect', { x: 196, y: 140, width: 26, height: 36, rx: 3, fill: '#cb3200' }, V);
+      el('rect', { x: 196, y: 140, width: 26, height: 36, rx: 3, fill: '#cb3600' }, V);
       for (let k = 0; k < 7; k++) straw(160 + r() * 34, 150 + r() * 34, 6 + r() * 5, (r() - .5) * 2, 2);
     } else {
       el('rect', { x: 330, y: 132, width: 106, height: 46, rx: 6, fill: col }, V);
@@ -87,12 +87,12 @@
       wheel(362, 172, 30); wheel(420, 182, 18);
       el('rect', { x: 296, y: 160, width: 36, height: 6, fill: '#26323a' }, V);
       const I = m.imp, ix = 222;
-      if (I === 'mulcher') { el('rect', { x: ix, y: 148, width: 76, height: 34, rx: 4, fill: '#cb3200' }, V); for (let k = 0; k < 5; k++) el('line', { x1: ix + 8 + k * 14, y1: 184, x2: ix + 12 + k * 14, y2: 192, stroke: '#26323a', 'stroke-width': 3 }, V); }
-      if (I === 'tines') { el('rect', { x: ix, y: 140, width: 76, height: 24, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 8, y: 124, width: 40, height: 18, rx: 3, fill: '#e3c477' }, V); for (let k = 0; k < 5; k++) el('line', { x1: ix + 8 + k * 15, y1: 164, x2: ix + 6 + k * 15, y2: G + 12, stroke: '#26323a', 'stroke-width': 3 }, V); }
-      if (I === 'surface') { el('rect', { x: ix, y: 150, width: 76, height: 32, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 6, y: 124, width: 30, height: 26, rx: 3, fill: '#e3c477' }, V); el('rect', { x: ix + 40, y: 124, width: 30, height: 26, rx: 3, fill: '#d9d4c6' }, V); for (let k = 0; k < 6; k++) seed(ix + 6 + r() * 60, 186 + r() * 8); }
-      if (I === 'strip') { el('rect', { x: ix, y: 140, width: 76, height: 26, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 8, y: 122, width: 40, height: 18, rx: 3, fill: '#e3c477' }, V); for (let k = 0; k < 3; k++) el('circle', { cx: ix + 14 + k * 24, cy: 180, r: 10, fill: 'none', stroke: '#26323a', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, V); }
-      if (I === 'rotor') { el('rect', { x: ix - 4, y: 136, width: 84, height: 30, rx: 4, fill: '#cb3200' }, V); el('rect', { x: ix + 8, y: 118, width: 40, height: 20, rx: 3, fill: '#e3c477' }, V); el('circle', { cx: ix + 38, cy: 182, r: 16, fill: 'none', stroke: '#26323a', 'stroke-width': 4, 'stroke-dasharray': '6 4' }, V); }
-      if (I === 'plough') { el('rect', { x: ix + 10, y: 140, width: 66, height: 10, fill: '#26323a' }, V); for (let k = 0; k < 3; k++) el('path', { d: `M${ix + 14 + k * 22} 150 q14 10 4 ${G + 18 - 150}`, fill: 'none', stroke: '#cb3200', 'stroke-width': 6, 'stroke-linecap': 'round' }, V); }
+      if (I === 'mulcher') { el('rect', { x: ix, y: 148, width: 76, height: 34, rx: 4, fill: '#cb3600' }, V); for (let k = 0; k < 5; k++) el('line', { x1: ix + 8 + k * 14, y1: 184, x2: ix + 12 + k * 14, y2: 192, stroke: '#26323a', 'stroke-width': 3 }, V); }
+      if (I === 'tines') { el('rect', { x: ix, y: 140, width: 76, height: 24, rx: 4, fill: '#cb3600' }, V); el('rect', { x: ix + 8, y: 124, width: 40, height: 18, rx: 3, fill: '#e3c477' }, V); for (let k = 0; k < 5; k++) el('line', { x1: ix + 8 + k * 15, y1: 164, x2: ix + 6 + k * 15, y2: G + 12, stroke: '#26323a', 'stroke-width': 3 }, V); }
+      if (I === 'surface') { el('rect', { x: ix, y: 150, width: 76, height: 32, rx: 4, fill: '#cb3600' }, V); el('rect', { x: ix + 6, y: 124, width: 30, height: 26, rx: 3, fill: '#e3c477' }, V); el('rect', { x: ix + 40, y: 124, width: 30, height: 26, rx: 3, fill: '#d9d4c6' }, V); for (let k = 0; k < 6; k++) seed(ix + 6 + r() * 60, 186 + r() * 8); }
+      if (I === 'strip') { el('rect', { x: ix, y: 140, width: 76, height: 26, rx: 4, fill: '#cb3600' }, V); el('rect', { x: ix + 8, y: 122, width: 40, height: 18, rx: 3, fill: '#e3c477' }, V); for (let k = 0; k < 3; k++) el('circle', { cx: ix + 14 + k * 24, cy: 180, r: 10, fill: 'none', stroke: '#26323a', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, V); }
+      if (I === 'rotor') { el('rect', { x: ix - 4, y: 136, width: 84, height: 30, rx: 4, fill: '#cb3600' }, V); el('rect', { x: ix + 8, y: 118, width: 40, height: 20, rx: 3, fill: '#e3c477' }, V); el('circle', { cx: ix + 38, cy: 182, r: 16, fill: 'none', stroke: '#26323a', 'stroke-width': 4, 'stroke-dasharray': '6 4' }, V); }
+      if (I === 'plough') { el('rect', { x: ix + 10, y: 140, width: 66, height: 10, fill: '#26323a' }, V); for (let k = 0; k < 3; k++) el('path', { d: `M${ix + 14 + k * 22} 150 q14 10 4 ${G + 18 - 150}`, fill: 'none', stroke: '#cb3600', 'stroke-width': 6, 'stroke-linecap': 'round' }, V); }
     }
     // labels
     const lab = (x, txt, anchor) => { const t = el('text', { x, y: 80, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 10, 'font-family': 'DM Mono, monospace', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };

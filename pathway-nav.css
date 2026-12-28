@@ -35,8 +35,8 @@
   padding: 0 16px;
   border: 1px solid #cad5da;
   background: #fff;
-  color: #173b5c;
-  font: 700 12px "DM Sans", sans-serif;
+  color: #17395b;
+  font: 700 12px Calibri,Carlito, sans-serif;
   letter-spacing: .01em;
   transition: border-color .18s, background .18s, color .18s;
 }
@@ -47,9 +47,9 @@
   place-items: center;
   width: 20px;
   height: 20px;
-  background: #edf2f0;
-  color: #c93612;
-  font: 500 16px/1 "DM Mono", monospace;
+  background: #eef2f6;
+  color: #cb3600;
+  font: 500 16px/1 Calibri,Carlito, monospace;
   transition: transform .18s;
 }
 
@@ -75,7 +75,7 @@
   width: 300px;
   padding: 9px;
   background: #fff;
-  border-top: 4px solid #c93612;
+  border-top: 4px solid #cb3600;
   box-shadow: 0 22px 55px rgba(19, 49, 73, .22);
   opacity: 0;
   visibility: hidden;
@@ -104,7 +104,7 @@
   display: block;
   padding: 10px 12px 8px;
   color: #7a898f;
-  font: 500 10px "DM Mono", monospace;
+  font: 500 10px Calibri,Carlito, monospace;
   text-transform: uppercase;
   letter-spacing: .08em;
 }
@@ -118,7 +118,7 @@
   min-height: 66px;
   padding: 8px 12px;
   border-top: 1px solid #d8e0e2;
-  color: #173b5c;
+  color: #17395b;
 }
 
 .pathway-bucket > summary > b {
@@ -126,9 +126,9 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  background: #edf2f0;
-  color: #c93612;
-  font: 500 11px "DM Mono", monospace;
+  background: #eef2f6;
+  color: #cb3600;
+  font: 500 11px Calibri,Carlito, monospace;
 }
 
 .pathway-bucket > summary > span {
@@ -143,18 +143,18 @@
 
 .pathway-bucket > summary small {
   color: #718087;
-  font: 10px/1.25 "DM Sans", sans-serif;
+  font: 10px/1.25 Calibri,Carlito, sans-serif;
 }
 
 .pathway-bucket > summary > i {
-  color: #c93612;
-  font: normal 18px "DM Sans", sans-serif;
+  color: #cb3600;
+  font: normal 18px Calibri,Carlito, sans-serif;
 }
 
 .pathway-bucket:hover > summary,
 .pathway-bucket[open] > summary,
 .pathway-bucket:focus-within > summary {
-  background: #edf2f0;
+  background: #eef2f6;
 }
 
 .pathway-submenu {
@@ -163,7 +163,7 @@
   left: calc(100% + 9px);
   width: 270px;
   padding: 12px;
-  background: #173b5c;
+  background: #17395b;
   box-shadow: 0 22px 55px rgba(19, 49, 73, .24);
   opacity: 0;
   visibility: hidden;
@@ -196,7 +196,7 @@
   padding: 13px 11px;
   border-bottom: 1px solid #49657b;
   color: #eaf0f2;
-  font: 500 13px "DM Sans", sans-serif;
+  font: 500 13px Calibri,Carlito, sans-serif;
   text-decoration: none;
 }
 

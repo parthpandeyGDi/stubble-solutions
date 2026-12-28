@@ -6,7 +6,7 @@
   const fmt = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const hex = (rgb) => "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join("");
-  const INK = "#102b40", BLUE = "#173b5c", RED = "#c93612", TEAL = "#5aa7a0", MUTED = "#526977", LINE = "#c8d4da";
+  const INK = "#102b40", BLUE = "#17395b", RED = "#cb3600", TEAL = "#5aa7a0", MUTED = "#526977", LINE = "#c8d4da";
 
   /* ---------- 2. Seven-step burnt-area schematic ---------- */
   const stageHost = document.getElementById("rm-stage");
@@ -153,7 +153,7 @@
       const red = metric !== "fires";
       scale.innerHTML = `<span>${m.f(lo)}</span><i style="background:${red ? "linear-gradient(90deg,#faece6,#962208)" : ""}"></i><span>${m.f(hi)}</span><span>${m.label}, ${m.note}</span>`;
       const sorted = [...withData].sort((a, b) => m.get(b.data) - m.get(a.data));
-      rows.innerHTML = sorted.map((x) => `<div class="rm-row" role="button" tabindex="0" aria-pressed="${x.name === sel}" data-n="${x.name}"><span>${x.name}</span><i style="width:${Math.max(1, (100 * m.get(x.data)) / hi).toFixed(1)}%;background:${red ? "#c93612" : ""}"></i><span>${m.f(m.get(x.data))}</span></div>`).join("");
+      rows.innerHTML = sorted.map((x) => `<div class="rm-row" role="button" tabindex="0" aria-pressed="${x.name === sel}" data-n="${x.name}"><span>${x.name}</span><i style="width:${Math.max(1, (100 * m.get(x.data)) / hi).toFixed(1)}%;background:${red ? "#cb3600" : ""}"></i><span>${m.f(m.get(x.data))}</span></div>`).join("");
       toggles.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === metric)));
       info();
     };

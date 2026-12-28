@@ -1,0 +1,36 @@
+/* GDi brand layer: Georgia headings, Calibri body, GDi palette. Loaded last on every page. */
+:root{
+  --gdi-navy:#204b75;--gdi-navy-2:#4c6f90;--gdi-navy-3:#7993ac;--gdi-navy-4:#a5b7c7;--gdi-navy-5:#d2dbe3;
+  --gdi-red:#cb3600;--gdi-red-2:#d55e33;--gdi-red-5:#f4d6cc;
+  --gdi-teal:#027267;--gdi-teal-2:#348e85;--gdi-teal-5:#cce2e0;
+  --gdi-gold:#eab143;--gdi-gold-5:#faedd4;
+  --ink:#17395b;--blue:#204b75;--red:#cb3600;--teal:#027267;--lime:#f5dfaa;
+  --paper:#fbfcfd;--mist:#eef2f6;--sand:#f6f8fb;--line:#d2dbe3;--muted:#55687a;
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,button,input,select,textarea{font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif}
+body{font-size:17px;line-height:1.6;background:var(--paper);color:var(--ink)}
+h1,h2,h3,.wordmark,.hero h1,.persist-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.01em}
+h1,h2{line-height:1.12}
+h3,h4{letter-spacing:0}
+/* small labels: Calibri caps, no wide tracking */
+.kicker,[class*=kicker],.card-label,.feature-label{font-family:Calibri,Carlito,sans-serif;letter-spacing:.07em;font-weight:700}
+/* header: clean white bar, thin navy rule, red only as hover/active accent */
+.topbar,.site-header,header.topbar{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--gdi-navy-5)!important;box-shadow:0 1px 0 rgba(23,57,91,.04)}
+.topbar nav{font-size:14px;font-weight:600;color:var(--gdi-navy)}
+.topbar nav a:hover{color:var(--gdi-red)}
+/* buttons */
+.top-cta,.button{font-family:Calibri,Carlito,sans-serif;font-size:14px;font-weight:700;border-radius:3px;background:var(--gdi-navy);transition:background .15s}
+.top-cta:hover,.button:hover{background:var(--ink)}
+.contact .button{background:var(--gdi-red)}
+/* cleaner surfaces */
+article,.card,[class*=-card]{box-shadow:none}
+.framework-map,.biochar-feature{box-shadow:0 8px 28px rgba(23,57,91,.08)!important}
+.biochar-feature{box-shadow:10px 10px 0 var(--gdi-navy-5)!important}
+table th{font-family:Calibri,Carlito,sans-serif}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gdi-gold);outline-offset:2px}
+::selection{background:var(--gdi-gold-5);color:var(--ink)}
+/* Georgia needs normal tracking; earlier sans-serif styles used tight negative tracking */
+html body h1,html body h2,html body h3,html body [class*=section] h2,html body [class*=banner] h2{letter-spacing:0!important}
+.section-title .section-name,.section-title{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:0!important;text-transform:none}
+.section-title .section-num{font-family:Calibri,Carlito,sans-serif}
