@@ -88,3 +88,6 @@ html body .crisis-visual .punjab-numbers{margin-top:0!important}
 html body .crisis-caption{background:var(--ink)!important;color:#fff!important;border-left:6px solid var(--gdi-red)!important;padding:20px 26px!important;font-size:16px}
 html body .crisis-caption b,html body .crisis-caption strong{color:var(--gdi-gold)!important}
 html body .crisis-caption a{color:#fff!important}
+/* framework roof: lower and flatter */
+html body .fh-roof{height:92px!important;padding:0 18% 14px!important;clip-path:polygon(50% 0,100% 62%,100% 100%,0 100%,0 62%)!important}
+html body .fh-roof p{font-size:clamp(15px,1.5vw,19px)!important}
