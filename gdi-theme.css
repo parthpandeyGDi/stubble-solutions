@@ -76,3 +76,11 @@ html body .topbar [class*=pathway] button,html body .topbar [class*=pathway]>but
 .boiler-how button{background:#eef2f6!important;color:var(--ink)!important;border:1px solid #eef2f6!important}
 .boiler-how button *{color:inherit!important}
 .boiler-how button[aria-selected=true],.boiler-how button.active,.boiler-how button.is-active,.boiler-how button.on{background:var(--gdi-red)!important;color:#fff!important;border-color:var(--gdi-red)!important}
+/* tighter spacing on the headline-number cards */
+html body .punjab-numbers{margin-top:28px!important}
+html body .punjab-numbers article{padding:20px 22px!important}
+html body .punjab-numbers strong{margin:14px 0 8px!important}
+html body .punjab-numbers.q6 article>span{min-height:0!important;height:auto!important}
+html body .punjab-numbers p{font-size:13px}
+html body .crisis-visual{margin-top:24px!important}
+html body .crisis-visual .punjab-numbers{margin-top:0!important}
