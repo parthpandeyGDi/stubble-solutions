@@ -37,3 +37,38 @@ html body h1,html body h2,html body h3,html body [class*=section] h2,html body [
 /* card arrows: always visible, same colour as the link text */
 .biochar-feature>strong em,.biochar-feature strong em{color:currentColor!important;font-size:20px;font-weight:700;line-height:1;vertical-align:-2px;margin-left:10px}
 .biochar-feature>strong{font-size:15px}
+
+/* Rule: dark on light, light on dark. Never navy on navy. */
+/* 1. Section banners that sit on a dark band turn light */
+.kicker.section-title.on-dark{background:#eef2f6!important;box-shadow:none!important;border-left-color:var(--gdi-red)!important}
+.kicker.section-title.on-dark .section-name{color:var(--ink)!important}
+.kicker.section-title.on-dark .section-num{color:var(--gdi-red)!important}
+/* 2. Closing call-to-action bands sit right above the dark footer, so they go light */
+.next,.page-next,.is-next,.path-next,.ex-next{background:var(--mist)!important;color:var(--ink)!important;border-top:1px solid var(--gdi-navy-5)!important}
+.next h2,.page-next h2,.is-next h2,.path-next h2,.ex-next h2{color:var(--ink)!important}
+.next p,.page-next p,.is-next p,.path-next p,.ex-next p,.next-grid>div:last-child,.next li{color:#3a4f66!important}
+.next li{border-top-color:var(--gdi-navy-5)!important}
+.next li:before{color:var(--gdi-red)!important}
+.next .kicker,.page-next .kicker,.is-next .kicker,.path-next .kicker,.ex-next .kicker{color:var(--gdi-red)!important}
+.next .button,.page-next .button,.is-next .button,.path-next .button,.ex-next .button,.next .light-button,.page-next .light-button,.is-next .light-button{background:var(--gdi-navy)!important;color:#fff!important;border-left:0!important}
+.next .button:hover,.page-next .button:hover,.is-next .button:hover{background:var(--ink)!important}
+/* process nodes on the dark "GDi Work" band: light disc, dark icon */
+.gw-node{background:#fff!important;border-color:var(--gdi-red)!important;color:var(--ink)!important;box-shadow:0 0 0 8px rgba(255,255,255,.14)!important}
+.gw-node svg,.gw-node svg *{stroke:var(--ink)!important}
+/* In-Situ closing band: light, so it does not merge with the dark footer */
+.is-section.is-tint{background:var(--mist)!important;color:var(--ink)!important}
+.is-section.is-tint>.container>*:not(.is-route-grid):not([class*=route]) {color:inherit}
+.is-section.is-tint h2,.is-section.is-tint h3:not([class*=route] *){color:var(--ink)!important}
+.is-section.is-tint p:not([class*=route] *):not(.kicker){color:#3a4f66!important}
+/* GDi Work cards: light cards on the dark band */
+.gw-body{background:#fff!important;border:1px solid var(--gdi-navy-5)!important;border-top:3px solid var(--gdi-red)!important}
+.gw-body h3,.gw-body h4{color:var(--ink)!important}
+.gw-body p{color:#3a4f66!important}
+/* closing-band kicker must be readable on the light band */
+html body .next .kicker,html body .page-next .kicker,html body .is-next .kicker,html body .path-next .kicker,html body .ex-next .kicker{color:var(--gdi-red)!important}
+/* header: one font throughout (Calibri), wordmark included */
+html body .topbar,html body .topbar *,html body .site-name,html body .site-name *,html body .wordmark,html body .wordmark *{font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif!important;letter-spacing:0!important}
+html body .site-name b{font-size:18px;font-weight:700;color:var(--gdi-navy)}
+html body .site-name small{font-size:10px;font-weight:700;letter-spacing:.1em!important;color:var(--gdi-red);text-transform:uppercase}
+html body .topbar nav a,html body .topbar nav button,html body .topbar [class*=pathway] button,html body .topbar [class*=pathway]>*{font-size:14px;font-weight:700}
+html body .topbar [class*=pathway] button,html body .topbar [class*=pathway]>button{color:var(--gdi-navy)!important;font-size:14px!important;font-weight:700!important}
