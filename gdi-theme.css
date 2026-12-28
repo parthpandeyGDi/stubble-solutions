@@ -34,3 +34,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gdi-gold);outline-o
 html body h1,html body h2,html body h3,html body [class*=section] h2,html body [class*=banner] h2{letter-spacing:0!important}
 .section-title .section-name,.section-title{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:0!important;text-transform:none}
 .section-title .section-num{font-family:Calibri,Carlito,sans-serif}
+/* card arrows: always visible, same colour as the link text */
+.biochar-feature>strong em,.biochar-feature strong em{color:currentColor!important;font-size:20px;font-weight:700;line-height:1;vertical-align:-2px;margin-left:10px}
+.biochar-feature>strong{font-size:15px}
