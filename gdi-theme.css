@@ -91,3 +91,4 @@ html body .crisis-caption a{color:#fff!important}
 /* framework roof: lower and flatter */
 html body .fh-roof{height:92px!important;padding:0 18% 14px!important;clip-path:polygon(50% 0,100% 62%,100% 100%,0 100%,0 62%)!important}
 html body .fh-roof p{font-size:clamp(15px,1.5vw,19px)!important}
+html body .fh-roof{place-items:center!important;padding:26px 18% 4px!important}
