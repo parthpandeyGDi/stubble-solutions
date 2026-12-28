@@ -92,3 +92,7 @@ html body .crisis-caption a{color:#fff!important}
 html body .fh-roof{height:92px!important;padding:0 18% 14px!important;clip-path:polygon(50% 0,100% 62%,100% 100%,0 100%,0 62%)!important}
 html body .fh-roof p{font-size:clamp(15px,1.5vw,19px)!important}
 html body .fh-roof{place-items:center!important;padding:26px 18% 4px!important}
+/* Readability fix: hero buttons on photos, and kickers on light closing bands */
+html body .ex-hero .button.light-button,html body .is-hero .button.light-button{background:#fff!important;color:#17395b!important;border-color:#fff!important}
+html body .ex-hero .button.light-button:hover,html body .is-hero .button.light-button:hover{background:#cb3600!important;color:#fff!important;border-color:#cb3600!important}
+html body .ex-next .kicker.light,html body .is-next .kicker.light{color:#cb3600!important}

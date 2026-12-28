@@ -189,3 +189,14 @@ a.rm-source:hover { border-color: var(--rm-red); }
 .rm-state { margin: 0 0 28px; }
 .rm-state .rm-card.red { border-top-color: var(--rm-red); }
 .rm-state .rm-card.red strong { color: var(--rm-red); }
+/* Burnt area methodology page */
+.ba-page .ba-who td b{display:block;margin-bottom:6px}
+.ba-page .ba-who td .tag{display:inline-block;white-space:nowrap}
+.ba-page .ba-who td{vertical-align:top}
+.ba-page .ba-three{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ba-page .ba-tag{display:inline-block;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cb3600}
+.ba-page .ba-flow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.ba-more{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:11px 18px;background:#17395b;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none;border-radius:3px}
+.ba-more:hover{background:#cb3600}
+@media(max-width:900px){.ba-page .ba-three,.ba-page .ba-flow{grid-template-columns:1fr!important}}
+.ba-page .ba-flow li:nth-child(4)::after{display:none}
