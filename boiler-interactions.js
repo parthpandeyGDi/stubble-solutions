@@ -41,7 +41,7 @@ if (boilerProcess) {
 const economics = document.querySelector("[data-boiler-economics]");
 if (economics) {
   const cases = {
-    "25": { paddy: "₹14.0 cr", rice: "₹9.0 cr", extra: "₹5.0 cr", daily: "₹1.95 lakh", payback: "256 days", annual: "Illustrative annual operating-cost saving: ₹5.85 crore at 24-hour operation for 300 days." },
+    "25": { paddy: "₹14.0 cr", rice: "₹9.0 cr", extra: "₹5.0 cr", daily: "₹1.95 lakh", payback: "256 days", annual: "Illustrative annual operating-cost saving: ₹5.86 crore at 24-hour operation for 300 days." },
     "6": { paddy: "₹1.6 cr", rice: "₹0.7 cr", extra: "₹0.9 cr", daily: "₹46,914", payback: "192 days", annual: "Illustrative annual operating-cost saving: approximately ₹1.4 crore at 24-hour operation for 300 days." }
   };
   const buttons = [...economics.querySelectorAll("[data-boiler-size]")];
