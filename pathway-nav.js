@@ -166,7 +166,7 @@
     bar.className = "section-menu";
     bar.setAttribute("aria-label", "On this page");
     bar.innerHTML = '<div class="container"><span class="sm-label">On this page</span><ol>' +
-      items.map((it) => `<li><a href="#${it.el.id}"><span>${it.num}</span>${it.name}</a></li>`).join("") + "</ol></div>";
+      items.map((it) => `<li><a href="#${it.el.id}"><span>${it.num}</span>${it.name}</a></li>`).join("") + "</ol></div><span class=\"sm-progress\" aria-hidden=\"true\"></span>";
     const firstSec = items[0].el.closest("main > section") || items[0].el.closest("section") || items[0].el;
     firstSec.parentNode.insertBefore(bar, firstSec);
     const links = [...bar.querySelectorAll("a")];
@@ -179,8 +179,10 @@
       let cur = 0;
       items.forEach((it, i) => { if (it.el.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
       links.forEach((a, i) => a.classList.toggle("is-active", i === cur));
+      const prog = bar.querySelector(".sm-progress");
+      if (prog) { const max = document.documentElement.scrollHeight - window.innerHeight; prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")"; }
       const act = links[cur];
-      if (act && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = act.parentNode.offsetLeft - ol.offsetLeft - 24;
+      if (act && ol.scrollWidth > ol.clientWidth) { const li = act.parentNode; ol.scrollLeft = li.offsetLeft - (ol.clientWidth - li.offsetWidth) / 2; }
     };
     let raf; window.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
     mark();
