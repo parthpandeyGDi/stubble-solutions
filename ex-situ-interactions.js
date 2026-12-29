@@ -58,13 +58,13 @@ if (priceButtons.length) {
   priceButtons.forEach(button => button.addEventListener("click", () => {
     const policy = button.dataset.price === "105";
     priceButtons.forEach(item => item.classList.toggle("active", item === button));
-    revenue.textContent = policy ? "₹17.7 cr" : "₹11.8 cr";
-    surplus.textContent = policy ? "₹6.8 cr" : "₹0.98 cr";
+    revenue.textContent = policy ? "₹17.2 cr" : "₹11.5 cr";
+    surplus.textContent = policy ? "₹6.6 cr" : "₹0.84 cr";
     const r=document.querySelector("[data-eb-rev]"),sb=document.querySelector("[data-eb-sur]");
-    if(r){r.style.width=(policy?100:66.7)+"%";sb.style.width=(policy?38.4:5.5)+"%";document.querySelector("[data-eb-revv]").textContent=policy?"₹17.7 cr":"₹11.8 cr";document.querySelector("[data-eb-surv]").textContent=policy?"₹6.8 cr":"₹0.98 cr";}
+    if(r){r.style.width=(policy?100:66.7)+"%";sb.style.width=(policy?38.2:4.8)+"%";document.querySelector("[data-eb-revv]").textContent=policy?"₹17.2 cr":"₹11.5 cr";document.querySelector("[data-eb-surv]").textContent=policy?"₹6.6 cr":"₹0.84 cr";}
     note.textContent = policy
       ? "Scenario applies the August 2026 announced equivalent price of ₹105/kg to the same output. It is not a guaranteed project realisation; eligibility and contract terms apply."
-      : "The original workbook assumes 100% gas offtake at ₹70/kg. It excludes financing cost and tax.";
+      : "The model assumes 100% gas offtake at ₹70/kg. It excludes financing cost and tax.";
   }));
 }
 
