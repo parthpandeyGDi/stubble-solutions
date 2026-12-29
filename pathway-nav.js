@@ -133,35 +133,54 @@
   let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(apply, 200); });
 })();
 
-// Section menu on long pages: a slim sticky bar listing the numbered sections, highlighting the one in view
+// Section menu: a slim sticky bar listing the page's sections, highlighting the one in view
 (() => {
+  const main = document.querySelector("main");
+  const clean = (t) => t.replace(/\s+/g, " ").trim();
+  const short = (t) => { t = clean(t).split(/:\s/)[0]; if (t.length <= 42) return t; return t.slice(0, 40).replace(/\s+\S*$/, "") + "…"; };
+  const slug = (t, n) => "sm-" + (clean(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || n);
+  const skip = (el) => el.closest(".hero, .is-hero, .page-hero, .sources-hero, .gv-hero, [class*='hero'], .closing, .closing-band, .section-menu, header, footer, nav, .in-brief");
   const build = () => {
-    if (document.body.classList.contains("home") || /(^|\/)(index\.html)?$/.test(location.pathname)) return;
-    const items = [];
-    document.querySelectorAll("main section[id]").forEach((sec) => {
+    if (!main || document.querySelector(".section-menu")) return;
+    let items = [];
+    const seen = new Set();
+    main.querySelectorAll("section").forEach((sec) => {
       const num = sec.querySelector(".section-num"), name = sec.querySelector(".section-name");
-      if (!num || !name || num.closest("section") !== sec) return;
-      items.push({ id: sec.id, num: num.textContent.trim(), name: name.textContent.trim(), sec });
+      if (!num || !name || num.closest("section") !== sec || seen.has(num.textContent + name.textContent)) return;
+      seen.add(num.textContent + name.textContent);
+      items.push({ el: sec, num: clean(num.textContent), name: short(name.textContent) });
     });
-    if (items.length < 5 || document.querySelector(".section-menu")) return;
+    if (items.length === 1) {
+      const subs = [...items[0].el.querySelectorAll("h3")].filter((h) => !skip(h));
+      if (subs.length >= 2) items = subs.map((h, k) => ({ el: h, num: String(k + 1).padStart(2, "0"), name: short(h.textContent) }));
+    }
+    const fromHeadings = (sel) => [...main.querySelectorAll(sel)].filter((h) => !skip(h) && clean(h.textContent)).map((h, k) => {
+      const m = clean(h.textContent).match(/^(\d{1,2})\s*(.*)$/);
+      return { el: h, num: m ? m[1].padStart(2, "0") : String(k + 1).padStart(2, "0"), name: short(h.dataset.sm || (m ? m[2] : h.textContent)) };
+    });
+    if (items.length < 2) items = fromHeadings("h2");
+    if (items.length < 2) items = fromHeadings(".gv-cat-l");
+    if (items.length < 2) return;
+    items.forEach((it, n) => { if (!it.el.id) it.el.id = slug(it.name, n); it.el.classList.add("sm-target"); });
     const bar = document.createElement("nav");
     bar.className = "section-menu";
     bar.setAttribute("aria-label", "On this page");
     bar.innerHTML = '<div class="container"><span class="sm-label">On this page</span><ol>' +
-      items.map((it) => `<li><a href="#${it.id}"><span>${it.num}</span>${it.name}</a></li>`).join("") + "</ol></div>";
-    const first = items[0].sec;
-    first.parentNode.insertBefore(bar, first);
+      items.map((it) => `<li><a href="#${it.el.id}"><span>${it.num}</span>${it.name}</a></li>`).join("") + "</ol></div>";
+    const firstSec = items[0].el.closest("main > section") || items[0].el.closest("section") || items[0].el;
+    firstSec.parentNode.insertBefore(bar, firstSec);
     const links = [...bar.querySelectorAll("a")];
     const header = document.querySelector("header.topbar");
     const setTop = () => { bar.style.top = (header && getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + "px"; };
     setTop(); window.addEventListener("resize", setTop);
+    const ol = bar.querySelector("ol");
     const mark = () => {
       const y = window.scrollY + bar.offsetHeight + (header ? header.offsetHeight : 0) + 80;
       let cur = 0;
-      items.forEach((it, i) => { if (it.sec.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+      items.forEach((it, i) => { if (it.el.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
       links.forEach((a, i) => a.classList.toggle("is-active", i === cur));
       const act = links[cur];
-      const ol = bar.querySelector("ol"); if (act && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = act.parentNode.offsetLeft - ol.offsetLeft - 24;
+      if (act && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = act.parentNode.offsetLeft - ol.offsetLeft - 24;
     };
     let raf; window.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
     mark();
