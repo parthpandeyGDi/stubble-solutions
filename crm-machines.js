@@ -95,7 +95,7 @@
       if (I === 'plough') { el('rect', { x: ix + 10, y: 140, width: 66, height: 10, fill: '#26323a' }, V); for (let k = 0; k < 3; k++) el('path', { d: `M${ix + 14 + k * 22} 150 q14 10 4 ${G + 18 - 150}`, fill: 'none', stroke: '#cb3600', 'stroke-width': 6, 'stroke-linecap': 'round' }, V); }
     }
     // labels
-    const lab = (x, txt, anchor) => { const t = el('text', { x, y: 80, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 10, 'font-family': 'DM Mono, monospace', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };
+    const lab = (x, txt, anchor) => { const t = el('text', { x, y: 80, 'text-anchor': anchor, fill: '#5a6b76', 'font-size': 10, 'font-family': 'Calibri, Carlito, Arial, sans-serif', 'letter-spacing': '.06em' }, svg); t.textContent = txt; };
     lab(14, '← FIELD AFTER', 'start'); lab(W - 14, 'FIELD BEFORE →', 'end');
     
     return svg;

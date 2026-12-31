@@ -16,11 +16,11 @@
   var cw = root.clientWidth || 960, th = Math.max(260, Math.min(460, (window.innerHeight || 900) - 500));
   var W = Math.max(960, Math.round(H * cw / th)), CX = W / 2, K = W / 960;
   var SCENES = [
-    { t: 0, name: 'Harvest', cap: 'Autumn in Punjab: the paddy crop is ready for harvest.' },
-    { t: 5, name: 'Combine', cap: 'A combine harvester cuts the crop and keeps only the grain.' },
-    { t: 12, name: 'Stubble', cap: 'Stubble is the straw part of the paddy plant left behind after the grain is harvested: short stalks still rooted in the soil, plus loose straw cut and spread by the combine.' },
-    { t: 18, name: 'Deadline', cap: 'Wheat has to be sown within a few weeks, so the field must be cleared fast.' },
-    { t: 24, name: 'Choice', cap: 'The farmer has three choices: A. mix the straw into the soil (in-situ), B. cut it and take it out of the field (ex-situ), or C. burn it.' }
+    { t: 0, name: '1 Oct · Harvest opens', cap: '1 October: paddy procurement opens in Punjab, and the harvest begins.' },
+    { t: 5, name: 'Mid-Oct · Combines', cap: 'From mid-October, combine harvesters cut the crop and keep only the grain. Mandi arrivals pick up.' },
+    { t: 12, name: 'Late Oct · Straw left', cap: 'Late October: stubble is left behind, short stalks still rooted in the soil plus loose straw spread by the combine.' },
+    { t: 18, name: '25 Oct–15 Nov · Sow wheat', cap: 'Wheat sowing runs from 25 October to 15 November. After 15 November, yield falls by about 1.5 quintals an acre for each week of delay.' },
+    { t: 24, name: 'By 15 Nov · Decide', cap: 'With days left, the farmer has three choices: A. mix the straw into the soil (in-situ), B. cut it and take it out of the field (ex-situ), or C. burn it.' }
   ];
   var T = 31;
 
@@ -164,7 +164,7 @@
   var cap = root.querySelector('.se-caption'), btn = root.querySelector('.se-play');
   var track = root.querySelector('.se-track'), fill = root.querySelector('.se-fill'), marks = root.querySelector('.se-marks');
   SCENES.forEach(function (s, k) {
-    var m = document.createElement('button'); m.type = 'button'; m.textContent = s.name;
+    var m = document.createElement('button'); m.type = 'button'; var parts = s.name.split(' · '); m.innerHTML = '<b>' + parts[0] + '</b><span>' + (parts[1] || '') + '</span>';
     m.style.left = (s.t / T * 100) + '%';
     m.onclick = function () { seek(s.t + .01); };
     marks.appendChild(m);

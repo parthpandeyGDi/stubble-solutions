@@ -10,7 +10,7 @@
 .gv-cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px}
 .gv-con{background:#f3f6f9;border:1px solid #d2dbe3;border-top:5px solid #17395b;padding:22px 22px 20px}
 .gv-con:nth-child(2){border-top-color:#027267}.gv-con:nth-child(3){border-top-color:#cb3600}
-.gv-con .lbl{display:block;font:600 12.5px/1 Calibri,Carlito,monospace;letter-spacing:.07em;text-transform:uppercase;color:#526977;margin-bottom:10px}
+.gv-con .lbl{display:block;font:600 12.5px/1 Calibri,Carlito,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#526977;margin-bottom:10px}
 .gv-con h3{margin:0 0 10px;font-size:21px;line-height:1.25;color:#17395b}
 .gv-con p{margin:0 0 10px;font-size:15px;line-height:1.55;color:#33495a}
 .gv-con .by{display:block;margin-top:12px;font-size:12.5px;color:#526977}
@@ -30,7 +30,7 @@
 .gv-season{margin:0 0 14px;font-size:15px;color:#33495a}
 .gv-season b{color:#17395b}
 .gv-src{margin:18px 0 0;font-size:13px;line-height:1.6;color:#526977}
-.gv-src b{font:600 11.5px Calibri,Carlito,monospace;letter-spacing:.07em;text-transform:uppercase;margin-right:8px;color:#17395b}
+.gv-src b{font:600 11.5px Calibri,Carlito,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;margin-right:8px;color:#17395b}
 .gv-src a{color:#17395b}
 @media(max-width:900px){.gv-cons{grid-template-columns:1fr}.gv-who dl{grid-template-columns:1fr}.gv-who dt{border-bottom:0;padding-bottom:2px}}
 .gv-eco{padding-top:40px}
