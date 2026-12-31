@@ -272,3 +272,12 @@ html body .se-marks button b{font:700 14px/1 Calibri,Carlito,sans-serif;color:#f
 html body .se-marks button span{font:500 13px/1 Calibri,Carlito,sans-serif}
 html body .se-marks button.on b{color:#f3a688}html body .se-marks button.on span{color:#f3d3c4}
 @media(max-width:640px){html body .se-marks{height:auto!important;display:grid!important;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px!important}html body .se-marks button{position:static!important;top:auto!important}html body .se-marks button:before{display:none}html body .se-marks button b{font-size:12.5px}html body .se-marks button span{font-size:12px}}
+/* Section menu v3: warmer palette */
+html body .section-menu{background:rgba(251,248,243,.96)!important;border-bottom:1px solid #ece3d6!important;box-shadow:0 6px 18px -14px rgba(90,55,20,.35)!important}
+html body .section-menu .sm-label{color:#7a3a1c!important;border-right-color:#e6dccd!important}
+html body .section-menu a{color:#3a3330!important}
+html body .section-menu a span{background:#f6e4da!important;color:#b3410f!important}
+html body .section-menu a:hover{background:#f3ece2!important;border-color:#e6dccd!important;color:#1f1a17!important}
+html body .section-menu a.is-active{background:#CB3600!important;border-color:#CB3600!important;color:#fff!important;box-shadow:0 4px 12px -6px rgba(203,54,0,.6)!important}
+html body .section-menu a.is-active span{background:#fff!important;color:#CB3600!important}
+html body .section-menu .sm-progress{background:linear-gradient(90deg,#17395b,#2d5a85)!important}
