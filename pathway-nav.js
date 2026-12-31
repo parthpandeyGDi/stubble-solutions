@@ -20,7 +20,7 @@
       code: "03",
       title: "System Enablers",
       note: "Change incentives and choices",
-      links: [["Agricultural Reforms", "agri-reforms.html"], ["Behaviour Change", "behaviour-change.html"], ["Review and Monitoring", "governance-and-monitoring.html"], ["Burnt Area Methodology", "burnt-area-methodology.html"], ["Governance", "governance.html"]],
+      links: [["Agricultural Reforms", "agri-reforms.html"], ["Behaviour Change", "behaviour-change.html"], ["Review and Monitoring", "governance-and-monitoring.html"], ["Measurement", "measurement.html"], ["Governance", "governance.html"]],
     },
   ];
 
